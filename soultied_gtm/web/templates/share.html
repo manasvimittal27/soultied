@@ -1,32 +1,59 @@
 {% extends "base.html" %}
-{% from "_card.html" import card, card_back %}
 {% block title %}Send the invite · Soultied{% endblock %}
+{% block body_class %}night{% endblock %}
 {% block content %}
-<div class="stage">
+<input type="hidden" id="invite-url" value="{{ invite_url }}">
+<main class="share-room">
   <span class="star" style="left:7%;top:12%"></span><span class="star" style="left:90%;top:24%;animation-delay:1s"></span>
-  <div class="float">{{ card(c, id="share") }}</div>
-</div>
-<div class="wrap">
-  <span class="eyebrow">Ready to send</span>
-  {% if suggest %}<div class="panel small">It's <b>{{ suggest.partner_local }}</b> for {{ c.to_name }} right now. {{ suggest.advice }}</div>{% endif %}
-  <a class="btn" href="{{ whatsapp_url }}" data-channel="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
-  <a class="btn sage" href="{{ sms_url }}" data-channel="imessage">Send on iMessage</a>
-  <button class="ghost" type="button" data-channel="copy_link" id="copy">Copy the link</button>
-  <label class="check"><input type="checkbox" id="remind" checked> Remind me when it's evening for {{ c.to_name }}, so it lands at a good time.</label>
-  <p class="note">Soultied never messages {{ c.to_name }}. Only you can send this. The link works for 14 days, and only the first person to open it can take the spot.</p>
-  <p class="small muted">Invite link: <code>{{ invite_url }}</code> · <a href="/invite/{{ place.invite_token }}/preview.png" target="_blank">see the link preview image</a></p>
-  <a class="ghost" href="/place/{{ place.place_id }}">Go to our place →</a>
-</div>
+  <span class="star" style="left:46%;top:6%;animation-delay:2s"></span>
+
+  <figure class="phone" aria-label="How {{ c.to_name }} will see it on WhatsApp">
+    <div class="phone-top"><span class="phone-back">‹</span><span class="avatar">{{ c.to_name[:1] }}</span>
+      <span class="who"><b>{{ c.to_name }}</b><small>online</small></span></div>
+    <div class="chat">
+      <div class="day">Today</div>
+      <div class="bubble me">
+        <a class="link-card" href="/invite/{{ place.invite_token }}/preview.png" tabindex="-1" aria-hidden="true">
+          <img src="/invite/{{ place.invite_token }}/preview.png" width="1200" height="630" alt="">
+          <span class="lc-text"><b>{{ c.from_name }} made you a card</b><small>There's a spot on it for you. A little place for the two of you.</small><small class="domain">soultied.app</small></span>
+        </a>
+        <span class="msg">{{ c.line }} <span class="fake-link">soultied.app/invite/…</span></span>
+        <span class="time">now ✓</span>
+      </div>
+    </div>
+    <div class="phone-bar"><span>Message</span></div>
+    <figcaption>What {{ c.to_name }} sees: your card, your words, one link.</figcaption>
+  </figure>
+
+  <section class="send-panel px-panel">
+    <span class="eyebrow">Ready to send</span>
+    <h1>Send it to {{ c.to_name }}</h1>
+    {% if suggest %}<p class="when">It's <b>{{ suggest.partner_local }}</b> for {{ c.to_name }} right now. {{ suggest.advice }}</p>{% endif %}
+    <a class="px-btn block" href="{{ whatsapp_url }}" data-channel="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <a class="px-btn secondary block" href="{{ sms_url }}" data-channel="imessage">Send on iMessage</a>
+    <button class="px-btn secondary block" type="button" data-channel="copy_link" id="copy">Copy the link</button>
+    <p class="copied" id="copied" hidden><span>Copied ✓</span> <code id="link-shown"></code></p>
+    <label class="check"><input type="checkbox" id="remind" checked> Remind me when it's evening for {{ c.to_name }}, so it lands at a good time.</label>
+    <p class="note">Soultied never messages {{ c.to_name }}. Only you can send this. The link works for 14 days, and only the first person to open it can take the spot.</p>
+    <a class="px-quiet" href="/place/{{ place.place_id }}">Go to our place →</a>
+  </section>
+</main>
 {% endblock %}
 {% block scripts %}<script>
 const remind = document.getElementById('remind');
+const url = document.getElementById('invite-url').value;
 async function logShare(channel) {
   try { await fetch('/api/places/{{ place.place_id }}/shared', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ channel, remind: remind.checked }) }); } catch (e) {}
 }
 document.querySelectorAll('[data-channel]').forEach(el => el.addEventListener('click', async ev => {
   const ch = el.dataset.channel;
-  if (ch === 'copy_link') { ev.preventDefault(); try { await navigator.clipboard.writeText('{{ invite_url }}'); el.textContent = 'Link copied'; } catch (e) { el.textContent = '{{ invite_url }}'; } }
+  if (ch === 'copy_link') {
+    ev.preventDefault();
+    try { await navigator.clipboard.writeText(url); el.textContent = 'Copied ✓'; } catch (e) { el.textContent = 'Copy it below'; }
+    document.getElementById('link-shown').textContent = url;
+    document.getElementById('copied').hidden = false;
+  }
   logShare(ch);
 }));
 </script>{% endblock %}
