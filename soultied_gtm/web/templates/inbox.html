@@ -3,55 +3,66 @@
 {% block body_class %}console{% endblock %}
 {% block content %}
 {% with active='inbox' %}{% include "_nav.html" %}{% endwith %}
+{% set kind_label = {'reply': 'Reddit reply', 'ig_comment': 'Instagram comment', 'nudge': 'Machine message', 'post': 'Carousel', 'email': 'Email'} %}
 <div class="wrap wide stack">
-  <div>
-    <span class="eyebrow">Approvals · one inbox for everything that leaves</span>
-    <h1>{% if show == 'pending' %}{{ items|length }} waiting for you{% else %}Everything the machine wrote{% endif %}</h1>
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Approvals · one inbox for everything that leaves</span>
+      <h1>{% if show == 'pending' %}{{ items|length }} waiting for you{% else %}Everything the machine wrote{% endif %}</h1>
+      <p class="muted">Nothing public leaves without a yes here.</p>
+    </div>
+    <div class="aside meta">So far: {% for s, n in summary.by_status.items() %}{{ n }} {{ s }}{% if not loop.last %} · {% endif %}{% else %}nothing yet{% endfor %}<br>
+      AI cost ₹{{ '%.2f'|format(summary.cost_inr) }} · posting is simulated</div>
   </div>
-  <p class="muted">Nothing public leaves without a yes here. Posting is simulated in this demo.
-    So far: {% for s, n in summary.by_status.items() %}{{ n }} {{ s }}{% if not loop.last %} · {% endif %}{% else %}nothing yet{% endfor %}
-    · AI cost ₹{{ '%.2f'|format(summary.cost_inr) }}</p>
-  <p class="cluster"><a href="/inbox?show=pending">Pending</a> · <a href="/inbox?show=all">All</a></p>
+
+  <div class="tabbar">
+    <nav class="tabs" aria-label="Filter by kind">
+      {% for t in tabs %}<a href="/inbox?show={{ show }}&amp;kind={{ t.key }}" class="{{ 'on' if t.key == kind }}"{% if t.key == kind %} aria-current="page"{% endif %}>{{ t.label }} <span class="n">{{ t.n }}</span></a>{% endfor %}
+    </nav>
+    <nav class="tabs seg" aria-label="Pending or all">
+      <a href="/inbox?show=pending&amp;kind={{ kind }}" class="{{ 'on' if show == 'pending' }}">Pending</a><a href="/inbox?show=all&amp;kind={{ kind }}" class="{{ 'on' if show == 'all' }}">All</a>
+    </nav>
+  </div>
 
   {% for it in items %}{% set r = it.row %}
-  <article class="px-panel">
+  <article class="px-panel inbox-card">
     <div class="cluster">
-      <span class="tag kind">{{ r.kind }}</span>
+      <span class="tag kind">{{ kind_label.get(r.kind, r.kind) }}</span>
+      <span class="tag s-{{ r.status }}">{{ r.status }}</span>
       <span class="tag {{ 's-ok' if r.brand_pass else 's-flagged' }}">brand check: {{ 'pass' if r.brand_pass else 'flagged' }}</span>
       <span class="tag dim">{{ r.mode }}</span>
-      <span class="tag s-{{ r.status }}">{{ r.status }}</span>
       <span class="meta push">#{{ r.id }} · ₹{{ '%.3f'|format(r.cost_inr) }}</span>
     </div>
-    <div><b>Where:</b> {% if r.target.startswith('http') %}<a href="{{ r.target }}" target="_blank" rel="noopener">{{ r.target }}</a>{% else %}{{ r.target }}{% endif %}</div>
-    <div><b>Why the machine drafted this:</b> {{ r.why }}</div>
-    {% if it.meta.post_excerpt %}<div class="quote">“{{ it.meta.post_excerpt }}”</div>{% endif %}
-    {% if it.meta.send_at_local %}<div><b>Sends:</b> {{ it.meta.send_at_local }} by {{ it.meta.channel }} (after you approve)</div>{% endif %}
-    {% if it.meta.plan %}<div><b>One approval schedules {{ it.meta.plan|length }} messages:</b>
-      <ul class="plan">{% for p in it.meta.plan %}<li>{{ p.local }} · {{ p.channel }} · {{ p.trigger.replace('week1_', '') }}</li>{% endfor %}</ul></div>{% endif %}
+    <div class="where"><b>Where:</b> {% if r.target.startswith('http') %}<a href="{{ r.target }}" target="_blank" rel="noopener">{{ r.target }}</a>{% else %}{{ r.target }}{% endif %}</div>
+    <div class="why meta"><b>Why the machine drafted this:</b> {{ r.why }}</div>
+    {% if it.meta.post_excerpt %}<div class="quote clamp-2">“{{ it.meta.post_excerpt }}”</div>{% endif %}
+    {% if it.meta.send_at_local %}<div class="meta"><b>Sends:</b> {{ it.meta.send_at_local }} by {{ it.meta.channel }} (after you approve)</div>{% endif %}
+    {% if it.meta.plan %}<details class="meta"><summary>One approval schedules {{ it.meta.plan|length }} messages</summary>
+      <ul class="plan">{% for p in it.meta.plan %}<li>{{ p.local }} · {{ p.channel }} · {{ p.trigger.replace('week1_', '') }}</li>{% endfor %}</ul></details>{% endif %}
     {% if it.reasons and not r.brand_pass %}<div class="bad-text"><b>Brand check flagged:</b> {{ it.reasons|join('; ') }}</div>
     {% elif it.reasons and 'unavailable' in it.reasons|join(' ') %}<div class="meta">{{ it.reasons|join('; ') }}</div>{% endif %}
-    {% if it.meta.images %}<div class="thumbs">{% for img in it.meta.images %}<a href="/{{ img }}" target="_blank"><img src="/{{ img }}" alt="Slide {{ loop.index }}"></a>{% endfor %}</div>
+    {% if it.meta.images %}<div class="thumbs">{% for img in it.meta.images %}<a href="/{{ img }}" target="_blank"><img src="/{{ img }}" alt="Slide {{ loop.index }}" loading="lazy"></a>{% endfor %}</div>
     {% if it.meta.caption %}<div><b>Caption:</b> {{ it.meta.caption }} <span class="muted">{{ it.meta.hashtags|join(' ') }}</span></div>{% endif %}{% endif %}
     {% if r.status == 'pending' %}
     <form method="post" action="/inbox/{{ r.id }}/edit" class="stack tight">
-      <label for="t{{ r.id }}">{% if r.kind == 'post' %}Slides, caption and hashtags (edit the words between the quotes){% else %}Draft (edit freely){% endif %}</label>
-      <textarea id="t{{ r.id }}" name="text" rows="{{ 10 if r.kind in ('post', 'email') else 6 }}">{{ r.draft }}</textarea>
-      <div class="cluster">
+      <div class="cluster"><label for="t{{ r.id }}">{% if r.kind == 'post' %}Slides, caption and hashtags (edit the words between the quotes){% else %}Draft (edit freely){% endif %}</label>
+        <button type="button" class="px-quiet push meta" data-expand="t{{ r.id }}">show all</button></div>
+      <textarea id="t{{ r.id }}" name="text" rows="3" class="collapsed">{{ r.draft }}</textarea>
+      <div class="cluster actions">
         <button class="px-btn" formaction="/inbox/{{ r.id }}/approve" type="submit">Approve as is</button>
         <button class="px-btn secondary" type="submit">Save my edit + approve</button>
+        <span class="reject-form push"><input type="text" name="reason" form="rj{{ r.id }}" aria-label="Why reject (optional)" placeholder="Why not? (optional, helps the machine learn)">
+          <button class="px-quiet" type="submit" form="rj{{ r.id }}">Reject</button></span>
       </div>
     </form>
-    <form method="post" action="/inbox/{{ r.id }}/reject" class="inline-form">
-      <input type="text" name="reason" placeholder="Why not? (optional, helps the machine learn)">
-      <button class="px-quiet" type="submit">Reject</button>
-    </form>
+    <form method="post" action="/inbox/{{ r.id }}/reject" id="rj{{ r.id }}" hidden></form>
     {% else %}
-    <pre class="draft-box">{{ r.draft }}</pre>
+    <pre class="draft-box clamp-3">{{ r.draft }}</pre>
     {% if r.status in ('approved', 'edited') %}<form method="post" action="/inbox/{{ r.id }}/posted"><button class="px-btn gold" type="submit">Mark as posted (simulated)</button></form>{% endif %}
     {% endif %}
   </article>
   {% else %}
-  <div class="px-panel">All clear. Nothing is waiting for you.</div>
+  <div class="px-panel">All clear. Nothing is waiting for you{% if kind != 'all' %} here. <a href="/inbox?show={{ show }}">See every kind →</a>{% else %}.{% endif %}</div>
   {% endfor %}
 
   <h2>Audit trail</h2>
@@ -61,3 +72,11 @@
   </table></div>
 </div>
 {% endblock %}
+{% block scripts %}<script>
+document.querySelectorAll('[data-expand]').forEach(b => b.addEventListener('click', () => {
+  const t = document.getElementById(b.dataset.expand);
+  const open = t.classList.toggle('collapsed') === false;
+  t.rows = open ? Math.max(6, t.value.split('\n').length + 1) : 3;
+  b.textContent = open ? 'show less' : 'show all';
+}));
+</script>{% endblock %}

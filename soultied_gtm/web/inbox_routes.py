@@ -18,10 +18,24 @@ from .deps import get_conn, get_writer, page
 router = APIRouter()
 
 
+INBOX_TABS = [("all", "All", None), ("reddit", "Reddit", "reply"), ("instagram", "Instagram", "ig_comment"),
+              ("machine", "Machine messages", "nudge"), ("carousels", "Carousels", "post"), ("emails", "Emails", "email")]
+
+
 @router.get("/inbox", response_class=HTMLResponse)
-def inbox_page(request: Request, show: str = "pending", conn=Depends(get_conn)):
+def inbox_page(request: Request, show: str = "pending", kind: str = "all", conn=Depends(get_conn)):
+    show = "all" if show == "all" else "pending"
     where = "status='pending'" if show == "pending" else "1=1"
-    rows = conn.execute(f"SELECT * FROM outbox WHERE {where} ORDER BY id DESC LIMIT 100").fetchall()
+    by_kind = Counter({r[0]: r[1] for r in conn.execute(f"SELECT kind, COUNT(*) FROM outbox WHERE {where} GROUP BY kind")})
+    tabs = [{"key": k, "label": lbl, "n": (sum(by_kind.values()) if db_kind is None else by_kind.get(db_kind, 0))}
+            for k, lbl, db_kind in INBOX_TABS]
+    db_kind = {k: v for k, _, v in INBOX_TABS}.get(kind)
+    kind = kind if kind in {k for k, _, _ in INBOX_TABS} else "all"
+    params: tuple = ()
+    if db_kind:
+        where += " AND kind=?"
+        params = (db_kind,)
+    rows = conn.execute(f"SELECT * FROM outbox WHERE {where} ORDER BY id DESC LIMIT 100", params).fetchall()
     items = []
     for r in rows:
         meta = json.loads(r["meta_json"] or "{}")
@@ -33,7 +47,8 @@ def inbox_page(request: Request, show: str = "pending", conn=Depends(get_conn)):
                 slides = None
         items.append({"row": r, "reasons": json.loads(r["brand_reasons"] or "[]"), "meta": meta, "post": slides})
     log = conn.execute("SELECT * FROM decisions WHERE trigger LIKE 'outbox:%' ORDER BY id DESC LIMIT 30").fetchall()
-    return page(request, "inbox.html", items=items, show=show, summary=inbox.summary(conn), log=log)
+    return page(request, "inbox.html", items=items, show=show, kind=kind, tabs=tabs,
+                summary=inbox.summary(conn), log=log)
 
 
 def _back(show: str = "pending") -> RedirectResponse:

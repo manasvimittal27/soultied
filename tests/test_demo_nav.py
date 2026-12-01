@@ -75,3 +75,22 @@ def test_a_connection_can_be_closed_from_another_thread(tmp_path):
     t = threading.Thread(target=close)
     t.start(); t.join()
     assert errors == []
+
+
+def test_inbox_kind_tabs_filter_server_side(client, tmp_path):
+    from soultied_gtm import inbox
+    from soultied_gtm.ai import Writer
+    c = db.connect(tmp_path / "w.db")
+    db.init_db(c)
+    w = Writer(dry_run=True)
+    inbox.submit(c, w.write("reply", {}), target="https://example.org/r/1", why="reddit test")
+    inbox.submit(c, w.write("email", {}), target="list", why="email test")
+    c.close()
+    everything = client.get("/inbox").text
+    assert "2 waiting for you" in everything and re.search(r"Reddit <span class=\"n\">1</span>", everything)
+    reddit = client.get("/inbox?kind=reddit").text
+    assert "1 waiting for you" in reddit and '<span class="tag kind">Email</span>' not in reddit
+    assert '<span class="tag kind">Reddit reply</span>' in reddit
+    assert "Approve as is" in reddit and "Save my edit + approve" in reddit and ">Reject<" in reddit
+    assert "0 waiting for you" in client.get("/inbox?kind=carousels").text
+    assert "2 waiting for you" in client.get("/inbox?kind=nonsense").text

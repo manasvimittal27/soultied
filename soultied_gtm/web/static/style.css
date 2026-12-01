@@ -392,3 +392,26 @@ body.home { background: var(--starlight); }
   .funnel li.arrow { flex: none; flex-direction: row; gap: var(--s2); padding: 2px 0; }
   .funnel li.arrow { font-size: 0; } .funnel li.arrow::before { content: "↓"; font-size: 18px; }
 }
+
+/* Inbox triage (P0.5) */
+.tabbar { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: space-between;
+  position: sticky; top: 44px; z-index: 5; background: var(--paper); padding: var(--s2) 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0; border: var(--line) solid var(--ink); background: var(--paper-light); }
+.tabs a { padding: 6px 12px; text-decoration: none; color: var(--ink); font-size: var(--t-sm); border-right: 2px solid var(--paper); white-space: nowrap; }
+.tabs a:last-child { border-right: 0; }
+.tabs a:hover { background: var(--paper); }
+.tabs a.on { background: var(--ink); color: var(--paper-light); }
+.tabs a .n { display: inline-block; min-width: 20px; padding: 0 4px; margin-left: 2px; text-align: center; font-size: var(--t-xs);
+  background: var(--paper); color: var(--ink); }
+.tabs a.on .n { background: var(--butter); }
+.inbox-card { gap: var(--s2); }
+.inbox-card .where { overflow-wrap: anywhere; }
+.inbox-card textarea.collapsed { resize: vertical; }
+.clamp-2, .clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp-2 { -webkit-line-clamp: 2; } .clamp-3 { -webkit-line-clamp: 3; }
+.reject-form input { min-height: 40px; font-size: var(--t-sm); }
+.inbox-card .actions { align-items: center; }
+.reject-form { display: flex; gap: var(--s2); align-items: center; flex: 1 1 260px; }
+.reject-form input { flex: 1; min-width: 0; }
+.inbox-card label { margin: 0; }
+.inbox-card .px-btn { min-height: 40px; }
