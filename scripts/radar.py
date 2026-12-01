@@ -2,6 +2,7 @@
 
     python -m scripts.radar                      # sample posts, top 10 drafted
     python -m scripts.radar --top 5
+    python -m scripts.radar --source synthetic   # a busy day: 222 fictional posts, 13 subreddits (by siddo120)
     python -m scripts.radar --source reddit --subs LongDistance studyabroad   # needs .env keys
     python -m scripts.radar --source paste --add URL --title "..." --body "..." --hours-ago 2 --promo-ok
     python -m scripts.radar --source paste       # drafts anything pasted on /radar but not yet handled
@@ -22,7 +23,7 @@ from soultied_gtm.ai import Writer
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--source", choices=["sample", "reddit", "paste"], default="sample")
+    ap.add_argument("--source", choices=["sample", "synthetic", "reddit", "paste"], default="sample")
     ap.add_argument("--add", help="paste mode: a public Reddit post link you read yourself")
     ap.add_argument("--title", default="", help="paste mode: the post's title")
     ap.add_argument("--body", default="", help="paste mode: the post's text")
@@ -35,8 +36,8 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=8, help="parallel AI calls")
     args = ap.parse_args()
 
-    # Sample posts are frozen at 29 Nov 2026 07:00 UTC so "recent" stays meaningful in demos.
-    now = datetime(2026, 11, 29, 7, 0, tzinfo=timezone.utc) if args.source == "sample" else None
+    # Sample and synthetic posts are frozen at 29 Nov 2026 07:00 UTC so "recent" stays meaningful in demos.
+    now = datetime(2026, 11, 29, 7, 0, tzinfo=timezone.utc) if args.source in ("sample", "synthetic") else None
     writer = Writer()
     with db.session() as conn:
         radar.ensure_schema(conn)
@@ -50,6 +51,8 @@ def main() -> None:
                 print(f"Added {url}" + ("" if args.promo_ok else " (rules not confirmed: it will be a content idea, no reply)"))
         elif args.source == "sample":
             source = radar.SampleSource()
+        elif args.source == "synthetic":
+            source = radar.SyntheticSource(now=now)
         else:
             source = radar.RedditSource(args.subs)
         if args.fresh:

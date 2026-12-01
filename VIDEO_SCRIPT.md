@@ -11,7 +11,7 @@ moment happens the same way whatever time you record.
 Terminal 1, a fresh database and the app:
 
 ```
-cd ~/Downloads/soultied-gtm
+cd ~/Downloads/soultied-gtm-v8/soultied-gtm
 source .venv/bin/activate
 mv data/soultied.db data/soultied-before-video.db
 python -m scripts.machine reset-clock
@@ -21,7 +21,7 @@ python -m uvicorn soultied_gtm.web.app:app --reload
 Terminal 2, pin the clock to 7 pm Pune and pre-run the Instagram listener (live AI, about a minute):
 
 ```
-cd ~/Downloads/soultied-gtm
+cd ~/Downloads/soultied-gtm-v8/soultied-gtm
 source .venv/bin/activate
 H=$(python -c "from soultied_gtm import db, machine; from zoneinfo import ZoneInfo; c=db.connect(); machine.ensure_schema(c); n=machine.now(c).astimezone(ZoneInfo('Asia/Kolkata')); print(round((19-n.hour-n.minute/60)%24,2))")
 echo $H
@@ -57,7 +57,7 @@ Terminal font bigger (Cmd +), notifications off.
 | 3:30–3:45 | `python -m scripts.machine use 14` → 🔥 14 days, `grow_refer` for both | "Stage 3, keep and grow. Fourteen days of fire: we ask the happiest couples if they know another couple apart, because word of mouth seats 55% of partners." |
 | 3:45–4:00 | `python -m scripts.machine drift 6`: the risk bar climbs day by day, ⚑ at risk on day 5, a bring-back letter for each. Flash `/quiet` | "And before a couple goes quiet: a small model spots the drift about a week early, and sends one gentle idea, never a guilt trip. It beats the obvious rule at twice the precision." |
 | 4:00–4:35 | `/control?live=1`: the funnel, the three stage boxes, "Safety, counted" all 0 ✓, guards that fired, AI spend vs ₹4,000 | "The control room: the couples funnel, what each stage did, what's waiting for me, spend against the budget, and the safety numbers that must stay at zero." |
-| 4:35–4:50 | `python -m pytest -q` → 166 passed | "166 tests, one for each rule. About ₹400 a month in AI, three to four founder hours a week." |
+| 4:35–4:50 | `python -m pytest -q` → 177 passed | "177 tests, one for each rule. About ₹400 a month in AI, three to four founder hours a week." |
 
 ## If something goes wrong on camera
 - OpenAI is slow or fails: the listeners fall back to safe templates with a warning. Say so; it's a real failure path.

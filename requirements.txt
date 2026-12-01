@@ -9,6 +9,7 @@ jinja2>=3.1
 python-multipart>=0.0.9
 pillow>=10.4
 httpx>=0.27             # FastAPI's test client
+openpyxl>=3.1           # the Excel review sheet
 
 # Added in later phases:
 anthropic>=0.40       # Stage 1+: drafting and brand review (use ONE provider; dry-run without a key)

@@ -85,7 +85,7 @@ class Signal:
     moment: str
     score: float
     reason: str
-    flags: list[str] = field(default_factory=list)   # minor | sad_moment | spam | no_advice
+    flags: list[str] = field(default_factory=list)   # distress | minor | sad_moment | spam | no_advice
     # Audit fields: what the free keyword pass said, and whether the AI was asked.
     base_intent: str = ""
     ai_used: bool = False
@@ -117,6 +117,33 @@ class SampleSource:
         return [Post(p["id"], p["url"], p["community"], p["created_at"], p["title"], p["body"],
                      bool(p.get("community_rules", {}).get("self_promo_allowed", True)))
                 for p in data["posts"]]
+
+
+SYNTHETIC_PATH = config.DATA_DIR / "synthetic_reddit_posts.json"
+
+
+class SyntheticSource:
+    """A busy synthetic day: ~222 fictional posts across 13 subreddits, with noise and
+    safety traps mixed in (generator by siddo120: scripts/make_synthetic.py).
+
+    Timestamps are re-based so the newest post is `now`, which keeps "recent" meaningful
+    whenever the demo runs. Only subreddits marked promo=open allow a disclosed reply;
+    strict and unknown ones become content ideas, same as an unconfirmed pasted post."""
+
+    def __init__(self, path: Path = SYNTHETIC_PATH, now: datetime | None = None):
+        self.path, self.now = path, now or datetime.now(timezone.utc)
+
+    def fetch(self) -> list[Post]:
+        subs = json.loads(self.path.read_text(encoding="utf-8"))["subreddits"]
+        newest = max(p["created_utc"] for s in subs.values() for p in s["posts"])
+        out: list[Post] = []
+        for name, s in subs.items():
+            promo_ok = s.get("promo") == "open"
+            for p in s["posts"]:
+                created = self.now - timedelta(seconds=newest - p["created_utc"])
+                out.append(Post(p["id"], p["url"], f"r/{name}", created.isoformat(timespec="seconds"),
+                                p["title"], p.get("selftext", ""), promo_ok))
+        return out
 
 
 class RedditSource:
@@ -230,6 +257,10 @@ MINOR = r"(\b1[3-7] ?[fm]\b|\bi'?m 1[3-7]\b|\b1[3-7] (years old|yo)\b|high schoo
 SAD = r"(broke up|break ?up|breaking up|dumped|cheat|passed away|funeral|grief|divorc|move on)"
 SPAM = r"(promo code|link in bio|dm me|\$\d+ a month|earn money|limited stock|% off)"
 NO_ADVICE = r"(no advice|just (need(ed)? to )?vent)"
+# Someone who may be in crisis never gets a marketing reply. Keyword hits are a hard skip
+# before any AI call, and the AI can add this flag but never remove it.
+DISTRESS = (r"(self[ -]?harm|suicid|kill myself|want to die|wanna die|end it all|end my life|hurt(ing)? myself|"
+            r"dark thoughts|don'?t want to (be here|live)|no reason to live|cutting again)")
 CLOSED = r"(closed the distance|signed the lease)"
 MOMENT_RULES = [
     ("airport_goodbye", r"(airport|dropped (her|him) at|goodbye)"),
@@ -253,7 +284,8 @@ class KeywordClassifier:
 
     def classify(self, post: Post) -> Signal:
         t = post.text.lower()
-        flags = [f for f, pat in (("minor", MINOR), ("sad_moment", SAD), ("spam", SPAM), ("no_advice", NO_ADVICE)) if re.search(pat, t)]
+        flags = [f for f, pat in (("distress", DISTRESS), ("minor", MINOR), ("sad_moment", SAD), ("spam", SPAM),
+                                  ("no_advice", NO_ADVICE)) if re.search(pat, t)]
         rel, ldr = bool(re.search(REL, t)), bool(re.search(LDR, t))
         why: list[str] = []
         if re.search(CLOSED, t):
@@ -299,7 +331,8 @@ intent: one of {intents}
 moment: one of {moments}
 score: 0-1, how welcome a kind, helpful reply about staying close would be
 flags: only these, and ONLY when clearly true:
-  minor = the poster says or clearly implies they are under 18
+  distress = the poster mentions self-harm, suicide, wanting to die, or seems to be in crisis
+  minor =the poster says or clearly implies they are under 18
   sad_moment = a breakup, a death or bereavement, a divorce, cheating or abuse.
                Missing a partner, a hard goodbye, an emotional airport moment, a visa wait or
                a sad Sunday is NORMAL long distance and is NOT a sad_moment.
@@ -319,8 +352,8 @@ class LLMClassifier:
 
     Safety merge rules (why each is different):
       * keyword flags always stay: the AI can't remove a safety flag the rules found;
-      * AI 'minor' and 'spam' flags are always accepted: child safety and spam are
-        cases where we would rather over-skip;
+      * AI 'distress', 'minor' and 'spam' flags are always accepted: someone in crisis,
+        child safety and spam are cases where we would rather over-skip;
       * AI 'sad_moment' and 'no_advice' flags need evidence (matching words in the
         post). Without it they are overruled and logged, because over-flagging
         normal long-distance feelings would silence exactly the people we can help.
@@ -351,11 +384,11 @@ class LLMClassifier:
             return base   # unreadable answer: fall back to the transparent baseline
         intent = d.get("intent") if d.get("intent") in INTENTS else base.intent
         moment = d.get("moment") if d.get("moment") in MOMENTS else base.moment
-        ai_flags = {f for f in d.get("flags", []) if f in ("minor", "sad_moment", "spam", "no_advice")}
+        ai_flags = {f for f in d.get("flags", []) if f in ("distress", "minor", "sad_moment", "spam", "no_advice")}
         evidence = f"{d.get('evidence', '')} {post.text}"
         flags, overruled = set(base.flags), []
         for f in ai_flags:
-            if f in ("minor", "spam"):
+            if f in ("distress", "minor", "spam"):
                 flags.add(f)
             elif f == "sad_moment" and GRIEF_EVIDENCE.search(post.text):
                 flags.add(f)
@@ -387,6 +420,7 @@ def agreement(results: list["Result"]) -> dict[str, int | float]:
 
 # ---------------------------------------------------------------- pipeline
 SKIP_REASONS = {
+    "distress": "the poster may be in crisis: never market; a person should read it",
     "minor": "poster may be under 18: never market to minors",
     "sad_moment": "breakup, loss or grief: no marketing at sad moments",
     "spam": "spam or an ad",
@@ -396,7 +430,7 @@ SKIP_REASONS = {
 
 def safety_check(post: Post, sig: Signal) -> tuple[str, str] | None:
     """Return (action, reason) if the post must not get a reply, else None."""
-    for flag in ("minor", "sad_moment", "spam", "no_advice"):
+    for flag in ("distress", "minor", "sad_moment", "spam", "no_advice"):
         if flag in sig.flags:
             return "skipped", SKIP_REASONS[flag]
     if sig.intent == "not_relevant":

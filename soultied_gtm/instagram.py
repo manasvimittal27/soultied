@@ -368,6 +368,7 @@ EN_WORDS = {"the", "and", "i", "you", "my", "is", "to", "a", "it", "of", "in", "
             "how", "so", "but", "this", "that", "me", "are", "do", "just", "our", "what", "be", "on", "at", "him", "her"}
 
 REASONS = {
+    "distress": "the poster may be in crisis: a brand never comments; a person should read it",
     "minor": "poster may be under 18 (school signs): never market to minors",
     "sad": "breakup, loss, grief or abuse: no brand comments at sad moments",
     "explicit": "explicit or adult content: a brand never comments here",
@@ -413,6 +414,7 @@ def ig_safety(conn: sqlite3.Connection, post: InstagramPost, sig: radar.Signal, 
     Order matters: the most protective reason wins."""
     t = post.caption
     checks = [
+        ("distress", "distress" in sig.flags),
         ("minor", "minor" in sig.flags or bool(SCHOOL.search(t))),
         ("sad", "sad_moment" in sig.flags or bool(ABUSE.search(t))),
         ("explicit", bool(EXPLICIT.search(t))),

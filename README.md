@@ -7,6 +7,11 @@ getting the partner into the second seat and making the first week good.
 > All user data is mocked, in the starter-pack event format. Aanya and Rohan are
 > Soultied's fictional demo couple. Nothing here contacts real people.
 
+**Team:** Manasvi Mittal ([@manasvimittal27](https://github.com/manasvimittal27)) and
+siddo120 ([@siddo120](https://github.com/siddo120)), co-author: the synthetic Reddit day
+(`scripts/make_synthetic.py`) and the Excel review sheet design (`scripts/review_sheet.py`)
+come from his Stage 1 engine.
+
 ## Start here (2 minutes)
 
 ```bash
@@ -162,6 +167,37 @@ The pipeline is **fetch → classify → safety filters → rank → draft top 1
 
 Sample posts live in `data/sample_posts.json` (made by `scripts/data_src/make_sample_posts.py`).
 They're fictional, and their links use the reserved `sample.invalid` domain.
+
+### A busy day: the synthetic source (by siddo120)
+
+```bash
+python -m scripts.radar --source synthetic --fresh   # 222 fictional posts across 13 subreddits
+python -m scripts.make_synthetic                     # regenerate data/synthetic_reddit_posts.json (seed 7)
+```
+
+The 60 sample posts show each rule once; the synthetic day shows them **at volume**: 13 subreddits, with
+off-topic noise, posts from minors, breakups and crisis posts mixed in the way a real daily pull looks. Each
+subreddit carries a promotion level (`open`, `strict`, `unknown`). Only `open` gets a disclosed reply;
+`strict` and `unknown` are treated as "no", so those questions become content ideas. In dry-run, 222 posts
+give **3 replies, 58 content ideas and 161 skips**, every one with a reason on `/radar`. Timestamps are
+re-based so the newest post is always "now". No usernames are stored, even fake ones.
+
+Running it found a gap: there was no rule for someone in crisis. Posts that mention self-harm, suicide or
+wanting to die are now flagged **`distress`** by the free keyword pass, before any AI call, and skipped on
+Reddit and Instagram. The AI may add this flag but can never remove it.
+
+### The review sheet: the inbox in Excel (design by siddo120)
+
+```bash
+python -m scripts.review_sheet export                 # pending drafts -> data/exports/review_<time>.xlsx
+python -m scripts.review_sheet import data/exports/review_<time>.xlsx
+```
+
+For a founder working offline or on a phone: one row per pending draft (where, what the post was about, why
+it was drafted, the draft, its brand check), then a yellow **Approve / Edit / Reject** dropdown, "your edit"
+and "reject reason". Import applies the decisions through the same inbox state machine as `/inbox`, logged
+as "founder (sheet)". Items already decided on `/inbox` are reported as already handled, blank rows stay
+pending, and nothing is ever posted from the sheet.
 
 ## Run Stage 1: the Instagram listener
 
@@ -398,6 +434,8 @@ soultied_gtm/
     templates/    Jinja pages; _card.html is the couple card
     static/       style.css, Pixelify Sans font files
 scripts/simulate.py   CLI
+scripts/make_synthetic.py  the synthetic Reddit day (by siddo120)
+scripts/review_sheet.py    the inbox as an Excel sheet (export / import)
 tests/                test_phase1.py (events, simulator), test_web.py (app + invite rules)
 ```
 
