@@ -1,20 +1,35 @@
 {% extends "base.html" %}
 {% block title %}Events · Soultied mock{% endblock %}
+{% block body_class %}console{% endblock %}
 {% block content %}
 {% with active='events' %}{% include "_nav.html" %}{% endwith %}
-<div class="wrap wide">
-  <span class="eyebrow">Data · the live event stream</span>
-  <h1>Events</h1>
-  <p class="muted">Every action in the mock app writes one starter-pack event. Duplicates and invalid events are kept below, never silently dropped.</p>
-  <div style="overflow-x:auto"><table>
+<div class="wrap wide stack">
+  <div>
+    <span class="eyebrow">Data · the live event stream</span>
+    <h1>Events</h1>
+    <p class="muted">Every action in the mock app writes one starter-pack event. Duplicates and invalid events are kept below, never silently dropped.</p>
+  </div>
+  <form class="cluster wide filters" method="get" action="/admin/events">
+    <label>Event <select name="event"><option value="">all</option>{% for k in kinds %}<option value="{{ k }}"{% if k == f_event %} selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>
+    <label>Place <select name="place"><option value="">all</option>{% for p in places %}<option value="{{ p }}"{% if p == f_place %} selected{% endif %}>{{ p }}</option>{% endfor %}</select></label>
+    <button class="px-btn secondary" type="submit">Filter</button>
+    {% if f_event or f_place %}<a class="px-quiet" href="/admin/events">clear</a>{% endif %}
+    <span class="meta push">{{ events|length }} shown{{ ' (latest 200)' if events|length == 200 }}</span>
+  </form>
+  <div class="table-scroll"><table class="data-table">
     <tr><th>#</th><th>Event</th><th>At</th><th>Place</th><th>User</th><th>Source</th><th>Channel</th><th>Consent</th><th>Payload</th></tr>
-    {% for e in events %}<tr><td>{{ e.id }}</td><td><span class="tag">{{ e.event }}</span></td><td>{{ e.at }}</td><td>{{ e.place_id or '' }}</td><td>{{ e.user_id }}</td><td>{{ e.source or '' }}</td><td>{{ e.channel or '' }}</td><td><code>{{ e.consent_json }}</code></td><td>{% if e.payload_json != '{}' %}<code>{{ e.payload_json }}</code>{% endif %}</td></tr>{% endfor %}
+    {% for e in events %}{% set cons = e.consent_json|fromjson if e.consent_json else {} %}
+    <tr><td>{{ e.id }}</td><td><a class="tag kind" href="/admin/events?event={{ e.event }}">{{ e.event }}</a></td><td class="nowrap" title="{{ e.at }}">{{ e.at[5:16].replace('T', ' ') }}</td>
+      <td>{% if e.place_id %}<a href="/admin/events?place={{ e.place_id }}">{{ e.place_id }}</a>{% endif %}</td><td>{{ e.user_id }}</td><td>{{ e.source or '' }}</td><td>{{ e.channel or '' }}</td>
+      <td class="nowrap"><span class="tag {{ 's-ok' if cons.get('email') else 'dim' }}">email {{ '✓' if cons.get('email') else '–' }}</span> <span class="tag {{ 's-ok' if cons.get('push') else 'dim' }}">push {{ '✓' if cons.get('push') else '–' }}</span></td>
+      <td>{% if e.payload_json and e.payload_json != '{}' %}<details><summary class="meta">payload</summary><code>{{ e.payload_json }}</code></details>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="9">No events match.</td></tr>{% endfor %}
   </table></div>
   <h2>Ignored</h2>
-  <div style="overflow-x:auto"><table>
+  <div class="table-scroll"><table class="data-table">
     <tr><th>When</th><th>Event</th><th>Reason</th></tr>
-    {% for r in rejections %}<tr><td>{{ r.logged_at }}</td><td>{{ r.event }}</td><td>{{ r.reason }}</td></tr>{% else %}<tr><td colspan="3">Nothing ignored yet.</td></tr>{% endfor %}
+    {% for r in rejections %}<tr><td class="nowrap">{{ r.logged_at }}</td><td>{{ r.event }}</td><td>{{ r.reason }}</td></tr>{% else %}<tr><td colspan="3">Nothing ignored yet.</td></tr>{% endfor %}
   </table></div>
-  <p class="small muted">JSON: <a href="/api/events">/api/events</a></p>
+  <p class="meta">JSON: <a href="/api/events">/api/events</a></p>
 </div>
 {% endblock %}

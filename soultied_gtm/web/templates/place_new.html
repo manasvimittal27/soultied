@@ -1,19 +1,38 @@
 {% extends "base.html" %}
 {% from "_card.html" import card, card_back %}
 {% block title %}Build your place · Soultied{% endblock %}
+{% block body_class %}night{% endblock %}
 {% block content %}
-<form class="wrap" method="post" action="/place/new">
-  <span class="eyebrow">Hi {{ user.name }}</span>
-  <h1>Who's the place for?</h1>
-  <p class="muted">Your place has two seats. One is yours.</p>
-  <div><label for="partner">Your person's first name</label><input id="partner" name="partner_name" type="text" maxlength="20" required value="Rohan"></div>
-  <div><label for="ptz">Where's your person? (optional)</label>
-    <select id="ptz" name="partner_timezone">
-      <option value="">Not sure</option>
-      {% for tz in timezones %}<option value="{{ tz }}"{% if tz == 'Europe/London' %} selected{% endif %}>{{ tz.replace('_', ' ') }}</option>{% endfor %}
-    </select>
-    <p class="small muted" style="margin-top:6px">Only used to suggest a good time to send the invite, so it lands in their evening, not at 3 AM.</p>
-  </div>
-  <button class="btn" type="submit">Build our place</button>
-</form>
+{% set preview = {"frame": "terracotta", "scene": "night", "title": user.name ~ " & Rohan", "line": "Same couch, different cities. Come sit with me.",
+                  "from_name": user.name, "to_name": "Rohan", "initials": (user.name[:1] ~ "+R")|upper} %}
+<main class="build-room">
+  <div class="float build-card" aria-live="polite">{{ card(preview, id="preview") }}</div>
+  <form class="px-panel build-form" method="post" action="/place/new">
+    <span class="eyebrow">Hi {{ user.name }}</span>
+    <h1>Who's the place for?</h1>
+    <p class="muted">Your place has two seats. One is yours. Watch their name land on the card.</p>
+    <div><label for="partner">Your person's first name</label><input id="partner" name="partner_name" type="text" maxlength="20" required value="Rohan" autocomplete="off"></div>
+    <div><label for="ptz">Where's your person? (optional)</label>
+      <select id="ptz" name="partner_timezone">
+        <option value="">Not sure</option>
+        {% for tz in timezones %}<option value="{{ tz }}"{% if tz == 'Europe/London' %} selected{% endif %}>{{ tz.replace('_', ' ') }}</option>{% endfor %}
+      </select>
+      <p class="meta hint">Only used to suggest a good time to send the invite, so it lands in their evening, not at 3 AM.</p>
+    </div>
+    <button class="px-btn ink block" type="submit">Build our place</button>
+  </form>
+</main>
 {% endblock %}
+{% block scripts %}<script>
+(() => {
+  const me = {{ user.name|tojson }};
+  const input = document.getElementById('partner');
+  const card = document.getElementById('preview');
+  const set = (k, v) => card.querySelectorAll('[data-bind="' + k + '"]').forEach(el => el.textContent = v);
+  const update = () => {
+    const who = (input.value.trim() || 'your person').slice(0, 20);
+    set('to', who); set('title', me + ' & ' + who);
+  };
+  input.addEventListener('input', update); update();
+})();
+</script>{% endblock %}

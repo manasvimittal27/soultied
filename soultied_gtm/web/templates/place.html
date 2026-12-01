@@ -1,22 +1,60 @@
 {% extends "base.html" %}
-{% from "_card.html" import card, card_back %}
+{% from "_card.html" import card, rects %}
 {% block title %}Our place · Soultied{% endblock %}
+{% block body_class %}night{% endblock %}
 {% block content %}
-<div class="stage">
-  <span class="star" style="left:7%;top:12%"></span><span class="star" style="left:90%;top:24%;animation-delay:1s"></span>
-  <div class="float">{{ card(c, joined=joined, id="status") }}</div>
-</div>
-<div class="wrap wide">
-  <span class="eyebrow">Our place · {{ place.place_id }}</span>
-  {% if joined %}<h1>Both seats are filled.</h1><p class="muted">{{ c.to_name }} took their spot. The first-week plan starts now (Phase 3).</p>
-  {% else %}<h1>One seat is still empty.</h1><p class="muted">Waiting for {{ c.to_name }}. If the invite sits unopened for a day, the machine will suggest a nudge for you to send (Phase 3).</p>
-  <div><a class="ghost" href="/place/{{ place.place_id }}/share">Send the invite again</a> · <a class="ghost" href="/invite/{{ place.invite_token }}" target="_blank">Open the invite as {{ c.to_name }} would</a></div>{% endif %}
-  <h2>What happened, in events</h2>
-  <p class="small muted">Starter-pack event format. This is the stream the machine will listen to.</p>
-  <div style="overflow-x:auto"><table>
-    <tr><th>Event</th><th>At (actor's local time)</th><th>Who</th><th>Channel</th><th>Details</th></tr>
-    {% for e in events %}<tr><td><span class="tag">{{ e.event }}</span></td><td>{{ e.at }}</td><td>{{ e.user_id }}</td><td>{{ e.channel or '' }}</td><td>{% if e.payload_json != '{}' %}<code>{{ e.payload_json }}</code>{% endif %}</td></tr>{% endfor %}
-  </table></div>
-  <a class="ghost" href="/admin/events">All events →</a>
-</div>
+{% set plan_label = {'week1_letter': "Tonight's letter", 'week1_game': 'First game together', 'week1_movie': 'First movie night', 'week1_fire': 'The fire turns one week old'} %}
+<main class="place-room">
+  <figure class="room-view" aria-label="{{ 'Both of you in the room' if joined else 'The room, one spot still empty' }}">
+    <svg viewBox="0 0 80 52" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+      <defs><radialGradient id="fireglow"><stop offset="0" stop-color="#E2B359" stop-opacity=".6"/><stop offset="1" stop-color="#E2B359" stop-opacity="0"/></radialGradient></defs>
+      {{ rects(px.SCENES.room) }}
+      {% if joined %}{{ rects(px.ROOM_FIRE_LIT) }}<ellipse cx="67" cy="34" rx="14" ry="10" fill="url(#fireglow)"/>{% else %}{{ rects(px.ROOM_FIRE_OFF) }}{% endif %}
+      <g transform="translate({{ px.A_AT[0] }},{{ px.A_AT[1] }})">{{ rects(px.SPRITE_A) }}</g>
+      {% if joined %}
+      <g transform="translate({{ px.B_AT[0] }},{{ px.B_AT[1] }})">{{ rects(px.SPRITE_B) }}</g>
+      <g class="st-up">{{ rects(px.HEART) }}</g>
+      {% else %}
+      <g class="st-pulse" transform="translate({{ px.B_AT[0] }},{{ px.B_AT[1] }})" fill="none" stroke="#E2B359" stroke-width="0.6" stroke-dasharray="1 1">
+        {% for (x, y, w, h) in px.SPOT_OUTLINE %}<rect x="{{ x }}" y="{{ y }}" width="{{ w }}" height="{{ h }}"/>{% endfor %}
+      </g>
+      {% endif %}
+    </svg>
+    <figcaption class="room-status">
+      <span><b>Seats</b> {{ '2 of 2' if joined else '1 of 2' }}</span>
+      <span><b>The fire</b> {% if joined %}Lit · day {{ day or 1 }}{% else %}Waiting for {{ c.to_name }}{% endif %}</span>
+    </figcaption>
+  </figure>
+
+  <section class="place-side">
+    <div class="px-panel">
+      <span class="eyebrow">{{ c.title }}</span>
+      {% if joined %}<h1>Both seats are filled.</h1>
+      <p class="muted">{{ c.to_name }} took their spot. Your first week together has started.</p>
+      {% else %}<h1>One seat is still empty.</h1>
+      <p class="muted">Waiting for {{ c.to_name }}. If the invite sits unopened for a day, Soultied will suggest a gentle reminder for you to send. It never messages {{ c.to_name }} itself.</p>
+      <div class="cluster wide"><a class="px-btn" href="/place/{{ place.place_id }}/share">Send the invite again</a>
+        <a class="px-quiet" href="/invite/{{ place.invite_token }}" target="_blank">Open the invite as {{ c.to_name }} would</a></div>{% endif %}
+    </div>
+
+    {% if joined %}
+    <div class="px-panel letter">
+      <span class="eyebrow">Tonight's letter</span>
+      <span class="title">Three cards, answered by both of you</span>
+      <ol>
+        <li>What did today smell like where you are?</li>
+        <li>One small thing you'd do together if you were in the same city tonight.</li>
+        <li>A song that's been stuck in your head this week.</li>
+      </ol>
+      <span class="meta">Opens at 9 pm your time. You'll see each other's answers once you've both written.</span>
+    </div>
+    <div class="px-panel">
+      <span class="title">Your first week</span>
+      {% if plan %}<ul class="week">{% for p in plan %}<li><span class="tag s-{{ 'sent' if p.status == 'sent' else 'waiting' }}">{{ 'sent' if p.status == 'sent' else 'planned' }}</span> {{ plan_label.get(p.trigger, p.trigger) }} <span class="meta">· {{ p.channel }}</span></li>{% endfor %}</ul>
+      {% else %}<p class="meta">A gentle plan for your first seven days will appear here: tonight's letter, a first game, a movie night, and your fire's first week.</p>{% endif %}
+    </div>
+    {% endif %}
+    <div class="place-card">{{ card(c, joined=joined, id="status") }}</div>
+  </section>
+</main>
 {% endblock %}

@@ -283,8 +283,20 @@ def shared(request: Request, place_id: str, body: ShareIn, conn=Depends(get_conn
 @app.get("/place/{place_id}", response_class=HTMLResponse)
 def place_status(request: Request, place_id: str, conn=Depends(get_conn)):
     _, place = own_place(request, conn, place_id)
-    events = conn.execute("SELECT * FROM events WHERE place_id=? ORDER BY id", (place_id,)).fetchall()
-    return page(request, "place.html", place=place, c=card_ctx(place), joined=bool(place["partner_id"]), events=events)
+    joined = bool(place["partner_id"])
+    day, plan = None, []
+    if joined:
+        row = conn.execute("SELECT at FROM events WHERE place_id=? AND event='partner_joined' ORDER BY id LIMIT 1",
+                           (place_id,)).fetchone()
+        try:
+            from .. import machine
+            now = machine.now(conn)
+            day = max(1, (now - datetime.fromisoformat(row["at"]).astimezone(now.tzinfo)).days + 1) if row else 1
+            plan = conn.execute("SELECT trigger, channel, send_at, status FROM scheduled_sends WHERE place_id=?"
+                                " AND trigger LIKE 'week1_%' ORDER BY send_at", (place_id,)).fetchall()
+        except Exception:                                    # machine tables not created yet: room still renders
+            day = day or 1
+    return page(request, "place.html", place=place, c=card_ctx(place), joined=joined, day=day, plan=plan)
 
 
 # ----------------------------------------------------------------- invite ---
@@ -368,10 +380,18 @@ def welcome(request: Request, token: str, conn=Depends(get_conn)):
 
 # ------------------------------------------------------------------ admin ---
 @app.get("/admin/events", response_class=HTMLResponse)
-def admin_events(request: Request, conn=Depends(get_conn)):
-    events = conn.execute("SELECT * FROM events WHERE run_id='live' ORDER BY id DESC LIMIT 200").fetchall()
+def admin_events(request: Request, event: str = "", place: str = "", conn=Depends(get_conn)):
+    where, params = ["run_id='live'"], []
+    if event:
+        where.append("event=?"); params.append(event)
+    if place:
+        where.append("place_id=?"); params.append(place)
+    events = conn.execute(f"SELECT * FROM events WHERE {' AND '.join(where)} ORDER BY id DESC LIMIT 200", params).fetchall()
+    kinds = [r[0] for r in conn.execute("SELECT DISTINCT event FROM events WHERE run_id='live' ORDER BY event")]
+    places = [r[0] for r in conn.execute("SELECT DISTINCT place_id FROM events WHERE run_id='live' AND place_id IS NOT NULL ORDER BY place_id")]
     rejections = conn.execute("SELECT * FROM event_rejections WHERE run_id='live' ORDER BY id DESC LIMIT 50").fetchall()
-    return page(request, "admin_events.html", events=events, rejections=rejections)
+    return page(request, "admin_events.html", events=events, rejections=rejections, kinds=kinds, places=places,
+                f_event=event, f_place=place)
 
 
 @app.get("/api/events")
