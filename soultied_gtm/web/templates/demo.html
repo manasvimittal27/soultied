@@ -1,68 +1,65 @@
 {% extends "base.html" %}
 {% block title %}Start here · Soultied GTM machine{% endblock %}
+{% block body_class %}console{% endblock %}
 {% block content %}
 {% with active='demo' %}{% include "_nav.html" %}{% endwith %}
-<div class="wrap wide" style="display:flex;flex-direction:column;gap:16px">
+<div class="wrap wide stack">
 
   <div>
     <span class="eyebrow">Case Union 4.0 · Soultied · start here</span>
-    <h1 style="margin:4px 0 8px;font-size:40px">Win couples, not users.</h1>
-    <p style="font-size:17px;max-width:820px">Soultied is only worth something when both seats are full. In 8 weeks, <b>840 rooms</b> were built by one person
+    <h1 class="hero-title">Win couples, not users.</h1>
+    <p class="lede">Soultied is only worth something when both seats are full. In 8 weeks, <b>840 rooms</b> were built by one person
       and never got a second: a <b>42.6%</b> second-seat rate. This machine runs Soultied's go-to-market around the couple:
       it finds couples at the right moment, fills the empty second seat, and keeps them together. AI writes the words; code
       enforces the rules; <b>a person approves anything public.</b></p>
-    <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:10px">
-      {% if cfg.DEMO_VIDEO_URL %}<a class="btn" href="{{ cfg.DEMO_VIDEO_URL }}" target="_blank" rel="noopener">▶ Watch the 5-minute demo</a>{% endif %}
-      {% if has_pdfs %}<a class="btn gold" href="/submission/Soultied_deck.pdf" target="_blank">Deck (PDF)</a>
-      <a class="btn gold" href="/submission/Soultied_run_sheet.pdf" target="_blank">Run sheet (PDF)</a>{% endif %}
-      <a class="btn" href="{{ cfg.REPO_URL }}" target="_blank" rel="noopener">Code on GitHub ↗</a>
-      <a class="btn sage" href="/control?live=1">Control room, live</a>
+    <div class="cluster wide cta-row">
+      {% if cfg.DEMO_VIDEO_URL %}<a class="px-btn ink" href="{{ cfg.DEMO_VIDEO_URL }}" target="_blank" rel="noopener">▶ Watch the 5-minute demo</a>{% endif %}
+      {% if has_pdfs %}<a class="px-btn gold" href="/submission/Soultied_deck.pdf" target="_blank">Deck (PDF)</a>
+      <a class="px-btn gold" href="/submission/Soultied_run_sheet.pdf" target="_blank">Run sheet (PDF)</a>{% endif %}
+      <a class="px-btn secondary" href="{{ cfg.REPO_URL }}" target="_blank" rel="noopener">Code on GitHub ↗</a>
+      <a class="px-btn" href="/control?live=1">Control room, live</a>
     </div>
   </div>
 
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
-    <div class="panel" style="padding:12px"><div class="small muted">Second seat, live</div>
-      <div style="font-size:30px">{{ '%.0f'|format(s.seat_rate * 100) }}%</div><div class="small">case baseline 42.6%</div></div>
-    <div class="panel" style="padding:12px"><div class="small muted">Waiting for a person</div>
-      <div style="font-size:30px">{{ s.waiting_total }}</div><div class="small"><a href="/inbox">open the inbox →</a></div></div>
-    <div class="panel" style="padding:12px"><div class="small muted">Safety counts at zero</div>
-      <div style="font-size:30px">{{ safe_zero }} / {{ safe_total }} {{ '✓' if safe_zero == safe_total else '✕' }}</div><div class="small"><a href="/control">see which</a></div></div>
-    <div class="panel" style="padding:12px"><div class="small muted">AI spend this month</div>
-      <div style="font-size:30px">₹{{ '%.0f'|format(s.spend) }}</div><div class="small">of ₹4,000 · no ads</div></div>
+  <div class="grid-4">
+    <div class="px-panel tight stat"><span class="label">Second seat, live</span><span class="num">{{ '%.0f'|format(s.seat_rate * 100) }}%</span><span class="delta">case baseline 42.6%</span></div>
+    <div class="px-panel tight stat"><span class="label">Waiting for a person</span><span class="num">{{ s.waiting_total }}</span><span class="delta"><a href="/inbox">open the inbox →</a></span></div>
+    <div class="px-panel tight stat"><span class="label">Safety counts at zero</span><span class="num">{{ safe_zero }} / {{ safe_total }} {{ '✓' if safe_zero == safe_total else '✕' }}</span><span class="delta"><a href="/control">see which</a></span></div>
+    <div class="px-panel tight stat"><span class="label">AI spend this month</span><span class="num">₹{{ '%.0f'|format(s.spend) }}</span><span class="delta">of ₹4,000 · no ads</span></div>
   </div>
 
-  <h2 style="margin:8px 0 0">The machine, one stage at a time</h2>
-  <div style="display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px">
-    <div class="panel" style="display:flex;flex-direction:column;gap:8px">
-      <span class="tag" style="align-self:flex-start;background:var(--sage)">① Find</span>
+  <h2>The machine, one stage at a time</h2>
+  <div class="grid-3 seat-wide">
+    <div class="px-panel">
+      <span class="stage-chip find">① Find</span>
       <p class="small"><b>Problem:</b> no ad budget, and couples only search for help at a moment (a visa, an airport goodbye).</p>
       <p class="small"><b>What runs:</b> listeners on Reddit and Instagram rank public posts, skip anyone unsafe to approach, and draft
         a disclosed reply or a kind comment. A free "when are we both awake?" tool and 3 carousels a week. No cold DMs, no scraping.</p>
       <p class="small"><b>Watch:</b> couples per 100 sign-ups, by source.</p>
-      <div class="row" style="flex-wrap:wrap;gap:6px"><a class="ghost" href="/radar">Reddit</a><a class="ghost" href="/instagram">Instagram</a><a class="ghost" href="/awake" target="_blank">Awake tool ↗</a></div>
+      <div class="cluster wide"><a class="px-quiet" href="/radar">Reddit</a><a class="px-quiet" href="/instagram">Instagram</a><a class="px-quiet" href="/awake" target="_blank">Awake tool ↗</a></div>
     </div>
-    <div class="panel" style="display:flex;flex-direction:column;gap:8px;border-color:var(--terracotta);box-shadow:6px 6px 0 var(--terracotta)">
-      <span class="tag" style="align-self:flex-start;background:var(--terracotta);color:#FFF8EA">② Seat · the core, built deepest</span>
+    <div class="px-panel accent">
+      <span class="stage-chip seat">② Seat · the core, built deepest</span>
       <p class="small"><b>Problem:</b> the partner never chose Soultied; their whole funnel is one link. The empty seat leaks twice: A doesn't send, B doesn't accept.</p>
       <p class="small"><b>What runs:</b> A decorates a couple card, and B gets a card with their name and an empty "your spot". The machine nudges A (never B) at most 3 times,
         through a rules gate (consent, quiet hours, approval), then plans a first week for both. An uplift model scores each nudge and flags the ones that would only annoy.</p>
       <p class="small"><b>Watch:</b> second-seat rate · partner joined within 72 h.</p>
-      <div class="row" style="flex-wrap:wrap;gap:6px"><a class="ghost" href="/" target="_blank">The card invite ↗</a><a class="ghost" href="/uplift">Smarter nudges</a></div>
+      <div class="cluster wide"><a class="px-quiet" href="/" target="_blank">The card invite ↗</a><a class="px-quiet" href="/uplift">Smarter nudges</a></div>
     </div>
-    <div class="panel" style="display:flex;flex-direction:column;gap:8px">
-      <span class="tag" style="align-self:flex-start">③ Keep &amp; grow</span>
+    <div class="px-panel">
+      <span class="stage-chip keep">③ Keep &amp; grow</span>
       <p class="small"><b>Problem:</b> a seated couple can still drift, and word of mouth (55% seat rate) is the best channel Soultied has.</p>
       <p class="small"><b>What runs:</b> after a 14-day fire, "know another couple apart?"; one honest Plus offer at a free limit; an India "nothing renews by itself" reminder;
         and a drift model that sends one gentle letter about a week before a couple goes quiet.</p>
       <p class="small"><b>Watch:</b> both back in week 2 · referral sign-ups · Plus.</p>
-      <div class="row" style="flex-wrap:wrap;gap:6px"><a class="ghost" href="/quiet">Drift watch</a><a class="ghost" href="/control">Control room</a></div>
+      <div class="cluster wide"><a class="px-quiet" href="/quiet">Drift watch</a><a class="px-quiet" href="/control">Control room</a></div>
     </div>
   </div>
 
-  <h2 style="margin:8px 0 0">See it run in 5 minutes</h2>
-  <div class="panel">
-    <table class="small">
-      <tr><th style="width:34px">#</th><th style="width:210px">Step</th><th>Do this</th><th style="width:140px">Then look at</th></tr>
+  <h2>See it run in 5 minutes</h2>
+  <div class="table-scroll">
+    <table class="data-table">
+      <tr><th>#</th><th>Step</th><th>Do this</th><th>Then look at</th></tr>
       <tr><td>1</td><td><b>Find</b> couples at a moment</td><td><code>python -m scripts.radar --fresh</code> and <code>python -m scripts.instagram --source sample --fresh</code>, or paste a real public post on the page</td>
         <td><a href="/radar">Reddit</a> · <a href="/instagram">Instagram</a></td></tr>
       <tr><td>2</td><td><b>Approve</b> what goes out</td><td>Approve, edit or reject each draft. Nothing public leaves without this.</td><td><a href="/inbox">Inbox</a></td></tr>
@@ -71,14 +68,14 @@
       <tr><td>5</td><td><b>Keep &amp; grow</b></td><td>Join as Rohan, then <code>python -m scripts.machine use 14</code> (referral) and <code>drift 6</code> (bring-back letter)</td><td><a href="/quiet">Drift watch</a></td></tr>
       <tr><td>6</td><td><b>Measure</b> everything</td><td>Funnel, approvals waiting, safety counts, spend against the budget</td><td><a href="/control?live=1">Control room</a></td></tr>
     </table>
-    <p class="small muted" style="margin-top:6px">Every command and the exact story are in <code>VIDEO_SCRIPT.md</code>; setup in the <a href="{{ cfg.REPO_URL }}" target="_blank" rel="noopener">README</a>.</p>
+    <p class="meta">Every command and the exact story are in <code>VIDEO_SCRIPT.md</code>; setup in the <a href="{{ cfg.REPO_URL }}" target="_blank" rel="noopener">README</a>.</p>
   </div>
 
-  <h2 style="margin:8px 0 0">Where each judging criterion lives</h2>
-  <div class="panel">
-    <table class="small">
-      <tr><th style="width:230px">Criterion</th><th>Evidence</th><th style="width:170px">Open</th></tr>
-      <tr><td><b>It actually works</b> · 25%</td><td>Three stages running end to end on one event log; failures shown on purpose (no consent → blocked, 10 pm → held, 3 nudges → stopped, low uplift → skipped); 154 tests (<code>python -m pytest -q</code>)</td><td><a href="/control">Control room</a> · <a href="/admin/events">Events</a></td></tr>
+  <h2>Where each judging criterion lives</h2>
+  <div class="table-scroll">
+    <table class="data-table">
+      <tr><th>Criterion</th><th>Evidence</th><th>Open</th></tr>
+      <tr><td><b>It actually works</b> · 25%</td><td>Three stages running end to end on one event log; failures shown on purpose (no consent → blocked, 10 pm → held, 3 nudges → stopped, low uplift → skipped); 165 tests (<code>python -m pytest -q</code>)</td><td><a href="/control">Control room</a> · <a href="/admin/events">Events</a></td></tr>
       <tr><td><b>Funnel thinking</b> · 25%</td><td>The second seat is the core: two leaks, two fixes. Each stage has a trigger, an output, who sends it and a number to watch; the referral loops back into Find</td><td>This page · <a href="/control">Funnel</a></td></tr>
       <tr><td><b>Sounds and looks like Soultied</b> · 20%</td><td>The pixel couple card and invite; every draft checked against a voice and facts sheet; Pixelify, the palette, square corners</td><td><a href="/" target="_blank">Product ↗</a> · <a href="/inbox">Drafts</a></td></tr>
       <tr><td><b>Cost, effort and scale</b> · 15%</td><td>AI spend measured per run against ₹4,000; about 3–4 founder hours a week; what breaks first at 10× and the fix</td><td><a href="/control">Spend</a>{% if has_pdfs %} · <a href="/submission/Soultied_run_sheet.pdf" target="_blank">Run sheet</a>{% endif %}</td></tr>

@@ -44,7 +44,7 @@
       <td>{{ r.title }}</td>
       <td>{{ r.community }}</td>
       <td>{{ (r.intent or '').replace('_', ' ') }}{% if r.moment and r.moment != 'none' %} · {{ r.moment.replace('_', ' ') }}{% endif %}</td>
-      <td><span class="tag" style="background:{{ {'drafted': '#8A9A72', 'content_idea': '#E2B359', 'below_cut': '#F4E8D0', 'skipped': '#EADBBE'}[r.action] }}">{{ r.action.replace('_', ' ') }}</span>{% if r.outbox_id %} <a href="/inbox">#{{ r.outbox_id }}</a>{% endif %}</td>
+      <td><span class="tag s-{{ r.action }}">{{ r.action.replace('_', ' ') }}</span>{% if r.outbox_id %} <a href="/inbox">#{{ r.outbox_id }}</a>{% endif %}</td>
       <td class="small">{{ r.action_reason }}{% if r.reason and r.action != 'skipped' %}<br><span class="muted" style="font-size:12px">{{ r.reason }}</span>{% endif %}</td>
     </tr>
     {% else %}<tr><td colspan="6">Nothing yet. Run <code>python -m scripts.radar</code>.</td></tr>{% endfor %}

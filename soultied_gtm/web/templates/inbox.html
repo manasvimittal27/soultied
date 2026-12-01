@@ -1,61 +1,63 @@
 {% extends "base.html" %}
 {% block title %}Approval inbox · Soultied machine{% endblock %}
+{% block body_class %}console{% endblock %}
 {% block content %}
 {% with active='inbox' %}{% include "_nav.html" %}{% endwith %}
-<div class="wrap wide">
-  <span class="eyebrow">Approvals · one inbox for everything that leaves</span>
-  <h1>{% if show == 'pending' %}{{ items|length }} waiting for you{% else %}Everything the machine wrote{% endif %}</h1>
+<div class="wrap wide stack">
+  <div>
+    <span class="eyebrow">Approvals · one inbox for everything that leaves</span>
+    <h1>{% if show == 'pending' %}{{ items|length }} waiting for you{% else %}Everything the machine wrote{% endif %}</h1>
+  </div>
   <p class="muted">Nothing public leaves without a yes here. Posting is simulated in this demo.
     So far: {% for s, n in summary.by_status.items() %}{{ n }} {{ s }}{% if not loop.last %} · {% endif %}{% else %}nothing yet{% endfor %}
     · AI cost ₹{{ '%.2f'|format(summary.cost_inr) }}</p>
-  <p class="small"><a href="/inbox?show=pending">Pending</a> · <a href="/inbox?show=all">All</a>
-</p>
+  <p class="cluster"><a href="/inbox?show=pending">Pending</a> · <a href="/inbox?show=all">All</a></p>
 
   {% for it in items %}{% set r = it.row %}
-  <div class="panel" style="display:flex;flex-direction:column;gap:10px">
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-      <span class="tag">{{ r.kind }}</span>
-      <span class="tag" style="background:{{ '#8A9A72' if r.brand_pass else '#B8674F' }};color:{{ '#2B1E1C' if r.brand_pass else '#FFF8EA' }}">brand check: {{ 'pass' if r.brand_pass else 'flagged' }}</span>
-      <span class="tag" style="background:var(--paper)">{{ r.mode }}</span>
-      <span class="tag" style="background:var(--paper)">{{ r.status }}</span>
-      <span class="small muted" style="margin-left:auto">#{{ r.id }} · ₹{{ '%.3f'|format(r.cost_inr) }}</span>
+  <article class="px-panel">
+    <div class="cluster">
+      <span class="tag kind">{{ r.kind }}</span>
+      <span class="tag {{ 's-ok' if r.brand_pass else 's-flagged' }}">brand check: {{ 'pass' if r.brand_pass else 'flagged' }}</span>
+      <span class="tag dim">{{ r.mode }}</span>
+      <span class="tag s-{{ r.status }}">{{ r.status }}</span>
+      <span class="meta push">#{{ r.id }} · ₹{{ '%.3f'|format(r.cost_inr) }}</span>
     </div>
-    <div class="small"><b>Where:</b> {% if r.target.startswith('http') %}<a href="{{ r.target }}" target="_blank" rel="noopener">{{ r.target }}</a>{% else %}{{ r.target }}{% endif %}</div>
-    <div class="small"><b>Why the machine drafted this:</b> {{ r.why }}</div>
-    {% if it.meta.post_excerpt %}<div class="note">“{{ it.meta.post_excerpt }}”</div>{% endif %}
-    {% if it.meta.send_at_local %}<div class="small"><b>Sends:</b> {{ it.meta.send_at_local }} by {{ it.meta.channel }} (after you approve)</div>{% endif %}
-    {% if it.meta.plan %}<div class="small"><b>One approval schedules {{ it.meta.plan|length }} messages:</b>
-      <ul style="margin:6px 0 0 18px;padding:0">{% for p in it.meta.plan %}<li>{{ p.local }} · {{ p.channel }} · {{ p.trigger.replace('week1_', '') }}</li>{% endfor %}</ul></div>{% endif %}
-    {% if it.reasons and not r.brand_pass %}<div class="small" style="color:var(--terracotta)"><b>Brand check flagged:</b> {{ it.reasons|join('; ') }}</div>
-    {% elif it.reasons and 'unavailable' in it.reasons|join(' ') %}<div class="small muted">{{ it.reasons|join('; ') }}</div>{% endif %}
-    {% if it.meta.images %}<div style="display:flex;gap:8px;flex-wrap:wrap">{% for img in it.meta.images %}<a href="/{{ img }}" target="_blank"><img src="/{{ img }}" alt="Slide {{ loop.index }}" style="width:180px;border:3px solid var(--ink)"></a>{% endfor %}</div>
-    {% if it.meta.caption %}<div class="small"><b>Caption:</b> {{ it.meta.caption }} <span class="muted">{{ it.meta.hashtags|join(' ') }}</span></div>{% endif %}{% endif %}
+    <div><b>Where:</b> {% if r.target.startswith('http') %}<a href="{{ r.target }}" target="_blank" rel="noopener">{{ r.target }}</a>{% else %}{{ r.target }}{% endif %}</div>
+    <div><b>Why the machine drafted this:</b> {{ r.why }}</div>
+    {% if it.meta.post_excerpt %}<div class="quote">“{{ it.meta.post_excerpt }}”</div>{% endif %}
+    {% if it.meta.send_at_local %}<div><b>Sends:</b> {{ it.meta.send_at_local }} by {{ it.meta.channel }} (after you approve)</div>{% endif %}
+    {% if it.meta.plan %}<div><b>One approval schedules {{ it.meta.plan|length }} messages:</b>
+      <ul class="plan">{% for p in it.meta.plan %}<li>{{ p.local }} · {{ p.channel }} · {{ p.trigger.replace('week1_', '') }}</li>{% endfor %}</ul></div>{% endif %}
+    {% if it.reasons and not r.brand_pass %}<div class="bad-text"><b>Brand check flagged:</b> {{ it.reasons|join('; ') }}</div>
+    {% elif it.reasons and 'unavailable' in it.reasons|join(' ') %}<div class="meta">{{ it.reasons|join('; ') }}</div>{% endif %}
+    {% if it.meta.images %}<div class="thumbs">{% for img in it.meta.images %}<a href="/{{ img }}" target="_blank"><img src="/{{ img }}" alt="Slide {{ loop.index }}"></a>{% endfor %}</div>
+    {% if it.meta.caption %}<div><b>Caption:</b> {{ it.meta.caption }} <span class="muted">{{ it.meta.hashtags|join(' ') }}</span></div>{% endif %}{% endif %}
     {% if r.status == 'pending' %}
-    <form method="post" action="/inbox/{{ r.id }}/edit" style="display:flex;flex-direction:column;gap:8px">
+    <form method="post" action="/inbox/{{ r.id }}/edit" class="stack tight">
       <label for="t{{ r.id }}">{% if r.kind == 'post' %}Slides, caption and hashtags (edit the words between the quotes){% else %}Draft (edit freely){% endif %}</label>
-      <textarea id="t{{ r.id }}" name="text" rows="{{ 10 if r.kind in ('post', 'email') else 6 }}" style="font:inherit;font-size:15px;line-height:1.45;padding:10px;border:3px solid var(--ink);background:#fff;resize:vertical">{{ r.draft }}</textarea>
-      <div class="row">
-        <button class="btn" formaction="/inbox/{{ r.id }}/approve" type="submit">Approve as is</button>
-        <button class="btn sage" type="submit">Save my edit + approve</button>
+      <textarea id="t{{ r.id }}" name="text" rows="{{ 10 if r.kind in ('post', 'email') else 6 }}">{{ r.draft }}</textarea>
+      <div class="cluster">
+        <button class="px-btn" formaction="/inbox/{{ r.id }}/approve" type="submit">Approve as is</button>
+        <button class="px-btn secondary" type="submit">Save my edit + approve</button>
       </div>
     </form>
-    <form method="post" action="/inbox/{{ r.id }}/reject" style="display:flex;gap:8px;align-items:center">
-      <input type="text" name="reason" placeholder="Why not? (optional, helps the machine learn)" style="flex:1">
-      <button class="ghost" type="submit">Reject</button>
+    <form method="post" action="/inbox/{{ r.id }}/reject" class="inline-form">
+      <input type="text" name="reason" placeholder="Why not? (optional, helps the machine learn)">
+      <button class="px-quiet" type="submit">Reject</button>
     </form>
     {% else %}
-    <pre style="white-space:pre-wrap;font:inherit;font-size:15px;margin:0;background:var(--paper);padding:10px">{{ r.draft }}</pre>
-    {% if r.status in ('approved', 'edited') %}<form method="post" action="/inbox/{{ r.id }}/posted"><button class="gold" type="submit">Mark as posted (simulated)</button></form>{% endif %}
+    <pre class="draft-box">{{ r.draft }}</pre>
+    {% if r.status in ('approved', 'edited') %}<form method="post" action="/inbox/{{ r.id }}/posted"><button class="px-btn gold" type="submit">Mark as posted (simulated)</button></form>{% endif %}
     {% endif %}
-  </div>
+  </article>
   {% else %}
-  <div class="panel">All clear. Nothing is waiting for you.</div>
+  <div class="px-panel">All clear. Nothing is waiting for you.</div>
   {% endfor %}
 
   <h2>Audit trail</h2>
-  <div style="overflow-x:auto"><table>
+  <div class="table-scroll"><table class="data-table">
     <tr><th>When (UTC)</th><th>What</th><th>Action</th><th>Reason</th></tr>
-    {% for d in log %}<tr><td>{{ d.at }}</td><td>{{ d.trigger }}</td><td><span class="tag">{{ d.action }}</span></td><td>{{ d.reason }}</td></tr>{% else %}<tr><td colspan="4">No decisions yet.</td></tr>{% endfor %}
+    {% for d in log %}<tr><td class="nowrap">{{ d.at }}</td><td>{{ d.trigger }}</td><td><span class="tag s-{{ d.action }}">{{ d.action }}</span></td><td>{{ d.reason }}</td></tr>{% else %}<tr><td colspan="4">No decisions yet.</td></tr>{% endfor %}
   </table></div>
 </div>
 {% endblock %}
