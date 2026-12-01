@@ -35,14 +35,15 @@ email box **unticked**, partner Dev, America/Toronto, "Send it as it is", then o
 Have ready: one **real public Reddit post** (r/LongDistance or r/studyabroad, one you've read the community rules for) and
 its link, title and text in a note to paste from.
 
-Tabs: `/radar`, `/instagram`, `/inbox`, `/`, `/control?live=1`, and one **private window** for Rohan.
+Tabs (one command): `open http://127.0.0.1:8000/demo http://127.0.0.1:8000/radar http://127.0.0.1:8000/instagram http://127.0.0.1:8000/inbox http://127.0.0.1:8000/ "http://127.0.0.1:8000/control?live=1"`,
+plus one **private window** for Rohan. Every console page has the same nav bar, so you can also click between them.
 Terminal font bigger (Cmd +), notifications off.
 
 ## The recording
 
 | Time | Do | Say (roughly) |
 |---|---|---|
-| 0:00–0:12 | `/control?live=1` (empty-ish) | "Soultied only works with two people: 840 rooms sat empty in 8 weeks. This is a machine that wins couples, not users. Here's every stage running." |
+| 0:00–0:12 | `/demo`: scroll from the headline to the three stage cards | "Soultied only works with two people: 840 rooms sat empty in 8 weeks. This is a machine that wins couples, not users: find, seat, keep. Here it is running." |
 | 0:12–0:30 | Terminal 2: `python -m scripts.radar --fresh` (live) | "Stage 1, Find. The listener reads public posts. It never DMs anyone." |
 | 0:30–1:00 | `/radar`: point at skip reasons (under 18, grief, no advice). Then **paste the real Reddit post**, tick the rules box, "Check it and draft" | "Reddit closed its API, so we don't scrape: I paste a real public post, and it goes through the same safety rules and drafts a reply." |
 | 1:00–1:25 | `/instagram`: funnel strip, one card's two drafts (soft / with the pinned reel), then the "watched, not replied" table with the traps | "Instagram: top 10%, at most 8 a day, a teen post, a giveaway, a 'no brand comments' creator, all skipped. Comments go up by hand." |

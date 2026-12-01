@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Went-quiet model · Soultied machine{% endblock %}
 {% block content %}
+{% with active='quiet' %}{% include "_nav.html" %}{% endwith %}
 <div class="wrap wide" style="display:flex;flex-direction:column;gap:14px">
   <div>
-    <span class="eyebrow">Stage 3 · keep</span>
+    <span class="eyebrow">③ Keep &amp; grow · drift watch</span>
     <h1 style="margin:0">Spot a couple drifting before the fire goes out</h1>
     <p class="muted">For a couple who shared at least one day this week, the model estimates the chance of <b>no shared day in the
       next 7</b>. Above {{ '%.2f'|format(m.threshold) }}, each partner who allowed messages gets one gentle bring-back letter
-      (at most every 14 days, after approval). The letter never mentions a prediction and never says who's been less active.
-      <a href="/control">Control room</a></p>
+      (at most every 14 days, after approval). The letter never mentions a prediction and never says who's been less active.</p>
   </div>
 
   <div class="row" style="align-items:stretch;flex-wrap:wrap">

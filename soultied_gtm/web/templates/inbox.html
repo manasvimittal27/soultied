@@ -1,14 +1,15 @@
 {% extends "base.html" %}
 {% block title %}Approval inbox · Soultied machine{% endblock %}
 {% block content %}
+{% with active='inbox' %}{% include "_nav.html" %}{% endwith %}
 <div class="wrap wide">
-  <span class="eyebrow">The machine · founder's approval inbox</span>
+  <span class="eyebrow">Approvals · one inbox for everything that leaves</span>
   <h1>{% if show == 'pending' %}{{ items|length }} waiting for you{% else %}Everything the machine wrote{% endif %}</h1>
   <p class="muted">Nothing public leaves without a yes here. Posting is simulated in this demo.
     So far: {% for s, n in summary.by_status.items() %}{{ n }} {{ s }}{% if not loop.last %} · {% endif %}{% else %}nothing yet{% endfor %}
     · AI cost ₹{{ '%.2f'|format(summary.cost_inr) }}</p>
   <p class="small"><a href="/inbox?show=pending">Pending</a> · <a href="/inbox?show=all">All</a>
-    &nbsp;|&nbsp; Machine: <a href="/radar">listener</a> · <a href="/instagram">instagram</a> · <a href="/awake">awake tool</a> · <a href="/admin/events">events</a></p>
+</p>
 
   {% for it in items %}{% set r = it.row %}
   <div class="panel" style="display:flex;flex-direction:column;gap:10px">

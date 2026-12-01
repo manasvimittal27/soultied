@@ -4,7 +4,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse
 
-from .. import control, machine, quiet, uplift
+from .. import config, control, machine, quiet, uplift
 from .deps import get_conn, page
 
 router = APIRouter()
@@ -61,3 +61,22 @@ def uplift_page(request: Request, conn=Depends(get_conn)):
     peak = max(m.metrics["qini"], key=lambda t: t[1])
     return page(request, "uplift.html", m=m, x=m.metrics, rows=rows, skipped=skipped, peak=peak,
                 wt=weights(m.treated), wc=weights(m.control), mode=uplift.POLICY)
+
+
+@router.get("/api/nav")
+def nav_counts(conn=Depends(get_conn)):
+    """The console nav's live badge: how many things are waiting for a person."""
+    try:
+        n = conn.execute("SELECT COUNT(*) FROM outbox WHERE status='pending'").fetchone()[0]
+    except Exception:
+        n = 0
+    return {"pending": n}
+
+
+@router.get("/demo", response_class=HTMLResponse)
+def demo(request: Request, conn=Depends(get_conn)):
+    """Start here: the whole solution in demo order, mapped to the judging criteria, with live numbers."""
+    s = control.snapshot(conn)
+    safe_zero = sum(1 for v in s["safety"].values() if v == 0)
+    return page(request, "demo.html", s=s, safe_zero=safe_zero, safe_total=len(s["safety"]), cfg=config,
+                has_pdfs=(config.ROOT / "submission").is_dir(), active="demo")

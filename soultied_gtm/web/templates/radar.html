@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% block title %}The listener · Soultied machine{% endblock %}
 {% block content %}
+{% with active='radar' %}{% include "_nav.html" %}{% endwith %}
 <div class="wrap wide">
-  <span class="eyebrow">Stage 1 · the listener</span>
+  <span class="eyebrow">① Find · Reddit listener</span>
   <h1>What the listener heard</h1>
   <p class="muted">Public posts, scored for "a helpful reply would be welcome here." Safety filters run before any drafting.
     We keep the link, the text and the scores only: no usernames, no profiles. Raw text is deleted after 30 days.</p>

@@ -140,3 +140,7 @@ MONTHLY_BUDGET_INR = 4000
 QUIET_HOURS = (22, 8)                   # no sends 22:00-08:00 recipient local time
 MAX_EMPTY_SEAT_NUDGES = 3
 MIN_HOURS_BETWEEN_NUDGES = 24
+
+# --- Links shown on /demo (the judges' start page) --------------------------------
+REPO_URL = os.getenv("REPO_URL", "https://github.com/manasvimittal27/soultied")
+DEMO_VIDEO_URL = os.getenv("DEMO_VIDEO_URL", "")              # paste the unlisted YouTube/Drive link here

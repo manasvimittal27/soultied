@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Instagram listener · Soultied machine{% endblock %}
 {% block content %}
+{% with active='instagram' %}{% include "_nav.html" %}{% endwith %}
 <div class="wrap wide">
-  <span class="eyebrow">Stage 1 · the Instagram listener</span>
+  <span class="eyebrow">① Find · Instagram listener</span>
   <h1>Kind comments, posted by hand</h1>
   <p class="muted">Recent public posts about long distance → safety rules → the top {{ '%g'|format(cfg.IG_TOP_PERCENT) }}%,
     at most {{ cfg.IG_DAILY_CAP }} a day → two drafts each. Instagram's API can't comment on posts found by hashtag,
     so a person approves, copies and posts every comment. No links, no hashtags, no DMs, ever.</p>
-  <p class="small"><a href="/inbox">Inbox</a> · <a href="/radar">Reddit listener</a> · <a href="/admin/events">events</a></p>
 
   {% if error %}<div class="panel small" style="border-color:var(--terracotta);color:var(--terracotta)"><b>Not saved:</b> {{ error }}</div>{% endif %}
   {% if notice %}<div class="panel small">{{ notice }}</div>{% endif %}

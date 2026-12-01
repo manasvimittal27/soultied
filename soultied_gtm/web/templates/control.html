@@ -2,14 +2,14 @@
 {% block title %}Control room · Soultied machine{% endblock %}
 {% block head %}{% if live %}<meta http-equiv="refresh" content="4">{% endif %}{% endblock %}
 {% block content %}
+{% with active='control' %}{% include "_nav.html" %}{% endwith %}
 {% set s = snap %}
 <div class="wrap wide" style="display:flex;flex-direction:column;gap:14px">
   <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap">
-    <div><span class="eyebrow">The GTM machine</span><h1 style="margin:0">Control room</h1></div>
+    <div><span class="eyebrow">Overview · is the machine working?</span><h1 style="margin:0">Control room</h1></div>
     <div class="small muted" style="margin-left:auto;text-align:right">
       Machine time {{ s.at.strftime('%a %d %b %H:%M') }} UTC{% if s.offset_h %} · fast-forwarded {{ s.offset_h }} h{% endif %}<br>
       {% if live %}<a href="/control">pause auto-refresh</a>{% else %}<a href="/control?live=1">auto-refresh every 4 s</a>{% endif %}
-      · <a href="/inbox">inbox</a> · <a href="/radar">reddit</a> · <a href="/instagram">instagram</a> · <a href="/admin/events">events</a>
     </div>
   </div>
 
@@ -30,7 +30,7 @@
 
   <div class="row" style="align-items:stretch;flex-wrap:wrap">
     <div class="panel" style="flex:1;min-width:260px">
-      <b>Stage 1 · Find</b>
+      <b>① Find</b> <span class="small"><a href="/radar">Reddit</a> · <a href="/instagram">Instagram</a></span>
       <table class="small" style="margin-top:6px">
         <tr><td>Reddit replies drafted</td><td>{{ s.listeners.reddit.get('drafted', 0) }}</td></tr>
         <tr><td>Instagram comments drafted</td><td>{{ s.listeners.instagram.get('drafted', 0) }}</td></tr>
@@ -39,7 +39,7 @@
       </table>
     </div>
     <div class="panel" style="flex:1;min-width:260px">
-      <b>Stage 2 · Seat</b>
+      <b>② Seat</b> <span class="small"><a href="/uplift">smarter nudges</a></span>
       <table class="small" style="margin-top:6px">
         <tr><td>Nudges drafted (to A only)</td><td>{{ s.stage2.get('drafted', 0) + s.stage2.get('deferred', 0) }}</td></tr>
         <tr><td>Sent (nudges + first-week plan)</td><td>{{ s.sends.get('sent', 0) - s.grow_sent.values()|sum }}</td></tr>
@@ -49,7 +49,7 @@
       </table>
     </div>
     <div class="panel" style="flex:1;min-width:260px">
-      <b>Stage 3 · Keep &amp; grow</b>
+      <b>③ Keep &amp; grow</b> <span class="small"><a href="/quiet">drift watch</a></span>
       <table class="small" style="margin-top:6px">
         <tr><td>“Know another couple?” sent</td><td>{{ s.grow_sent.get('grow_refer', 0) }}</td></tr>
         <tr><td>Sign-ups from referral links</td><td>{{ s.referrals }}</td></tr>

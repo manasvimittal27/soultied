@@ -1,0 +1,24 @@
+{# The operator console's one navigation bar, grouped by funnel stage. Never shown on product pages
+   (sign-up, card, invite, awake tool, tour): couples must never see the machine. #}
+<nav class="console-nav" aria-label="GTM machine">
+  <a class="brand" href="/demo">Soultied GTM</a>
+  <a href="/demo" class="{{ 'on' if active == 'demo' }}">Start here</a>
+  <a href="/control" class="{{ 'on' if active == 'control' }}">Control room</a>
+  <span class="group">① Find</span>
+  <a href="/radar" class="{{ 'on' if active == 'radar' }}">Reddit</a>
+  <a href="/instagram" class="{{ 'on' if active == 'instagram' }}">Instagram</a>
+  <span class="group">② Seat</span>
+  <a href="/uplift" class="{{ 'on' if active == 'uplift' }}">Smarter nudges</a>
+  <span class="group">③ Keep</span>
+  <a href="/quiet" class="{{ 'on' if active == 'quiet' }}">Drift watch</a>
+  <a href="/inbox" class="inbox {{ 'on' if active == 'inbox' }}">Inbox <b id="nav-pending" class="count" hidden></b></a>
+  <a href="/admin/events" class="{{ 'on' if active == 'events' }}">Events</a>
+  <span class="spacer"></span>
+  <a href="/" target="_blank" rel="noopener" class="out">The product ↗</a>
+</nav>
+<script>
+fetch('/api/nav').then(r => r.json()).then(d => {
+  const el = document.getElementById('nav-pending');
+  if (d.pending > 0) { el.textContent = d.pending; el.hidden = false; el.title = d.pending + ' waiting for your approval'; }
+}).catch(() => {});
+</script>

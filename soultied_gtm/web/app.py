@@ -10,6 +10,8 @@ Run:  uvicorn soultied_gtm.web.app:app --reload
 """
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
+
 import secrets
 import sqlite3
 from datetime import datetime, timedelta, timezone
@@ -52,12 +54,22 @@ PREVIEW_BOTS = ("whatsapp", "facebookexternalhit", "facebot", "twitterbot", "sla
                 "discordbot", "linkedinbot", "applebot", "skypeuripreview", "googlebot", "bingbot", "iframely")
 _VALID_TZ = available_timezones()
 
-app = FastAPI(title="Soultied mock", docs_url="/api/docs")
+@asynccontextmanager
+async def _lifespan(_app):
+    print("\n  Soultied GTM machine is running.\n  Start here:   http://127.0.0.1:8000/demo"
+          "\n  The product:  http://127.0.0.1:8000/\n", flush=True)
+    yield
+
+
+app = FastAPI(title="Soultied mock", docs_url="/api/docs", lifespan=_lifespan)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 (config.DATA_DIR / "posts").mkdir(parents=True, exist_ok=True)
 app.mount("/media/posts", StaticFiles(directory=config.DATA_DIR / "posts"), name="posts")
 (config.ROOT / "media" / "video").mkdir(parents=True, exist_ok=True)
 app.mount("/media/video", StaticFiles(directory=config.ROOT / "media" / "video"), name="video")
+if (config.ROOT / "submission").is_dir():                      # the deck and run sheet, linked from /demo
+    app.mount("/submission", StaticFiles(directory=config.ROOT / "submission"), name="submission")
+
 app.include_router(inbox_router)
 app.include_router(awake_router)
 app.include_router(instagram_router)

@@ -1,0 +1,60 @@
+"""The judges' start page and the console nav: one story, one nav, and the product kept clean of both."""
+from __future__ import annotations
+
+import re
+
+import pytest
+from fastapi.testclient import TestClient
+
+from soultied_gtm import db
+
+CONSOLE = ["/demo", "/control", "/radar", "/instagram", "/uplift", "/quiet", "/inbox", "/admin/events"]
+
+
+@pytest.fixture()
+def client(tmp_path):
+    from soultied_gtm.web import app as webapp
+    from soultied_gtm.web import deps
+    path = tmp_path / "w.db"
+
+    def conn_override():
+        c = db.connect(path)
+        db.init_db(c)
+        try:
+            yield c
+        finally:
+            c.close()
+    webapp.app.dependency_overrides[deps.get_conn] = conn_override
+    yield TestClient(webapp.app)
+    webapp.app.dependency_overrides.clear()
+
+
+@pytest.mark.parametrize("url", CONSOLE)
+def test_every_console_page_has_the_one_nav_with_its_tab_highlighted(client, url):
+    html = client.get(url).text
+    assert html.count('class="console-nav"') == 1
+    for link in ("/demo", "/control", "/radar", "/instagram", "/uplift", "/quiet", "/inbox", "/admin/events"):
+        assert f'href="{link}"' in html
+    assert re.search(r'class="[^"]*\bon\b', html)                       # this page's tab is highlighted
+
+
+def test_product_pages_never_show_the_machine(client):
+    assert "console-nav" not in client.get("/").text
+    assert "console-nav" not in client.get("/awake").text
+    client.post("/signup", data={"name": "Aanya", "country": "IN", "timezone": "Asia/Kolkata", "consent_email": "on"})
+    pid = client.post("/place/new", data={"partner_name": "Rohan", "partner_timezone": "America/Toronto"},
+                      follow_redirects=False).headers["location"].split("/")[2]
+    share = client.get(f"/place/{pid}/share").text
+    token = share.split("/invite/")[1].split('"')[0].split("<")[0].strip()
+    partner = TestClient(client.app)
+    invite = partner.get(f"/invite/{token}").text
+    assert "Take your spot" in invite or "your spot" in invite
+    assert "console-nav" not in invite and "/control" not in invite and "Judges" not in invite
+
+
+def test_demo_page_tells_the_story_and_maps_the_criteria(client):
+    html = client.get("/demo").text
+    for text in ("Win couples, not users", "① Find", "② Seat", "③ Keep", "It actually works", "Funnel thinking",
+                 "Sounds and looks like Soultied", "Cost, effort and scale", "Responsible by design", "fictional"):
+        assert text in html
+    assert client.get("/api/nav").json() == {"pending": 0}

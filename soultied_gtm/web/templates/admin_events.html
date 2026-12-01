@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Events · Soultied mock{% endblock %}
 {% block content %}
+{% with active='events' %}{% include "_nav.html" %}{% endwith %}
 <div class="wrap wide">
-  <span class="eyebrow">Mock Soultied · live event stream</span>
+  <span class="eyebrow">Data · the live event stream</span>
   <h1>Events</h1>
   <p class="muted">Every action in the mock app writes one starter-pack event. Duplicates and invalid events are kept below, never silently dropped.</p>
   <div style="overflow-x:auto"><table>

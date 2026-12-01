@@ -7,6 +7,22 @@ getting the partner into the second seat and making the first week good.
 > All user data is mocked, in the starter-pack event format. Aanya and Rohan are
 > Soultied's fictional demo couple. Nothing here contacts real people.
 
+## Start here (2 minutes)
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+python -m uvicorn soultied_gtm.web.app:app --reload
+open http://127.0.0.1:8000/demo
+```
+
+`/demo` tells the whole story in demo order, shows live numbers, and maps each judging criterion to the page that
+proves it. The app has two faces, kept apart on purpose:
+
+| | Pages | Who sees it |
+|---|---|---|
+| **The product** | `/` sign-up → card → share → `/invite/<token>` (what the partner opens) · `/awake` · `/tour` | couples; no machine links, ever |
+| **The console** | `/demo` start here · `/control` control room · ① Find `/radar` `/instagram` · ② Seat `/uplift` · ③ Keep `/quiet` · `/inbox` approvals · `/admin/events` | the founder (and judges), with one shared nav bar |
+
 ## Submission files
 
 | File | What it is |
