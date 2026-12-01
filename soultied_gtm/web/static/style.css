@@ -353,3 +353,23 @@ body.night .send-panel, body.night .send-panel .check, body.night .send-panel a.
 body.night .phone, body.night .phone a { color: var(--ink); }
 body.night .send-panel .eyebrow { color: var(--terracotta); }
 body.night .phone .fake-link { color: #2F6E8F; }
+
+/* Home (P0.3): you are inside the room */
+body.home { background: var(--starlight); }
+.home-room { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--s5);
+  padding: var(--s5) var(--s4) var(--s4); overflow: hidden; background: var(--starlight); }
+.room-bg { position: absolute; inset: 0; width: 100%; height: 100%; shape-rendering: crispEdges; z-index: 0; }
+.home-card, .home-dialog, .home-room .star { position: relative; z-index: 1; }
+.home-room .star { position: absolute; }
+.home-dialog { width: 100%; max-width: 420px; color: var(--ink); gap: var(--s3); }
+.home-dialog h1 { margin: 0; font-size: 28px; line-height: 1.15; }
+.home-dialog p { margin: 0; }
+.home-dialog .consent { border: 2px dashed var(--cocoa); margin: 0; padding: var(--s2) var(--s3) var(--s3); display: flex; flex-direction: column; gap: var(--s2); }
+.home-dialog legend { font-size: var(--t-xs); color: var(--cocoa); padding: 0 4px; }
+.home-dialog .px-btn.block { font-size: var(--t-md); min-height: 52px; }
+.home-note { margin: 0; padding: var(--s3) var(--s4) var(--s7); text-align: center; font-size: var(--t-xs); color: var(--muted-on-dark); background: var(--starlight); }
+@media (min-width: 900px) {
+  .home-room { flex-direction: row; justify-content: center; gap: var(--s7); min-height: calc(100vh - 44px); padding: var(--s6); }
+  .home-dialog { max-width: 440px; }
+}
+@media (max-width: 899px) { .room-bg { height: 520px; bottom: auto; } }

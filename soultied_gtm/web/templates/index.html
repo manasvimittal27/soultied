@@ -1,28 +1,35 @@
 {% extends "base.html" %}
-{% from "_card.html" import card, card_back %}
+{% from "_card.html" import card, card_back, rects %}
 {% block title %}Soultied · a home for two{% endblock %}
+{% block body_class %}home{% endblock %}
 {% block content %}
-<div class="stage">
+<main class="home-room">
+  <svg class="room-bg" viewBox="0 0 80 52" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><radialGradient id="lamp"><stop offset="0" stop-color="#E2B359" stop-opacity=".5"/><stop offset="1" stop-color="#E2B359" stop-opacity="0"/></radialGradient></defs>
+    {{ rects(px.SCENES.room) }}{{ rects(px.ROOM_FIRE_LIT) }}
+    <rect x="0" y="0" width="80" height="52" fill="#221C33" opacity=".72"/>
+    <ellipse cx="67" cy="33" rx="20" ry="14" fill="url(#lamp)"/><ellipse cx="40" cy="44" rx="30" ry="6" fill="url(#lamp)" opacity=".35"/>
+    <ellipse cx="14" cy="16" rx="12" ry="9" fill="url(#lamp)" opacity=".5"/>
+  </svg>
   <span class="star" style="left:8%;top:14%"></span><span class="star" style="left:88%;top:20%;animation-delay:1s"></span><span class="star" style="left:14%;top:78%;animation-delay:1.8s"></span>
-  <div class="float">{{ card(sample, id="sample") }}</div>
-</div>
-<form class="wrap" method="post" action="/signup">
-  <span class="eyebrow">Mock Soultied · demo app</span>
-  <h1>A little place for the two of you.</h1>
-  <p class="muted">Make a room, then send your person a card with a spot on it for them.</p>
-  <div><label for="name">Your first name</label><input id="name" name="name" type="text" maxlength="20" required value="Aanya"></div>
-  <div><label for="country">Where you are</label>
-    <select id="country" name="country">{% for code, name in countries %}<option value="{{ code }}"{% if code == 'IN' %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
-  <input type="hidden" name="timezone" id="tz" value="Asia/Kolkata">
-  <input type="hidden" name="source" value="{{ source }}">
-  <div class="panel" style="display:flex;flex-direction:column;gap:10px">
-    <span class="small muted">What we may send you. Both are off until you say yes.</span>
-    <label class="check"><input type="checkbox" name="consent_email" value="1"> Emails about our place (like "your person opened your card")</label>
-    <label class="check"><input type="checkbox" name="consent_push" value="1"> Phone notifications</label>
-  </div>
-  <button class="btn" type="submit">Make our place</button>
-  <p class="note">This is a mock of Soultied for the Case Union demo. No real accounts, no real messages.</p>
-</form>
+  <div class="home-card float">{{ card(sample, id="sample") }}</div>
+  <form class="home-dialog px-panel" method="post" action="/signup">
+    <h1>A little place for the two of you.</h1>
+    <p class="muted">Make a room, then send your person a card with a spot on it for them.</p>
+    <div><label for="name">Your first name</label><input id="name" name="name" type="text" maxlength="20" required value="Aanya"></div>
+    <div><label for="country">Where you are</label>
+      <select id="country" name="country">{% for code, name in countries %}<option value="{{ code }}"{% if code == 'IN' %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+    <input type="hidden" name="timezone" id="tz" value="Asia/Kolkata">
+    <input type="hidden" name="source" value="{{ source }}">
+    <fieldset class="consent">
+      <legend>What we may send you. Both are off until you say yes.</legend>
+      <label class="check"><input type="checkbox" name="consent_email" value="1"> Emails about our place (like "your person opened your card")</label>
+      <label class="check"><input type="checkbox" name="consent_push" value="1"> Phone notifications</label>
+    </fieldset>
+    <button class="px-btn ink block" type="submit">Make our place</button>
+  </form>
+</main>
+<p class="home-note">This is a mock of Soultied for the Case Union demo. No real accounts, no real messages.</p>
 <a class="demo-chip" href="/demo">Judges: start here →</a>
 {% endblock %}
 {% block scripts %}<script>
