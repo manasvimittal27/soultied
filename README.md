@@ -20,6 +20,10 @@ python -m uvicorn soultied_gtm.web.app:app --reload
 open http://127.0.0.1:8000/demo
 ```
 
+**Hosted demo:** `render.yaml` deploys it on Render's free plan in dry-run (no AI key, so nobody can
+spend money through it). Fictional demo data is loaded on every boot by `python -m scripts.seed_demo`;
+the free plan sleeps when idle, so the first visit can take about a minute.
+
 `/demo` tells the whole story in demo order, shows live numbers, and maps each judging criterion to the page that
 proves it. The app has two faces, kept apart on purpose:
 

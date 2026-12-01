@@ -1,0 +1,10 @@
+# Render Blueprint: the hosted demo. Free plan, dry-run (no AI key), fictional data reloaded on every boot.
+services:
+  - type: web
+    name: soultied-gtm
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m scripts.seed_demo && python -m uvicorn soultied_gtm.web.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /demo
+    autoDeploy: true
