@@ -14,16 +14,40 @@
     </div>
   </div>
 
+  {% set safe_zero = s.safety.values()|select('equalto', 0)|list|length %}
+  {% set delta = (s.seat_rate - s.case_seat_rate) * 100 %}
+  <div class="hero-row">
+    <div class="px-panel stat hero">
+      <span class="label">Second seat · partners who joined</span>
+      <span class="num">{{ '%.0f'|format(s.seat_rate * 100) }}%</span>
+      <span class="delta {{ 'up' if delta >= 0 else 'down' }}">{{ '▲' if delta >= 0 else '▼' }} {{ '%+.1f'|format(delta) }} pts vs baseline {{ '%.1f'|format(s.case_seat_rate * 100) }}%</span>
+    </div>
+    <div class="px-panel stat">
+      <span class="label">Waiting for a person</span><span class="num">{{ s.waiting_total }}</span>
+      <span class="delta">{% for k, n in s.waiting.items() %}{{ {'reply': 'Reddit', 'ig_comment': 'Instagram', 'post': 'carousels', 'nudge': 'machine', 'email': 'emails'}.get(k, k) }} {{ n }}{% if not loop.last %} · {% endif %}{% else %}nothing waiting{% endfor %}</span>
+      <a class="px-quiet" href="/inbox">Open the inbox →</a>
+    </div>
+    <div class="px-panel stat">
+      <span class="label">Safety counts at 0</span>
+      <span class="num {{ 'ok-text' if safe_zero == s.safety|length else 'bad-text' }}">{{ safe_zero }}/{{ s.safety|length }} {{ '✓' if safe_zero == s.safety|length else '✕' }}</span>
+      <span class="delta">partner before joining · quiet hours · consent · approval</span>
+    </div>
+    <div class="px-panel stat">
+      <span class="label">AI spend this month</span><span class="num">₹{{ '%.0f'|format(s.spend) }} <small>/ ₹{{ '{:,}'.format(s.budget) }}</small></span>
+      <div class="bar"><span style="width:{{ '%.1f'|format(s.spend_pct) }}%"></span></div>
+      <span class="delta">{{ '%.1f'|format(s.spend_pct) }}% of budget · no ads, ever</span>
+    </div>
+  </div>
+
   <div class="px-panel">
     <div class="cluster wide"><span class="title">Couples, not users</span>
       <span class="meta">live funnel from events · second seat <b>{{ '%.0f'|format(s.seat_rate * 100) }}%</b>
         (case baseline {{ '%.1f'|format(s.case_seat_rate * 100) }}%) · joined within 72 h: {{ s.joined_72h }} of {{ s.joined }}</span></div>
     <ol class="funnel">
-      {% for label, n in s.steps %}{% set prev = s.steps[loop.index0 - 1][1] if not loop.first else None %}
-      <li class="{{ 'hit' if label == 'Partner joined' }}">
-        <div class="num">{{ n }}</div><div class="label">{{ label }}</div>
-        {% if prev is not none %}<div class="conv">{{ '%.0f'|format(100 * n / prev) if prev else '–' }}{{ '%' if prev }} of previous</div>{% endif %}
-      </li>
+      {% for label, n in s.steps %}
+      {% if not loop.first %}{% set prev = s.steps[loop.index0 - 1][1] %}
+      <li class="arrow" aria-label="conversion">→<span>{{ ('%.0f'|format(100 * n / prev)) ~ '%' if prev else '–' }}</span></li>{% endif %}
+      <li class="step{{ ' hit' if label == 'Partner joined' }}"><div class="num">{{ n }}</div><div class="label">{{ label }}</div>{% if label == 'Partner joined' %}<div class="core">the core step</div>{% endif %}</li>
       {% endfor %}
     </ol>
   </div>
@@ -58,21 +82,6 @@
         <tr><td>Bring-back letters sent</td><td class="num">{{ s.grow_sent.get('grow_back', 0) + s.grow_sent.get('grow_quiet', 0) }}</td></tr>
         <tr><td><a href="/quiet">Couples drifting now</a> (model)</td><td class="num">{{ s.at_risk|length }}</td></tr>
       </table>
-    </div>
-  </div>
-
-  <div class="grid-2">
-    <div class="px-panel">
-      <div class="stat"><span class="label">Waiting for a person · nothing public goes out without one</span>
-        <span class="num">{{ s.waiting_total }}</span>
-        <span class="delta">{% for k, n in s.waiting.items() %}{{ {'reply': 'Reddit replies', 'ig_comment': 'Instagram comments', 'post': 'carousels', 'nudge': 'machine messages', 'email': 'emails'}.get(k, k) }}: {{ n }}{% if not loop.last %} · {% endif %}{% else %}nothing waiting{% endfor %}</span></div>
-      <a class="px-btn secondary" href="/inbox">Open the inbox →</a>
-    </div>
-    <div class="px-panel">
-      <div class="stat"><span class="label">AI spend this month</span>
-        <span class="num">₹{{ '%.2f'|format(s.spend) }} <small>of ₹{{ '{:,}'.format(s.budget) }}</small></span></div>
-      <div class="bar"><span style="width:{{ '%.1f'|format(s.spend_pct) }}%"></span></div>
-      <span class="meta">{{ '%.1f'|format(s.spend_pct) }}% of the monthly budget · no ads, ever</span>
     </div>
   </div>
 
