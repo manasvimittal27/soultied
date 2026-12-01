@@ -44,7 +44,7 @@
     <button class="btn" type="submit">Show our hours</button>
   </form>
 
-  {% if go %}
+  {% if not go %}<p class="small muted">An example to start: Pune and Toronto. Change the cities above and press "Show our hours".</p>{% endif %}
   <h2 style="margin-top:8px">{{ text.headline }}</h2>
   <p class="muted">{{ text.detail }}</p>
   {% for who, label in [('a', p.na ~ ' · ' ~ p.a), ('b', p.nb ~ ' · ' ~ p.b)] %}
@@ -78,7 +78,6 @@
     <button class="btn sage" type="submit">Send me the tips</button>
     <p class="small" style="color:var(--cocoa)">Optional. We store only your email and the words you agreed to. No names, no tracking across sites.</p>
   </form>
-  {% endif %}
 </div>
 {% endblock %}
 {% block scripts %}<script>
