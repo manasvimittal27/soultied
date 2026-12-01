@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_card.html" import card, card_back %}
+{% block title %}Build your place · Soultied{% endblock %}
+{% block content %}
+<form class="wrap" method="post" action="/place/new">
+  <span class="eyebrow">Hi {{ user.name }}</span>
+  <h1>Who's the place for?</h1>
+  <p class="muted">Your place has two seats. One is yours.</p>
+  <div><label for="partner">Your person's first name</label><input id="partner" name="partner_name" type="text" maxlength="20" required value="Rohan"></div>
+  <div><label for="ptz">Where's your person? (optional)</label>
+    <select id="ptz" name="partner_timezone">
+      <option value="">Not sure</option>
+      {% for tz in timezones %}<option value="{{ tz }}"{% if tz == 'Europe/London' %} selected{% endif %}>{{ tz.replace('_', ' ') }}</option>{% endfor %}
+    </select>
+    <p class="small muted" style="margin-top:6px">Only used to suggest a good time to send the invite, so it lands in their evening, not at 3 AM.</p>
+  </div>
+  <button class="btn" type="submit">Build our place</button>
+</form>
+{% endblock %}

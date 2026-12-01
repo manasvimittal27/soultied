@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_card.html" import card, card_back %}
+{% block title %}{{ c.from_name }} made you a card · Soultied{% endblock %}
+{% block meta %}
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soultied">
+<meta property="og:title" content="{{ c.from_name }} made you a card">
+<meta property="og:description" content="There's a spot on it for you. A little place for the two of you.">
+<meta property="og:image" content="{{ preview_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{{ invite_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ preview_url }}">
+{% endblock %}
+{% block body_class %}night{% endblock %}
+{% block content %}
+<span class="star" style="left:8%;top:6%"></span><span class="star" style="left:90%;top:12%;animation-delay:1s"></span><span class="star" style="left:6%;top:60%;animation-delay:1.8s"></span><span class="star" style="left:92%;top:70%;animation-delay:.5s"></span>
+<div class="wrap" style="align-items:center;text-align:center">
+  <span class="eyebrow">From {{ c.from_name }}, for {{ c.to_name }}</span>
+  <button class="flipper float" id="flipper" aria-label="Flip the card">
+    <div class="inner">
+      <div class="side">{{ card_back(c) }}</div>
+      <div class="side front">{{ card(c, id="inv") }}</div>
+    </div>
+  </button>
+  <div id="hint" style="display:flex;flex-direction:column;gap:6px">
+    <span style="font-size:20px">Tap the card to flip it</span>
+    <span class="muted small">{{ c.from_name }} will see when you open this.</span>
+  </div>
+  <form class="reveal" id="reveal" method="post" action="/invite/{{ place.invite_token }}/join" style="flex-direction:column;gap:12px;width:100%;text-align:left">
+    <h2 style="text-align:center">There's a spot on it for you.</h2>
+    <p class="muted" style="text-align:center">{{ c.from_name }} made you two a little place: one room, a couch for two, movie nights and games.</p>
+    <div><label for="pn" style="color:var(--butter)">Your first name</label><input id="pn" name="name" type="text" maxlength="20" required value="{{ c.to_name if c.to_name != 'you' else '' }}"></div>
+    <label class="check"><input type="checkbox" name="consent_email" value="1"> Emails about our place</label>
+    <label class="check"><input type="checkbox" name="consent_push" value="1"> Phone notifications</label>
+    <input type="hidden" name="timezone" id="btz" value="UTC">
+    <button class="gold" type="submit">Take your spot</button>
+    <p class="muted small" style="text-align:center">Mock sign-in for the demo. Soultied never shows ads.</p>
+    <a class="ghost" href="/tour" target="_blank" rel="noopener" style="text-align:center">Not sure what Soultied is? Watch 18 seconds</a>
+  </form>
+  <noscript><style>#hint{display:none}.reveal{display:flex}.flipper .inner{transform:rotateY(180deg)}</style></noscript>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+try { document.getElementById('btz').value = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
+const f = document.getElementById('flipper');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+f.addEventListener('click', () => {
+  if (f.classList.contains('flipped')) return;
+  f.classList.add('flipped');
+  setTimeout(() => { document.getElementById('hint').style.display = 'none'; document.getElementById('reveal').classList.add('on');
+    document.getElementById('reveal').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'end' }); }, reduce ? 0 : 1000);
+});
+</script>{% endblock %}

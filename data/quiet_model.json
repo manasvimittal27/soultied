@@ -1,0 +1,64 @@
+{
+ "features": [
+  "days_since_both",
+  "both_7",
+  "both_prev7",
+  "balance",
+  "streak",
+  "movies_14",
+  "overlap"
+ ],
+ "mean": [
+  0.11571709233791748,
+  0.6129609879315184,
+  0.6361044063991019,
+  0.7633672934792778,
+  0.14706146505753578,
+  0.27847740667976423,
+  0.48582842174197777
+ ],
+ "std": [
+  0.18654995599918547,
+  0.23366811314170452,
+  0.22686288753698716,
+  0.20548366367895665,
+  0.2158349028666586,
+  0.2632574019959399,
+  0.31040142768446594
+ ],
+ "weights": [
+  -3.6317753967044863,
+  0.3461235559563599,
+  -0.9476346021804912,
+  -0.264872067522195,
+  -0.21733207883427305,
+  -0.06931812305658583,
+  -0.08319110134432052,
+  -0.22661928181859517
+ ],
+ "threshold": 0.25,
+ "metrics": {
+  "auc": 0.883,
+  "baseline_auc": 0.787,
+  "precision": 0.505,
+  "recall": 0.529,
+  "flagged": 869,
+  "baseline_rule": "2+ days without a shared day",
+  "baseline_precision": 0.245,
+  "baseline_recall": 0.637,
+  "test_snapshots": 10856,
+  "positive_rate": 0.076,
+  "went_quiet_couples": 233,
+  "caught_before_quiet": 0.382,
+  "median_days_warning": 7
+ },
+ "trained_on": {
+  "data": "simulated couples (see quiet.simulate)",
+  "couples": 2000,
+  "seed": 7,
+  "train_couples": 1400,
+  "test_couples": 600,
+  "train_snapshots": 25450,
+  "trained_at": "2026-12-01T18:51:31+00:00"
+ }
+}

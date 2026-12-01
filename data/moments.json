@@ -1,0 +1,22 @@
+{
+ "_note": "The moments that make a long-distance couple. Windows are month-day ranges (inclusive), every year.",
+ "moments": [
+  {"id": "winter_goodbyes", "name": "Winter-break goodbyes", "from": "12-26", "to": "01-20", "markets": ["IN", "US", "UK", "CA", "AU"],
+   "angle": "the airport goodbye after the holidays, and the first weeks apart again"},
+  {"id": "valentines", "name": "Valentine's apart", "from": "02-01", "to": "02-15", "markets": ["IN", "US", "UK", "CA", "AU", "DE"],
+   "angle": "a Valentine's evening in two cities, planned so it still feels like a date"},
+  {"id": "admission_results", "name": "Admission results", "from": "03-15", "to": "04-30", "markets": ["IN", "US", "UK", "CA"],
+   "angle": "the excited, scared week one of you gets into a program far away"},
+  {"id": "graduation", "name": "Graduation and new jobs", "from": "05-01", "to": "06-15", "markets": ["US", "UK", "CA", "IN"],
+   "angle": "graduating, a job offer in another city, and deciding to try long distance"},
+  {"id": "india_fall_intake", "name": "Indian fall intake", "from": "07-01", "to": "08-31", "markets": ["IN"],
+   "angle": "flying out for a master's in the US, UK or Canada while your person stays home"},
+  {"id": "move_in", "name": "Move-in week", "from": "08-15", "to": "09-20", "markets": ["US", "UK", "CA"],
+   "angle": "the first night in a dorm, and what to actually do on the nightly call"},
+  {"id": "semester_abroad", "name": "Study-abroad semester", "from": "01-05", "to": "02-10", "markets": ["US", "UK", "DE", "AU"],
+   "angle": "a semester abroad: five months, one time difference, and small rituals that help"},
+  {"id": "cosy_season", "name": "Cosy season movie nights", "from": "10-15", "to": "12-25", "markets": ["IN", "US", "UK", "CA", "DE"],
+   "angle": "long evenings, a blanket, and a movie night in sync across two cities"}
+ ],
+ "evergreen": {"id": "evergreen", "name": "Everyday long distance", "angle": "small daily rituals that make two cities feel like one room"}
+}

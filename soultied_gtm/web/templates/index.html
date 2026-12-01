@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_card.html" import card, card_back %}
+{% block title %}Soultied · a home for two{% endblock %}
+{% block content %}
+<div class="stage">
+  <span class="star" style="left:8%;top:14%"></span><span class="star" style="left:88%;top:20%;animation-delay:1s"></span><span class="star" style="left:14%;top:78%;animation-delay:1.8s"></span>
+  <div class="float">{{ card(sample, id="sample") }}</div>
+</div>
+<form class="wrap" method="post" action="/signup">
+  <span class="eyebrow">Mock Soultied · demo app</span>
+  <h1>A little place for the two of you.</h1>
+  <p class="muted">Make a room, then send your person a card with a spot on it for them.</p>
+  <div><label for="name">Your first name</label><input id="name" name="name" type="text" maxlength="20" required value="Aanya"></div>
+  <div><label for="country">Where you are</label>
+    <select id="country" name="country">{% for code, name in countries %}<option value="{{ code }}"{% if code == 'IN' %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+  <input type="hidden" name="timezone" id="tz" value="Asia/Kolkata">
+  <input type="hidden" name="source" value="{{ source }}">
+  <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+    <span class="small muted">What we may send you. Both are off until you say yes.</span>
+    <label class="check"><input type="checkbox" name="consent_email" value="1"> Emails about our place (like "your person opened your card")</label>
+    <label class="check"><input type="checkbox" name="consent_push" value="1"> Phone notifications</label>
+  </div>
+  <button class="btn" type="submit">Make our place</button>
+  <p class="note">This is a mock of Soultied for the Case Union demo. No real accounts, no real messages.</p>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+try { document.getElementById('tz').value = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
+</script>{% endblock %}

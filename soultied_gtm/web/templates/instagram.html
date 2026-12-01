@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Instagram listener · Soultied machine{% endblock %}
+{% block content %}
+<div class="wrap wide">
+  <span class="eyebrow">Stage 1 · the Instagram listener</span>
+  <h1>Kind comments, posted by hand</h1>
+  <p class="muted">Recent public posts about long distance → safety rules → the top {{ '%g'|format(cfg.IG_TOP_PERCENT) }}%,
+    at most {{ cfg.IG_DAILY_CAP }} a day → two drafts each. Instagram's API can't comment on posts found by hashtag,
+    so a person approves, copies and posts every comment. No links, no hashtags, no DMs, ever.</p>
+  <p class="small"><a href="/inbox">Inbox</a> · <a href="/radar">Reddit listener</a> · <a href="/admin/events">events</a></p>
+
+  {% if error %}<div class="panel small" style="border-color:var(--terracotta);color:var(--terracotta)"><b>Not saved:</b> {{ error }}</div>{% endif %}
+  {% if notice %}<div class="panel small">{{ notice }}</div>{% endif %}
+
+  <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+    <b>Source</b>
+    <div class="row" style="flex-wrap:wrap">
+      <form method="post" action="/instagram/run"><input type="hidden" name="source" value="sample">
+        <button class="btn" type="submit">Run on sample data (50 fictional posts + 3 mentions)</button></form>
+      <form method="post" action="/instagram/run"><input type="hidden" name="source" value="graph">
+        <button class="btn sage" type="submit">Run on the Graph API{% if not graph_ready %} (not set up: falls back to sample){% endif %}</button></form>
+    </div>
+    <p class="small muted">Graph API hashtag budget: {{ budget }} of {{ cfg.IG_HASHTAG_BUDGET }} unique hashtags used in the last 7 days
+      ({{ cfg.IG_HASHTAGS|length }} in the shortlist).</p>
+    <details>
+      <summary class="small"><b>Paste a public post</b> (real data without API access)</summary>
+      <form method="post" action="/instagram/paste" style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+        <input name="url" placeholder="https://www.instagram.com/p/... or /reel/..." required>
+        <textarea name="caption" rows="3" placeholder="Paste the caption" required style="font:inherit;padding:8px;border:3px solid var(--ink)"></textarea>
+        <div class="row">
+          <label class="small">Posted how many hours ago? <input name="hours_ago" type="number" step="0.5" min="0" value="1"></label>
+          <label class="small">Comments so far <input name="comments_count" type="number" min="0" value="0"></label>
+          <label class="small">Handle (optional, stored only as a hash) <input name="handle" placeholder="@name"></label>
+        </div>
+        <button class="btn" type="submit">Check it and draft</button>
+      </form>
+    </details>
+  </div>
+
+  {% if run %}
+  <div class="small muted">Last run {{ run.at }} · source {{ run.source }} · {{ run.mode }} · AI cost ₹{{ '%.2f'|format(run.cost_inr) }}</div>
+  {% for w in warnings %}<div class="panel small" style="border-color:var(--terracotta)">{{ w }}</div>{% endfor %}
+  <div class="row" style="flex-wrap:wrap;gap:6px">
+    {% for label, key in [("fetched", "fetched"), ("about LDR", "ldr"), ("safe", "safe"), ("top " ~ ('%g'|format(cfg.IG_TOP_PERCENT)) ~ "%", "top"), ("drafted", "drafted"), ("approved", "approved"), ("posted", "posted")] %}
+    <div class="panel" style="text-align:center;padding:8px;min-width:90px"><div style="font-size:26px">{{ funnel.get(key, 0) }}</div><div class="small muted">{{ label }}</div></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% for it in items %}{% set r = it.row %}{% set m = it.meta %}
+  <div class="panel" id="item-{{ r.id }}" style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <span class="tag">{{ 'mention reply' if m.path == 'mention' else ('pasted post' if m.path == 'paste' else '#' ~ m.hashtag) }}</span>
+      <span class="tag" style="background:var(--paper)">{{ 'reel' if m.media_type == 'VIDEO' else (m.media_type or '')|lower }}</span>
+      <span class="tag" style="background:{{ '#8A9A72' if r.brand_pass else '#B8674F' }};color:{{ '#2B1E1C' if r.brand_pass else '#FFF8EA' }}">brand check: {{ 'pass' if r.brand_pass else 'flagged' }}</span>
+      <span class="tag" style="background:var(--paper)">{{ r.mode }}</span>
+      <span class="tag" style="background:var(--paper)">{{ r.status }}</span>
+      {% if m.path == 'mention' %}<span class="tag" style="background:var(--sage)">can be sent via API</span>{% endif %}
+      <span class="small muted" style="margin-left:auto">#{{ r.id }} · ₹{{ '%.3f'|format(r.cost_inr) }}</span>
+    </div>
+    <div class="note">“{{ m.caption }}”</div>
+    <div class="small"><b>Score {{ '%.2f'|format(m.score or 0) }}</b> = 0.55 × relevance {{ '%.2f'|format(m.breakdown.relevance) }} + 0.25 × freshness {{ '%.2f'|format(m.breakdown.freshness) }}
+      + 0.20 × conversation {{ '%.2f'|format(m.breakdown.conversation) }} · {{ (m.intent or '').replace('_', ' ') }}</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+      <div style="flex:1;min-width:300px;display:flex;flex-direction:column;gap:8px">
+        {% if r.status == 'pending' %}
+        {% for key, label in [('soft', 'Soft (no product)'), ('reel', 'With the pinned reel')] %}{% set v = m.variants[key] %}
+        <div class="small" style="border:2px dashed var(--ink);padding:8px;background:{{ 'var(--paper)' if key == m.recommended else 'transparent' }}">
+          <b>{{ label }}</b>{% if key == m.recommended %} · suggested{% endif %} · {{ v.text|length }} chars{% if not v.passed %} · <span style="color:var(--terracotta)">flagged: {{ v.reasons|join('; ') }}</span>{% endif %}
+          <div style="margin:6px 0">{{ v.text }}</div>
+          <button type="button" class="ghost" onclick="document.getElementById('t{{ r.id }}').value = this.dataset.text" data-text="{{ v.text }}">Use this one</button>
+        </div>
+        {% endfor %}
+        <form method="post" action="/instagram/{{ r.id }}/approve" style="display:flex;flex-direction:column;gap:8px">
+          <label for="t{{ r.id }}" class="small">Comment (edit freely, ≤ 220 characters)</label>
+          <textarea id="t{{ r.id }}" name="text" rows="3" maxlength="400" style="font:inherit;font-size:15px;padding:10px;border:3px solid var(--ink);background:#fff">{{ r.draft }}</textarea>
+          <button class="btn" type="submit">Approve</button>
+        </form>
+        <form method="post" action="/instagram/{{ r.id }}/reject" style="display:flex;gap:8px;align-items:center">
+          <input type="text" name="reason" placeholder="Why not? (optional)" style="flex:1">
+          <button class="ghost" type="submit">Reject</button>
+        </form>
+        {% else %}
+        <pre style="white-space:pre-wrap;font:inherit;font-size:15px;margin:0;background:var(--paper);padding:10px">{{ r.draft }}</pre>
+        {% if r.status in ('approved', 'edited') %}
+        <div class="row" style="flex-wrap:wrap">
+          <button type="button" class="gold" onclick="navigator.clipboard.writeText(this.dataset.text); this.textContent='Copied ✓'" data-text="{{ r.draft }}">Copy comment</button>
+          <a class="btn" href="{{ m.permalink }}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">Open post ↗</a>
+          <form method="post" action="/instagram/{{ r.id }}/posted"><button class="btn sage" type="submit">{{ 'Send reply (simulated)' if m.path == 'mention' and not cfg.IG_SEND_ENABLED else ('Send reply via API' if m.path == 'mention' else 'I posted it') }}</button></form>
+        </div>
+        {% endif %}
+        {% endif %}
+      </div>
+      <div style="width:220px">
+        <video src="{{ m.video or video }}" poster="/media/video/soultied_invite_story_poster.png" controls muted playsinline preload="metadata" style="width:220px;border:3px solid var(--ink)"></video>
+        <div class="small muted">The pinned 18-sec reel the comment points to. Share it on our own story only if the post invites that.</div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="panel">No comments drafted yet. Run the listener above, or <code>python -m scripts.instagram --source sample --fresh</code>.</div>
+  {% endfor %}
+
+  {% if rows %}
+  <h2>Watched, not replied</h2>
+  <p class="small muted">Drafted {{ counts.get('drafted', 0) }} · watched {{ counts.get('watched', 0) }} · content ideas {{ counts.get('content_idea', 0) }} · skipped {{ counts.get('skipped', 0) }}.
+    We keep the link, caption and scores only; captions are deleted after 30 days.</p>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Score</th><th>Caption</th><th>Where</th><th>Intent</th><th>Decision</th><th>Why</th></tr>
+    {% for r in rows if r.action != 'drafted' %}
+    <tr>
+      <td>{{ '%.2f'|format(r.score or 0) }}</td>
+      <td class="small">{{ r.caption[:110] }}{% if r.caption|length > 110 %}…{% endif %}</td>
+      <td class="small">{{ '@mention' if r.source == 'mention' else ('#' ~ r.hashtag if r.hashtag else r.source) }}</td>
+      <td class="small">{{ (r.intent or '').replace('_', ' ') }}</td>
+      <td><span class="tag" style="background:{{ {'watched': '#F4E8D0', 'content_idea': '#E2B359', 'skipped': '#EADBBE'}[r.action] }}">{{ r.action.replace('_', ' ') }}</span></td>
+      <td class="small">{{ r.reason }}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% endif %}
+</div>
+{% endblock %}

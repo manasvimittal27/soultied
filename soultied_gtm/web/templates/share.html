@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_card.html" import card, card_back %}
+{% block title %}Send the invite · Soultied{% endblock %}
+{% block content %}
+<div class="stage">
+  <span class="star" style="left:7%;top:12%"></span><span class="star" style="left:90%;top:24%;animation-delay:1s"></span>
+  <div class="float">{{ card(c, id="share") }}</div>
+</div>
+<div class="wrap">
+  <span class="eyebrow">Ready to send</span>
+  {% if suggest %}<div class="panel small">It's <b>{{ suggest.partner_local }}</b> for {{ c.to_name }} right now. {{ suggest.advice }}</div>{% endif %}
+  <a class="btn" href="{{ whatsapp_url }}" data-channel="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
+  <a class="btn sage" href="{{ sms_url }}" data-channel="imessage">Send on iMessage</a>
+  <button class="ghost" type="button" data-channel="copy_link" id="copy">Copy the link</button>
+  <label class="check"><input type="checkbox" id="remind" checked> Remind me when it's evening for {{ c.to_name }}, so it lands at a good time.</label>
+  <p class="note">Soultied never messages {{ c.to_name }}. Only you can send this. The link works for 14 days, and only the first person to open it can take the spot.</p>
+  <p class="small muted">Invite link: <code>{{ invite_url }}</code> · <a href="/invite/{{ place.invite_token }}/preview.png" target="_blank">see the link preview image</a></p>
+  <a class="ghost" href="/place/{{ place.place_id }}">Go to our place →</a>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const remind = document.getElementById('remind');
+async function logShare(channel) {
+  try { await fetch('/api/places/{{ place.place_id }}/shared', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ channel, remind: remind.checked }) }); } catch (e) {}
+}
+document.querySelectorAll('[data-channel]').forEach(el => el.addEventListener('click', async ev => {
+  const ch = el.dataset.channel;
+  if (ch === 'copy_link') { ev.preventDefault(); try { await navigator.clipboard.writeText('{{ invite_url }}'); el.textContent = 'Link copied'; } catch (e) { el.textContent = '{{ invite_url }}'; } }
+  logShare(ch);
+}));
+</script>{% endblock %}

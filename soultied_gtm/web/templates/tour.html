@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}A little place for the two of you · Soultied{% endblock %}
+{% block meta %}
+<meta property="og:title" content="A little place for the two of you">
+<meta property="og:description" content="18 seconds: one invite, one empty spot, one room for two. Free to start, never any ads.">
+<meta property="og:image" content="{{ request.base_url }}media/video/soultied_invite_story_poster.png">
+<meta property="og:video" content="{{ request.base_url }}media/video/soultied_invite_story_4x5_music.mp4">
+{% endblock %}
+{% block body_class %}night{% endblock %}
+{% block content %}
+<div class="wrap" style="align-items:center;text-align:center">
+  <span class="eyebrow">The 18-second tour</span>
+  <h1>A little place for the two of you</h1>
+  <video controls playsinline muted autoplay loop poster="/media/video/soultied_invite_story_poster.png"
+         style="width:100%;max-width:420px;border:4px solid var(--ink);box-shadow:6px 6px 0 #000"
+         aria-label="Animation: Aanya sends Rohan an invite card; he takes his spot and the fire lights">
+    <source src="/media/video/soultied_invite_story_4x5_music.mp4" type="video/mp4">
+  </video>
+  <p class="small muted">Music: "Drop It" by Coma-Media (Pixabay). Aanya and Rohan are our made-up demo couple. Captions are on screen; tap the speaker to hear the music.</p>
+  <a class="gold" href="/?utm_source=tour">Make a place for two</a>
+  <a class="ghost" href="/awake">When are you both awake?</a>
+</div>
+{% endblock %}

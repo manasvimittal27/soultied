@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Events · Soultied mock{% endblock %}
+{% block content %}
+<div class="wrap wide">
+  <span class="eyebrow">Mock Soultied · live event stream</span>
+  <h1>Events</h1>
+  <p class="muted">Every action in the mock app writes one starter-pack event. Duplicates and invalid events are kept below, never silently dropped.</p>
+  <div style="overflow-x:auto"><table>
+    <tr><th>#</th><th>Event</th><th>At</th><th>Place</th><th>User</th><th>Source</th><th>Channel</th><th>Consent</th><th>Payload</th></tr>
+    {% for e in events %}<tr><td>{{ e.id }}</td><td><span class="tag">{{ e.event }}</span></td><td>{{ e.at }}</td><td>{{ e.place_id or '' }}</td><td>{{ e.user_id }}</td><td>{{ e.source or '' }}</td><td>{{ e.channel or '' }}</td><td><code>{{ e.consent_json }}</code></td><td>{% if e.payload_json != '{}' %}<code>{{ e.payload_json }}</code>{% endif %}</td></tr>{% endfor %}
+  </table></div>
+  <h2>Ignored</h2>
+  <div style="overflow-x:auto"><table>
+    <tr><th>When</th><th>Event</th><th>Reason</th></tr>
+    {% for r in rejections %}<tr><td>{{ r.logged_at }}</td><td>{{ r.event }}</td><td>{{ r.reason }}</td></tr>{% else %}<tr><td colspan="3">Nothing ignored yet.</td></tr>{% endfor %}
+  </table></div>
+  <p class="small muted">JSON: <a href="/api/events">/api/events</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · Soultied{% endblock %}
+{% block body_class %}night{% endblock %}
+{% block content %}
+<div class="wrap" style="text-align:center;padding-top:80px">
+  <span class="eyebrow">Soultied</span>
+  <h1>{{ heading }}</h1>
+  <p class="muted">{{ body }}</p>
+  {% if link %}<a class="gold" href="{{ link }}">{{ link_label }}</a>{% endif %}
+</div>
+{% endblock %}

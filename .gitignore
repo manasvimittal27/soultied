@@ -1,0 +1,9 @@
+data/*.db
+data/*.jsonl
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+data/previews/
+data/posts/
+data/awake_cards/

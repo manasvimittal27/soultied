@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_card.html" import card, card_back %}
+{% block title %}The card's complete · Soultied{% endblock %}
+{% block body_class %}night{% endblock %}
+{% block content %}
+<span class="star" style="left:8%;top:6%"></span><span class="star" style="left:90%;top:12%;animation-delay:1s"></span>
+<div class="wrap" style="align-items:center;text-align:center">
+  <span class="eyebrow">{{ c.title }}</span>
+  <div class="float">{{ card(c, joined=True, id="done") }}</div>
+  <h1 style="margin-top:8px">The card's complete.</h1>
+  <p class="muted">{{ c.from_name }} just got a note: "{{ c.to_name }} is here." Your first letter is waiting: 3 quick cards you both answer.</p>
+  <a class="gold" href="/place/{{ place.place_id }}">Open our place</a>
+</div>
+{% endblock %}

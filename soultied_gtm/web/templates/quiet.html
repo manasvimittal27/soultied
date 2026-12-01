@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Went-quiet model · Soultied machine{% endblock %}
+{% block content %}
+<div class="wrap wide" style="display:flex;flex-direction:column;gap:14px">
+  <div>
+    <span class="eyebrow">Stage 3 · keep</span>
+    <h1 style="margin:0">Spot a couple drifting before the fire goes out</h1>
+    <p class="muted">For a couple who shared at least one day this week, the model estimates the chance of <b>no shared day in the
+      next 7</b>. Above {{ '%.2f'|format(m.threshold) }}, each partner who allowed messages gets one gentle bring-back letter
+      (at most every 14 days, after approval). The letter never mentions a prediction and never says who's been less active.
+      <a href="/control">Control room</a></p>
+  </div>
+
+  <div class="row" style="align-items:stretch;flex-wrap:wrap">
+    <div class="panel" style="flex:1;min-width:300px">
+      <b>How well it works</b> <span class="small muted">· held-out test couples</span>
+      <table class="small" style="margin-top:6px">
+        <tr><th></th><th>AUC</th><th>Precision</th><th>Recall</th></tr>
+        <tr><td><b>Model</b> (risk ≥ {{ '%.2f'|format(m.threshold) }})</td><td><b>{{ '%.3f'|format(x.auc) }}</b></td><td><b>{{ '%.0f'|format(x.precision * 100) }}%</b></td><td><b>{{ '%.0f'|format(x.recall * 100) }}%</b></td></tr>
+        <tr><td>Hand rule: {{ x.baseline_rule }}</td><td>{{ '%.3f'|format(x.baseline_auc) }}</td><td>{{ '%.0f'|format(x.baseline_precision * 100) }}%</td><td>{{ '%.0f'|format(x.baseline_recall * 100) }}%</td></tr>
+      </table>
+      <p class="small" style="margin-top:8px">Of {{ x.went_quiet_couples }} test couples that went quiet, <b>{{ '%.0f'|format(x.caught_before_quiet * 100) }}%</b>
+        were flagged while their fire was still warm, a median <b>{{ x.median_days_warning }} days</b> before their last shared day.
+        The threshold keeps precision at {{ '%.0f'|format(x.precision * 100) }}%: half the letters reach a couple who would have gone quiet,
+        and the rest are a kind idea to a couple who was fine.</p>
+    </div>
+    <div class="panel" style="flex:1;min-width:300px">
+      <b>What it learned</b> <span class="small muted">· weight on each standardised feature; + raises risk</span>
+      <table class="small" style="margin-top:6px">
+        {% for label, w in weights %}<tr><td>{{ label }}</td><td style="text-align:right"><b>{{ '%+.2f'|format(w) }}</b></td></tr>{% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <b>Couples now</b> <span class="small muted">· machine time {{ at.strftime('%a %d %b %H:%M') }} UTC</span>
+    <table class="small" style="margin-top:6px">
+      <tr><th>Couple</th><th>Risk</th><th>State</th><th>Pushing risk up</th><th>Last bring-back letter</th></tr>
+      {% for c in couples %}
+      <tr>
+        <td>{{ c.title }}</td>
+        <td><b>{{ '%.2f'|format(c.a.risk) }}</b>
+          <div style="border:2px solid var(--ink);height:10px;width:120px;background:var(--paper)"><div style="height:100%;width:{{ (c.a.risk * 100)|round }}%;background:{{ '#B8674F' if c.a.at_risk else '#8A9A72' }}"></div></div></td>
+        <td>{{ 'at risk' if c.a.at_risk else ('fire out: no shared day in 7' if not c.a.warm else 'ok') }}</td>
+        <td>{{ c.a.drivers|map('first')|map('replace', '_', ' ')|join(', ') or '–' }}</td>
+        <td>{{ (c.last.at[:10] ~ ' · ' ~ c.last.outcome) if c.last else '–' }}</td>
+      </tr>
+      {% else %}<tr><td colspan="5">No seated couples yet.</td></tr>{% endfor %}
+    </table>
+  </div>
+
+  <div class="panel small">
+    <b>Model card</b>
+    <ul style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+      <li><b>Model:</b> logistic regression on 7 behaviour features (who showed up on which day, movie nights, awake overlap), plain Python, Newton's method with L2. Every weight is readable.</li>
+      <li><b>Data:</b> {{ m.trained_on.couples }} <b>simulated</b> couples ({{ m.trained_on.train_couples }} to train, {{ m.trained_on.test_couples }} to test, seed {{ m.trained_on.seed }}), because this repo has no real couple history. Assumptions are written in <code>quiet.simulate</code>: base show-up rates 60–95%, drift for 25–55% of couples (more with little overlap, usually one-sided), random bad weeks.</li>
+      <li><b>Not used:</b> message content, what anyone wrote, location, age or any personal data.</li>
+      <li><b>Limits:</b> the numbers above describe the simulation, not real couples. Retrain on real events once a few hundred couples are seated (<code>python -m scripts.quiet train</code>), check calibration monthly, and compare letter vs no-letter couples with a holdout before claiming it brings anyone back.</li>
+      <li><b>Guardrails:</b> consent per person and channel, quiet hours, approval before sending, one letter per 14 days, and the letter never reveals the prediction or compares partners.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

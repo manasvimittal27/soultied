@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Smarter nudges · Soultied machine{% endblock %}
+{% block content %}
+<div class="wrap wide" style="display:flex;flex-direction:column;gap:14px">
+  <div>
+    <span class="eyebrow">Stage 2 · seat</span>
+    <h1 style="margin:0">Nudge only where it changes the outcome</h1>
+    <p class="muted">Some owners would send the invite anyway; some never will; a few are put off by one more message.
+      The model estimates how much a nudge raises the chance the partner joins, and the policy nudges only above
+      <b>{{ '%.0f'|format(m.threshold * 100) }} points</b>. Mode now: <b>{{ mode }}</b>
+      ({{ {'shadow': 'scores every nudge and logs what it would skip, but sends as before', 'on': 'skips low-uplift nudges, keeping a random 10% for learning', 'off': 'not scoring'}[mode] }}).
+      Set <code>NUDGE_POLICY</code> in <code>.env</code>. <a href="/control">Control room</a></p>
+  </div>
+
+  <div class="row" style="align-items:stretch;flex-wrap:wrap">
+    <div class="panel" style="flex:1;min-width:320px">
+      <b>The policy against nudging everyone</b> <span class="small muted">· {{ x.test_places }} held-out places</span>
+      <table class="small" style="margin-top:6px">
+        {% set r = x.across_seeds %}
+        <tr><th></th><th>Nudge everyone</th><th>Smarter nudges{% if r %}, 5 populations{% endif %}</th></tr>
+        {% if r %}
+        <tr><td>Places nudged</td><td>100%</td><td><b>{{ '%.0f'|format(r.share_nudged[0] * 100) }}–{{ '%.0f'|format(r.share_nudged[1] * 100) }}%</b></td></tr>
+        <tr><td>Extra joins kept</td><td>100%</td><td><b>{{ '%.0f'|format(r.incremental_kept_vs_nudge_all[0] * 100) }}–{{ '%.0f'|format(r.incremental_kept_vs_nudge_all[1] * 100) }}%</b></td></tr>
+        <tr><td>“Do-not-disturb” owners nudged</td><td>100%</td><td><b>{{ '%.0f'|format(r.do_not_disturb_nudged_share[0] * 100) }}–{{ '%.0f'|format(r.do_not_disturb_nudged_share[1] * 100) }}%</b></td></tr>
+        {% else %}
+        <tr><td>Places nudged</td><td>100%</td><td><b>{{ '%.0f'|format(x.share_nudged * 100) }}%</b></td></tr>
+        <tr><td>Extra joins kept</td><td>100%</td><td><b>{{ '%.0f'|format(x.incremental_kept_vs_nudge_all * 100) }}%</b></td></tr>
+        {% endif %}
+      </table>
+      {% if r %}<p class="small" style="margin-top:8px">Worst – best across {{ r.seeds|length }} simulated populations; predicted vs true uplift
+        correlation {{ '%.2f'|format(r.uplift_corr[0]) }}–{{ '%.2f'|format(r.uplift_corr[1]) }}. “Extra joins kept” uses the true uplift the simulation knows.</p>{% endif %}
+      <p class="small" style="margin-top:8px">The population on this page (seed {{ m.trained_on.seed }}): correlation <b>{{ '%.2f'|format(x.uplift_corr) }}</b> · Qini area
+        <b>{{ '%.2f'|format(x.qini_area_ratio) }}×</b> random targeting.</p>
+    </div>
+    <div class="panel" style="flex:1;min-width:320px">
+      <b>Extra joins by how many you nudge</b> <span class="small muted">· observed in the randomised test set, best first</span>
+      <table class="small" style="margin-top:6px">
+        {% for f, g in x.qini[1:] %}
+        <tr><td style="width:90px">top {{ '%.0f'|format(f * 100) }}%</td>
+          <td><div style="height:12px;background:{{ '#B8674F' if f > peak[0] else '#8A9A72' }};border:2px solid var(--ink);width:{{ [g / (peak[1] or 1) * 100, 1]|max|round }}%"></div></td>
+          <td style="width:60px;text-align:right">{{ '%+.0f'|format(g) }}</td></tr>
+        {% endfor %}
+      </table>
+      <p class="small">The curve peaks at the top {{ '%.0f'|format(peak[0] * 100) }}%: nudging the rest adds messages and loses joins.</p>
+    </div>
+  </div>
+
+  <div class="row" style="align-items:stretch;flex-wrap:wrap">
+    <div class="panel" style="flex:1;min-width:320px">
+      <b>Nudges scored</b> <span class="small muted">· latest 30</span>
+      <table class="small" style="margin-top:6px">
+        <tr><th>#</th><th>Nudge</th><th>Uplift</th><th>Join chance</th><th>Kind of owner</th><th>Policy</th></tr>
+        {% for r in rows %}
+        <tr><td>{{ r.id }}</td><td>{{ r.trigger }}</td><td><b>{{ '%+.0f'|format(r.u.uplift * 100) }} pts</b></td>
+          <td>{{ '%.0f'|format(r.u.p_none * 100) }}% → {{ '%.0f'|format(r.u.p_nudge * 100) }}%</td><td>{{ r.u.segment }}</td>
+          <td>{{ ('would skip (shadow)' if r.u.mode == 'shadow' else ('kept for learning' if r.u.explored else 'skip')) if r.u.would_skip else 'nudge' }}</td></tr>
+        {% else %}<tr><td colspan="6">No nudges scored yet.</td></tr>{% endfor %}
+      </table>
+      {% if skipped %}<p class="small" style="margin-top:8px"><b>Skipped:</b> {% for s in skipped %}{{ s.place_id }} {{ s.trigger }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+    </div>
+    <div class="panel" style="flex:1;min-width:320px">
+      <b>Model card</b>
+      <ul class="small" style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li><b>Model:</b> a T-learner, two logistic regressions (nudged / not nudged) on 11 features of the place at nudge time; uplift = the difference. Plain Python, readable weights.</li>
+        <li><b>Data:</b> a <b>simulated</b> randomised experiment, {{ m.trained_on.places }} places, half nudged (seed {{ m.trained_on.seed }}). Assumptions in <code>uplift.simulate</code>: invested, word-of-mouth owners send anyway; Product Hunt browsers rarely do; plain cards and awkward time-zone gaps are where a nudge helps; a third email nudge after the partner opened reads as nagging.</li>
+        <li><b>Rollout:</b> shadow first, then on, with 10% of would-be skips still nudged at random, so a live randomised comparison keeps the model honest and retrainable.</li>
+        <li><b>Limits:</b> the simulation is cleaner than real behaviour, so expect a weaker model on real data. Uplift also needs volume: it estimates a difference between two groups, so with a few thousand places instead of 8,000 it gets noticeably noisier; retrain once a few hundred nudges have outcomes, and compare skipped vs explored places before trusting it.</li>
+        <li><b>Never changes:</b> consent, quiet hours, the 3-nudge cap and approval; the partner is never contacted. The model can only remove nudges, never add one.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row" style="align-items:stretch;flex-wrap:wrap">
+    <div class="panel" style="flex:1;min-width:300px"><b>If nudged</b> <span class="small muted">· weights on join chance</span>
+      <table class="small" style="margin-top:6px">{% for l, w in wt %}<tr><td>{{ l }}</td><td style="text-align:right">{{ '%+.2f'|format(w) }}</td></tr>{% endfor %}</table></div>
+    <div class="panel" style="flex:1;min-width:300px"><b>If not nudged</b> <span class="small muted">· weights on join chance</span>
+      <table class="small" style="margin-top:6px">{% for l, w in wc %}<tr><td>{{ l }}</td><td style="text-align:right">{{ '%+.2f'|format(w) }}</td></tr>{% endfor %}</table></div>
+  </div>
+</div>
+{% endblock %}

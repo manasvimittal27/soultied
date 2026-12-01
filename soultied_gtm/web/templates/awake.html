@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}When are we both awake? · Soultied{% endblock %}
+{% block meta %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soultied">
+<meta property="og:title" content="When are we both awake? {{ p.na }} & {{ p.nb }}">
+<meta property="og:description" content="{{ text.headline }} A free tool for couples in two time zones.">
+<meta property="og:image" content="{{ abs_card_url }}">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+{% block body_class %}night{% endblock %}
+{% block content %}
+<style>
+  .cells{display:grid;grid-template-columns:repeat(48,1fr);gap:2px}
+  .cells span{height:26px;background:#3A3552}.cells .awake{background:var(--sage)}.cells .both{background:var(--butter)}
+  .ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted-on-dark);margin-top:4px}
+  .night label{color:var(--butter)}
+  .night .panel{color:var(--ink)} .night .panel label{color:var(--cocoa)}
+</style>
+<span class="star" style="left:6%;top:4%"></span><span class="star" style="left:92%;top:9%;animation-delay:1s"></span>
+<div class="wrap" style="max-width:720px">
+  <span class="eyebrow">A free tool from Soultied</span>
+  <h1>When are we both awake?</h1>
+  <p class="muted">Two cities, two time zones. Find the hours you can actually catch each other, and get a little card to share.</p>
+
+  <form method="get" action="/awake" class="panel" style="display:flex;flex-direction:column;gap:12px">
+    <input type="hidden" name="go" value="1">
+    <div class="row">
+      <div><label for="na">Your name (optional)</label><input id="na" name="na" type="text" maxlength="16" value="{{ '' if p.na == 'You' else p.na }}" placeholder="You"></div>
+      <div><label for="nb">Their name (optional)</label><input id="nb" name="nb" type="text" maxlength="16" value="{{ '' if p.nb == 'Them' else p.nb }}" placeholder="Them"></div>
+    </div>
+    <div class="row">
+      <div><label for="a">Your city</label><select id="a" name="a">{% for c in cities %}<option{% if c == p.a %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+      <div><label for="b">Their city</label><select id="b" name="b">{% for c in cities %}<option{% if c == p.b %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="row">
+      <div><label for="a0">You're up from</label><select id="a0" name="a0">{% for m, l in hours %}<option value="{{ m }}"{% if m == p.a0 %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      <div><label for="a1">until</label><select id="a1" name="a1">{% for m, l in hours %}<option value="{{ m }}"{% if m == p.a1 %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      <div><label for="b0">They're up from</label><select id="b0" name="b0">{% for m, l in hours %}<option value="{{ m }}"{% if m == p.b0 %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      <div><label for="b1">until</label><select id="b1" name="b1">{% for m, l in hours %}<option value="{{ m }}"{% if m == p.b1 %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    </div>
+    <button class="btn" type="submit">Show our hours</button>
+  </form>
+
+  {% if go %}
+  <h2 style="margin-top:8px">{{ text.headline }}</h2>
+  <p class="muted">{{ text.detail }}</p>
+  {% for who, label in [('a', p.na ~ ' · ' ~ p.a), ('b', p.nb ~ ' · ' ~ p.b)] %}
+  <div><div class="small" style="margin-bottom:6px">{{ label }}</div>
+    <div class="cells" aria-label="{{ label }}: 24 hours, half-hour blocks">{% for c in cells[who] %}<span class="{{ c }}"></span>{% endfor %}</div>
+    <div class="ticks"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>12am</span></div></div>
+  {% endfor %}
+  <p class="small"><span class="tag" style="background:var(--butter)">both awake</span> <span class="tag" style="background:var(--sage)">awake</span></p>
+
+  <img src="{{ card_url }}" alt="Shareable card: {{ text.short }}" style="width:100%;max-width:420px;align-self:center;border:4px solid var(--ink);box-shadow:6px 6px 0 #000">
+  <div class="row">
+    <a class="gold" href="{{ wa_url }}" target="_blank" rel="noopener" data-share="whatsapp">Send to {{ 'them' if p.nb == 'Them' else p.nb }}</a>
+    <a class="btn" href="{{ card_url }}" download="our-hours.png" data-share="download">Save the card</a>
+  </div>
+  <button class="ghost" type="button" id="copy" data-share="copy_link">Copy the link</button>
+
+  <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+    <h2>A little place for the two of you</h2>
+    <p style="color:var(--cocoa)">Soultied is a shared pixel room for couples apart: daily questions you both answer, games, and movie nights in sync. Free to start, never any ads.</p>
+    <a class="btn" href="/?utm_source=awake_tool">Make a place for two</a>
+  </div>
+
+  <form id="optin" method="post" action="/awake/optin" class="panel" style="display:flex;flex-direction:column;gap:10px">
+    <h2>Want our long-distance tips?</h2>
+    {% if optin == 'thanks' %}<p class="tag" style="background:var(--sage)">Thanks. You'll hear from us soon, and every email has an unsubscribe link.</p>{% endif %}
+    {% if optin == 'need_consent' %}<p class="tag" style="background:var(--butter)">Please tick the box if you'd like emails. Nothing was saved.</p>{% endif %}
+    {% if optin == 'bad_email' %}<p class="tag" style="background:var(--butter)">That email doesn't look right. Nothing was saved.</p>{% endif %}
+    <div><label for="email">Email</label><input id="email" name="email" type="email" maxlength="120" autocomplete="email"></div>
+    <label class="check" style="color:var(--ink)"><input type="checkbox" name="agree" value="1"> {{ consent_text }}</label>
+    <input type="hidden" name="back" value="/awake?{{ share_url.split('?', 1)[1] }}">
+    <button class="btn sage" type="submit">Send me the tips</button>
+    <p class="small" style="color:var(--cocoa)">Optional. We store only your email and the words you agreed to. No names, no tracking across sites.</p>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const tz = '{{ overlap.tz_a }}';
+document.querySelectorAll('[data-share]').forEach(el => el.addEventListener('click', async ev => {
+  const channel = el.dataset.share;
+  if (channel === 'copy_link') { ev.preventDefault(); try { await navigator.clipboard.writeText('{{ share_url }}'); el.textContent = 'Link copied'; } catch (e) {} }
+  try { fetch('/api/awake/shared', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ channel, tz }) }); } catch (e) {}
+}));
+</script>{% endblock %}

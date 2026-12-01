@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_card.html" import card, card_back %}
+{% block title %}Decorate the invite · Soultied{% endblock %}
+{% block content %}
+<div class="stage">
+  <span class="star" style="left:7%;top:12%"></span><span class="star" style="left:90%;top:24%;animation-delay:1s"></span><span class="star" style="left:12%;top:80%;animation-delay:2s"></span>
+  <div class="float">{{ card(c, id="live") }}</div>
+</div>
+<form class="wrap" method="post" action="/place/{{ place.place_id }}/card" id="deco">
+  <span class="eyebrow">Your place is ready</span>
+  <h1>This is {{ c.to_name }}'s invite.</h1>
+  <p class="muted">It's the first thing they see. Make it look like you two, or send it as it is.</p>
+
+  <div><label>Card colour</label>
+    <div class="row">{% for key, f in px.FRAMES.items() %}
+      <button type="button" class="swatch" data-frame="{{ key }}" aria-label="{{ f.label }}" aria-pressed="{{ 'true' if key == c.frame else 'false' }}" style="background:{{ f.bg }}"></button>{% endfor %}
+    </div></div>
+  <div><label>Scene</label>
+    <div class="row">{% for key, label in px.SCENE_LABELS.items() %}
+      <button type="button" class="choice" data-scene="{{ key }}" aria-pressed="{{ 'true' if key == c.scene else 'false' }}">{{ label }}</button>{% endfor %}
+    </div></div>
+  <div><label for="title">Name on the card</label><input id="title" name="title" type="text" maxlength="22" value="{{ c.title }}"></div>
+  <div><label for="line">A line for them</label><input id="line" name="line" type="text" maxlength="70" value="{{ c.line }}"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px">{% for short, text in lines %}<button type="button" class="chip" data-line="{{ text }}">{{ short }}</button>{% endfor %}</div>
+  <input type="hidden" name="frame" id="frame" value="{{ c.frame }}">
+  <input type="hidden" name="scene" id="scene" value="{{ c.scene }}">
+  <button class="btn" type="submit">Looks right</button>
+  <button class="ghost" type="submit" name="skip" value="1">Send it as it is</button>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+const card = document.getElementById('live');
+const bind = (k, v) => card.querySelectorAll(`[data-bind="${k}"]`).forEach(el => el.textContent = v);
+const names = t => { const p = t.split('&').map(s => s.trim()).filter(Boolean); return p.length > 1 ? p : [p[0] || 'Me', 'you']; };
+document.querySelectorAll('.swatch').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.swatch').forEach(x => x.setAttribute('aria-pressed', x === b));
+  card.dataset.frame = b.dataset.frame; document.getElementById('frame').value = b.dataset.frame; });
+document.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.choice').forEach(x => x.setAttribute('aria-pressed', x === b));
+  card.dataset.scene = b.dataset.scene; document.getElementById('scene').value = b.dataset.scene; });
+const title = document.getElementById('title'), line = document.getElementById('line');
+title.oninput = () => { bind('title', title.value); const [a, b] = names(title.value); bind('from', a); bind('to', b); };
+line.oninput = () => bind('line', line.value);
+document.querySelectorAll('.chip').forEach(b => b.onclick = () => { line.value = b.dataset.line; line.oninput(); });
+</script>{% endblock %}

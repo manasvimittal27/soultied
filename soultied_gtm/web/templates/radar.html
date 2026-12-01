@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}The listener · Soultied machine{% endblock %}
+{% block content %}
+<div class="wrap wide">
+  <span class="eyebrow">Stage 1 · the listener</span>
+  <h1>What the listener heard</h1>
+  <p class="muted">Public posts, scored for "a helpful reply would be welcome here." Safety filters run before any drafting.
+    We keep the link, the text and the scores only: no usernames, no profiles. Raw text is deleted after 30 days.</p>
+  {% if error %}<div class="panel small" style="border-color:var(--terracotta);color:var(--terracotta)"><b>Not saved:</b> {{ error }}</div>{% endif %}
+  {% if notice %}<div class="panel small">{{ notice }}</div>{% endif %}
+  <div class="panel" style="display:flex;flex-direction:column;gap:8px">
+    <b>Paste a public Reddit post</b>
+    <p class="small muted">Real data without scraping: open the post in your own browser, then paste its link, title and text.
+      We store only what you paste (never usernames). Nothing is posted: approve the draft, then reply on Reddit yourself.</p>
+    <form method="post" action="/radar/paste" style="display:flex;flex-direction:column;gap:8px">
+      <input name="url" placeholder="https://www.reddit.com/r/LongDistance/comments/..." required>
+      <input name="title" placeholder="Post title" required>
+      <textarea name="body" rows="4" placeholder="Post text (optional)" style="font:inherit;padding:8px;border:3px solid var(--ink)"></textarea>
+      <div class="row" style="align-items:center">
+        <label class="small">Posted how many hours ago? <input name="hours_ago" type="number" step="0.5" min="0" value="1"></label>
+        <label class="small"><input type="checkbox" name="promo_ok"> I checked this community's rules: a disclosed reply from a company is allowed</label>
+      </div>
+      <button class="btn" type="submit">Check it and draft</button>
+    </form>
+    <p class="small muted">Leave the box unticked if you're not sure: the post is saved as a content idea and gets no reply.</p>
+  </div>
+  <div class="row" style="flex-wrap:wrap">
+    {% for label, key in [("Replies drafted", "drafted"), ("Below today's cut", "below_cut"), ("Content ideas", "content_idea"), ("Skipped", "skipped")] %}
+    <div class="panel" style="text-align:center"><div style="font-size:34px">{{ counts.get(key, 0) }}</div><div class="small muted">{{ label }}</div></div>
+    {% endfor %}
+  </div>
+  {% if agree.ai_labelled %}<div class="panel small">AI labelled <b>{{ agree.ai_labelled }}</b> posts; <b>{{ agree.keyword_only }}</b> were decided by the free rules alone.
+    The AI agreed with the rules on <b>{{ '%.0f'|format(agree.rate * 100) }}%</b> of the posts it labelled.
+    {% if agree.overruled %}<b>{{ agree.overruled }}</b> AI safety flags were overruled because the post had no words to back them up.{% endif %}
+    Where they disagree on safety, minors and spam always take the cautious answer.</div>{% else %}<div class="panel small">Dry-run: every post was labelled by the free, transparent keyword rules.</div>{% endif %}
+  {% if skip_reasons %}<p class="small"><b>Why posts were skipped:</b> {% for reason, n in skip_reasons %}{{ reason }} ({{ n }}){% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  <p class="small"><a href="/inbox">Go to the approval inbox →</a></p>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Score</th><th>Post</th><th>Community</th><th>Intent · moment</th><th>Action</th><th>Why</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ '%.2f'|format(r.score or 0) }}</td>
+      <td>{{ r.title }}</td>
+      <td>{{ r.community }}</td>
+      <td>{{ (r.intent or '').replace('_', ' ') }}{% if r.moment and r.moment != 'none' %} · {{ r.moment.replace('_', ' ') }}{% endif %}</td>
+      <td><span class="tag" style="background:{{ {'drafted': '#8A9A72', 'content_idea': '#E2B359', 'below_cut': '#F4E8D0', 'skipped': '#EADBBE'}[r.action] }}">{{ r.action.replace('_', ' ') }}</span>{% if r.outbox_id %} <a href="/inbox">#{{ r.outbox_id }}</a>{% endif %}</td>
+      <td class="small">{{ r.action_reason }}{% if r.reason and r.action != 'skipped' %}<br><span class="muted" style="font-size:12px">{{ r.reason }}</span>{% endif %}</td>
+    </tr>
+    {% else %}<tr><td colspan="6">Nothing yet. Run <code>python -m scripts.radar</code>.</td></tr>{% endfor %}
+  </table></div>
+</div>
+{% endblock %}

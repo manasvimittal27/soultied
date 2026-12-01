@@ -1,0 +1,725 @@
+{
+ "_note": "Fictional sample posts for the Case Union demo. Not real people, not scraped.",
+ "posts": [
+  {
+   "id": "s01",
+   "url": "https://sample.invalid/r/LongDistance/s01",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-29T04:00:00+00:00",
+   "title": "Flying to Toronto for my masters next week, gf stays in Pune",
+   "body": "We've been together 3 years and never more than a few km apart. 10.5 hour time difference. How do couples not drift apart in the first months? Any routines that actually worked?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s02",
+   "url": "https://sample.invalid/r/LongDistance/s02",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-28T22:00:00+00:00",
+   "title": "Visa finally approved, leaving him in 12 days",
+   "body": "UK student visa came through today. Happy and gutted at the same time. Tips for the first month apart from my boyfriend?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s03",
+   "url": "https://sample.invalid/r/studyabroad/s03",
+   "community": "r/studyabroad",
+   "created_at": "2026-11-28T11:00:00+00:00",
+   "title": "Starting an exchange semester in Seoul, boyfriend stays in Sydney",
+   "body": "Only 2 hours time difference but 5 months apart. What did you do to keep the relationship feeling normal?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s04",
+   "url": "https://sample.invalid/r/LongDistance/s04",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-29T06:00:00+00:00",
+   "title": "Dropped her at the airport an hour ago",
+   "body": "Sitting in the car park. My girlfriend starts her new job in Berlin on Monday. First time doing long distance. How do I make this weekend not feel empty?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s05",
+   "url": "https://sample.invalid/forum/Long-Distance-Love-QandA-space/s05",
+   "community": "forum:Long Distance Love (Q&A space)",
+   "created_at": "2026-11-28T01:00:00+00:00",
+   "title": "How do you stay close when your partner moves to another city for a job?",
+   "body": "My partner got a job offer in Bangalore and I'm staying in Delhi for at least a year. What small things help?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s06",
+   "url": "https://sample.invalid/r/LongDistance/s06",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-28T17:00:00+00:00",
+   "title": "Move-in day done, first night in the dorm without him",
+   "body": "My boyfriend is 6 hours away by train. We said we'd call every night but what do we even do on the calls?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s07",
+   "url": "https://sample.invalid/r/IWantOut/s07",
+   "community": "r/IWantOut",
+   "created_at": "2026-11-28T05:00:00+00:00",
+   "title": "Moving from Mumbai to Dublin for work, my partner joins in a year",
+   "body": "Relocation is confirmed. Any advice on doing the year apart from my wife while she finishes her contract?",
+   "community_rules": {
+    "self_promo_allowed": false,
+    "note": "No advertising"
+   }
+  },
+  {
+   "id": "s08",
+   "url": "https://sample.invalid/r/LDR/s08",
+   "community": "r/LDR",
+   "created_at": "2026-11-29T02:00:00+00:00",
+   "title": "First week of long distance, how do you fill the evenings?",
+   "body": "Girlfriend moved for uni on Sunday. Our evenings were always just hanging out on the couch. Now what?",
+   "community_rules": {
+    "self_promo_allowed": false,
+    "note": "No self-promotion of any kind"
+   }
+  },
+  {
+   "id": "s09",
+   "url": "https://sample.invalid/r/gradadmissions/s09",
+   "community": "r/gradadmissions",
+   "created_at": "2026-11-27T15:00:00+00:00",
+   "title": "Got into my dream program but it's 4,000 km from my girlfriend",
+   "body": "Accepted to a PhD in Vancouver. She's in Chennai finishing her degree. Excited but scared about the distance. Couples who did this, what helped?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s10",
+   "url": "https://sample.invalid/r/LongDistance/s10",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-28T13:00:00+00:00",
+   "title": "Our first time zone problem: 9.5 hours",
+   "body": "I'm in Adelaide and my boyfriend moves to Hyderabad next month for a job rotation. When do you even talk?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s11",
+   "url": "https://sample.invalid/r/studyabroad/s11",
+   "community": "r/studyabroad",
+   "created_at": "2026-11-26T19:00:00+00:00",
+   "title": "Leaving for Germany in August, how did you handle the relationship part?",
+   "body": "Masters in Munich, my boyfriend stays in Kolkata. Two years. Would love honest experiences.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s12",
+   "url": "https://sample.invalid/r/LongDistance/s12",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-27T22:00:00+00:00",
+   "title": "Offshore rotations: 3 weeks on, 3 weeks off",
+   "body": "My partner works offshore rotations. We live together but are apart half the year. How do other couples keep a rhythm?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s13",
+   "url": "https://sample.invalid/r/IndianStudentsAbroad/s13",
+   "community": "r/IndianStudentsAbroad",
+   "created_at": "2026-11-29T00:00:00+00:00",
+   "title": "Next month US ja raha hoon masters ke liye, gf yahin Pune mein",
+   "body": "Pehli baar long distance hoga. Time difference 10.5 ghante. Kaise roz connected rahe? Koi routine jo sach mein kaam karti hai?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s14",
+   "url": "https://sample.invalid/forum/Long-Distance-Love-QandA-space/s14",
+   "community": "forum:Long Distance Love (Q&A space)",
+   "created_at": "2026-11-26T09:00:00+00:00",
+   "title": "We met online and have never lived in the same country. How do you make it feel real?",
+   "body": "My boyfriend is in Manila and I'm in Toronto. We talk every day but it feels like we only ever text.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s15",
+   "url": "https://sample.invalid/r/UBC/s15",
+   "community": "r/UBC",
+   "created_at": "2026-11-28T20:00:00+00:00",
+   "title": "Anyone else's partner back home? Missing him a lot",
+   "body": "First term, long distance with my boyfriend in Lagos. The time difference makes it hard.",
+   "community_rules": {
+    "self_promo_allowed": false,
+    "note": "Campus community, no ads"
+   }
+  },
+  {
+   "id": "s16",
+   "url": "https://sample.invalid/r/LongDistance/s16",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-27T07:00:00+00:00",
+   "title": "Visa wait is killing us, 7 months and counting",
+   "body": "Waiting on my husband's spouse visa for the UK. How do you keep going during the visa wait?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s17",
+   "url": "https://sample.invalid/r/LongDistance/s17",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-28T09:00:00+00:00",
+   "title": "Semester abroad starts in January, how to prep as a couple?",
+   "body": "My girlfriend leaves for Madrid in January for a study abroad semester. What should we set up before she goes?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s18",
+   "url": "https://sample.invalid/r/relationship_advice/s18",
+   "community": "r/relationship_advice",
+   "created_at": "2026-11-27T19:00:00+00:00",
+   "title": "My boyfriend got a job in Singapore, we're going to try long distance",
+   "body": "We're both 26 and have decided to try it. What made long distance work for you?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "No links unless asked"
+   }
+  },
+  {
+   "id": "s19",
+   "url": "https://sample.invalid/r/LongDistance/s19",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-29T03:00:00+00:00",
+   "title": "How do you watch Netflix together across countries?",
+   "body": "My boyfriend and I tried counting down on a call and pressing play but we're always out of sync by a few seconds.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s20",
+   "url": "https://sample.invalid/r/LongDistance/s20",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-28T19:00:00+00:00",
+   "title": "Best way to watch JioHotstar together? She's in Chennai, I'm in Toronto",
+   "body": "Cricket and her shows. Screen sharing looks terrible. Long distance couples, what do you use?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s21",
+   "url": "https://sample.invalid/r/studyabroad/s21",
+   "community": "r/studyabroad",
+   "created_at": "2026-11-28T03:00:00+00:00",
+   "title": "Movie nights with your partner back home, what do you use?",
+   "body": "Looking for a watch party option that works between India and the UK for me and my girlfriend.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s22",
+   "url": "https://sample.invalid/forum/Long-Distance-Love-QandA-space/s22",
+   "community": "forum:Long Distance Love (Q&A space)",
+   "created_at": "2026-11-27T05:00:00+00:00",
+   "title": "Is there a way to watch Prime Video in sync with my partner in another city?",
+   "body": "We want to do a proper movie night every Friday.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s23",
+   "url": "https://sample.invalid/r/LDR/s23",
+   "community": "r/LDR",
+   "created_at": "2026-11-28T16:00:00+00:00",
+   "title": "Watch party apps that don't lag?",
+   "body": "My girlfriend and I keep losing sync. Recommendations?",
+   "community_rules": {
+    "self_promo_allowed": false,
+    "note": "No self-promotion of any kind"
+   }
+  },
+  {
+   "id": "s24",
+   "url": "https://sample.invalid/r/LongDistance/s24",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-28T06:00:00+00:00",
+   "title": "We want a weekly movie night ritual, ideas?",
+   "body": "Something more than screen sharing on a video call with my boyfriend, which kills the quality.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s25",
+   "url": "https://sample.invalid/r/movies/s25",
+   "community": "r/movies",
+   "created_at": "2026-11-28T15:00:00+00:00",
+   "title": "First movie night with my long distance boyfriend, recommendations?",
+   "body": "We'll watch together online. Something cosy, not too long.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Relevant only"
+   }
+  },
+  {
+   "id": "s26",
+   "url": "https://sample.invalid/r/LongDistance/s26",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-27T16:00:00+00:00",
+   "title": "Crunchyroll with my boyfriend in a different time zone",
+   "body": "We want to watch the new season together. How do people sync it?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s27",
+   "url": "https://sample.invalid/r/IndianStudentsAbroad/s27",
+   "community": "r/IndianStudentsAbroad",
+   "created_at": "2026-11-28T12:00:00+00:00",
+   "title": "Saath mein movie kaise dekhein? She's in Delhi, I'm in Melbourne",
+   "body": "Long distance with my girlfriend, screen share se quality kharab ho jaati hai. Koi better tareeka?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s28",
+   "url": "https://sample.invalid/forum/Long-Distance-Love-QandA-space/s28",
+   "community": "forum:Long Distance Love (Q&A space)",
+   "created_at": "2026-11-25T23:00:00+00:00",
+   "title": "How do long distance couples spend time together online besides calling?",
+   "body": "We're running out of things to do on calls. Games? Shows? What do you do together?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s29",
+   "url": "https://sample.invalid/r/LongDistance/s29",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-29T01:00:00+00:00",
+   "title": "Screen share keeps dropping when we watch shows",
+   "body": "Long distance with my boyfriend, any way to watch together that doesn't freeze?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s30",
+   "url": "https://sample.invalid/r/studyabroad/s30",
+   "community": "r/studyabroad",
+   "created_at": "2026-11-27T10:00:00+00:00",
+   "title": "Watching Sony LIV or ZEE5 together from abroad?",
+   "body": "My girlfriend is in Jaipur and I'm in Dublin. Is a watch party even possible for these?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s31",
+   "url": "https://sample.invalid/r/LongDistance/s31",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-28T00:00:00+00:00",
+   "title": "Games to play with your partner online?",
+   "body": "Long distance couples, what games do you play together that aren't just trivia?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s32",
+   "url": "https://sample.invalid/r/LongDistance/s32",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-27T00:00:00+00:00",
+   "title": "Disney+ GroupWatch is gone, what now?",
+   "body": "My boyfriend and I used to use it for our movie nights. What's the best way to watch together now?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s33",
+   "url": "https://sample.invalid/r/relationship_advice/s33",
+   "community": "r/relationship_advice",
+   "created_at": "2026-11-27T13:00:00+00:00",
+   "title": "Ideas for a virtual date night with my long distance girlfriend?",
+   "body": "Want to plan something better than another video call.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "No links unless asked"
+   }
+  },
+  {
+   "id": "s34",
+   "url": "https://sample.invalid/r/LongDistance/s34",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-28T23:00:00+00:00",
+   "title": "We broke up last night after 2 years long distance",
+   "body": "I don't know what to do with myself.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s35",
+   "url": "https://sample.invalid/r/LongDistance/s35",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-28T18:00:00+00:00",
+   "title": "His grandmother passed away and I can't be there",
+   "body": "Long distance and I feel useless. How do I support my boyfriend from here?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s36",
+   "url": "https://sample.invalid/r/relationship_advice/s36",
+   "community": "r/relationship_advice",
+   "created_at": "2026-11-28T10:00:00+00:00",
+   "title": "Caught him cheating, what now?",
+   "body": "Found messages on his laptop.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "No links unless asked"
+   }
+  },
+  {
+   "id": "s37",
+   "url": "https://sample.invalid/r/LDR/s37",
+   "community": "r/LDR",
+   "created_at": "2026-11-28T21:00:00+00:00",
+   "title": "17F, my bf is moving to another state",
+   "body": "My parents don't know about him. How do we stay in touch?",
+   "community_rules": {
+    "self_promo_allowed": false,
+    "note": "No self-promotion of any kind"
+   }
+  },
+  {
+   "id": "s38",
+   "url": "https://sample.invalid/r/LongDistance/s38",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-28T14:00:00+00:00",
+   "title": "I'm 16 and my girlfriend moved away for school",
+   "body": "We've been dating since 9th grade. How do we keep it going?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s39",
+   "url": "https://sample.invalid/r/studyabroad/s39",
+   "community": "r/studyabroad",
+   "created_at": "2026-11-28T07:00:00+00:00",
+   "title": "Cheapest flights Delhi to Toronto in December?",
+   "body": "Booking soon, any tips?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s40",
+   "url": "https://sample.invalid/r/studyabroad/s40",
+   "community": "r/studyabroad",
+   "created_at": "2026-11-27T03:00:00+00:00",
+   "title": "Housing in Munich, any tips?",
+   "body": "Starting in April, struggling to find a room.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s41",
+   "url": "https://sample.invalid/r/movies/s41",
+   "community": "r/movies",
+   "created_at": "2026-11-28T04:00:00+00:00",
+   "title": "Best sci-fi of 2026 so far?",
+   "body": "Looking for recommendations.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Relevant only"
+   }
+  },
+  {
+   "id": "s42",
+   "url": "https://sample.invalid/r/IWantOut/s42",
+   "community": "r/IWantOut",
+   "created_at": "2026-11-27T20:00:00+00:00",
+   "title": "Tax residency when moving to Portugal",
+   "body": "Does anyone understand the new rules?",
+   "community_rules": {
+    "self_promo_allowed": false,
+    "note": "No advertising"
+   }
+  },
+  {
+   "id": "s43",
+   "url": "https://sample.invalid/r/LongDistance/s43",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-29T05:00:00+00:00",
+   "title": "Use my promo code for 50% off couples bracelets",
+   "body": "Link in bio, limited stock, DM me.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s44",
+   "url": "https://sample.invalid/forum/Long-Distance-Love-QandA-space/s44",
+   "community": "forum:Long Distance Love (Q&A space)",
+   "created_at": "2026-11-25T13:00:00+00:00",
+   "title": "Make $5000 a month from home",
+   "body": "DM me for details.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s45",
+   "url": "https://sample.invalid/r/UBC/s45",
+   "community": "r/UBC",
+   "created_at": "2026-11-28T02:00:00+00:00",
+   "title": "Lost my student card near the library",
+   "body": "Black lanyard, please DM.",
+   "community_rules": {
+    "self_promo_allowed": false,
+    "note": "Campus community, no ads"
+   }
+  },
+  {
+   "id": "s46",
+   "url": "https://sample.invalid/r/gradadmissions/s46",
+   "community": "r/gradadmissions",
+   "created_at": "2026-11-27T11:00:00+00:00",
+   "title": "Should I email the professor again after 2 weeks?",
+   "body": "No reply yet.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s47",
+   "url": "https://sample.invalid/r/LongDistance/s47",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-28T08:00:00+00:00",
+   "title": "Long distance is so hard right now, I just need to vent",
+   "body": "No advice please, just needed to say it somewhere.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s48",
+   "url": "https://sample.invalid/r/relationship_advice/s48",
+   "community": "r/relationship_advice",
+   "created_at": "2026-11-27T17:00:00+00:00",
+   "title": "My roommate keeps eating my food",
+   "body": "How do I bring it up?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "No links unless asked"
+   }
+  },
+  {
+   "id": "s49",
+   "url": "https://sample.invalid/r/LongDistance/s49",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-27T08:00:00+00:00",
+   "title": "Finally closed the distance after 3 years!",
+   "body": "We signed the lease today. Thank you all for the support over the years.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s50",
+   "url": "https://sample.invalid/r/LongDistance/s50",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-26T21:00:00+00:00",
+   "title": "We're getting divorced",
+   "body": "After 6 years. The distance wasn't even the reason.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s51",
+   "url": "https://sample.invalid/r/studyabroad/s51",
+   "community": "r/studyabroad",
+   "created_at": "2026-11-27T21:00:00+00:00",
+   "title": "Visa interview tips for F-1?",
+   "body": "Interview is next week in Mumbai.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s52",
+   "url": "https://sample.invalid/r/IWantOut/s52",
+   "community": "r/IWantOut",
+   "created_at": "2026-11-27T14:00:00+00:00",
+   "title": "Moving to Canada alone at 30, scared",
+   "body": "New job in Calgary, I don't know anyone there.",
+   "community_rules": {
+    "self_promo_allowed": false,
+    "note": "No advertising"
+   }
+  },
+  {
+   "id": "s53",
+   "url": "https://sample.invalid/forum/Long-Distance-Love-QandA-space/s53",
+   "community": "forum:Long Distance Love (Q&A space)",
+   "created_at": "2026-11-26T14:00:00+00:00",
+   "title": "What's the best budgeting app for couples?",
+   "body": "We want to split bills fairly.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s54",
+   "url": "https://sample.invalid/r/LongDistance/s54",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-27T18:00:00+00:00",
+   "title": "The time difference is wrecking how we talk",
+   "body": "8.5 hours between me and my girlfriend. By the time she's free I'm asleep. How do you handle it?",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s55",
+   "url": "https://sample.invalid/r/LDR/s55",
+   "community": "r/LDR",
+   "created_at": "2026-11-27T23:00:00+00:00",
+   "title": "Sad Sunday, miss him",
+   "body": "Long distance weekends are the hardest.",
+   "community_rules": {
+    "self_promo_allowed": false,
+    "note": "No self-promotion of any kind"
+   }
+  },
+  {
+   "id": "s56",
+   "url": "https://sample.invalid/r/movies/s56",
+   "community": "r/movies",
+   "created_at": "2026-11-27T06:00:00+00:00",
+   "title": "Theatre etiquette rant",
+   "body": "Phones out the entire movie.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Relevant only"
+   }
+  },
+  {
+   "id": "s57",
+   "url": "https://sample.invalid/forum/Long-Distance-Love-QandA-space/s57",
+   "community": "forum:Long Distance Love (Q&A space)",
+   "created_at": "2026-11-26T04:00:00+00:00",
+   "title": "How do I tell my parents about my long distance boyfriend?",
+   "body": "They're traditional and I'm nervous.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s58",
+   "url": "https://sample.invalid/r/studyabroad/s58",
+   "community": "r/studyabroad",
+   "created_at": "2026-11-27T02:00:00+00:00",
+   "title": "Selling my winter jacket before I leave",
+   "body": "Size M, good condition.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Disclose affiliation"
+   }
+  },
+  {
+   "id": "s59",
+   "url": "https://sample.invalid/r/LongDistance/s59",
+   "community": "r/LongDistance",
+   "created_at": "2026-11-27T12:00:00+00:00",
+   "title": "Hiring couples for a paid survey",
+   "body": "Link in bio, earn money fast.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "Tools OK if disclosed and helpful"
+   }
+  },
+  {
+   "id": "s60",
+   "url": "https://sample.invalid/r/relationship_advice/s60",
+   "community": "r/relationship_advice",
+   "created_at": "2026-11-26T22:00:00+00:00",
+   "title": "We broke up because of the distance, how do I move on?",
+   "body": "It's been a month.",
+   "community_rules": {
+    "self_promo_allowed": true,
+    "note": "No links unless asked"
+   }
+  }
+ ]
+}
