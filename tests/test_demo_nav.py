@@ -58,3 +58,20 @@ def test_demo_page_tells_the_story_and_maps_the_criteria(client):
                  "Sounds and looks like Soultied", "Cost, effort and scale", "Responsible by design", "fictional"):
         assert text in html
     assert client.get("/api/nav").json() == {"pending": 0}
+
+
+def test_a_connection_can_be_closed_from_another_thread(tmp_path):
+    """FastAPI may open a request's connection on one thread and close it on another (a real crash we hit)."""
+    import threading
+    conn = db.connect(tmp_path / "t.db")
+    db.init_db(conn)
+    errors = []
+
+    def close():
+        try:
+            conn.close()
+        except Exception as exc:                      # pragma: no cover - the bug this guards against
+            errors.append(exc)
+    t = threading.Thread(target=close)
+    t.start(); t.join()
+    assert errors == []

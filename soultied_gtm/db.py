@@ -147,9 +147,13 @@ def connect(path: Path | str | None = None) -> sqlite3.Connection:
     db_path = Path(path) if path else config.DB_PATH
     if str(db_path) != ":memory:":
         db_path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(db_path)
+    # check_same_thread=False: FastAPI may open a request's connection on one worker thread and close it on
+    # another; each request still has its own connection. timeout: wait for a writer instead of failing.
+    conn = sqlite3.connect(db_path, check_same_thread=False, timeout=10)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    if str(db_path) != ":memory:":
+        conn.execute("PRAGMA journal_mode = WAL")      # pages can read while the machine writes
     return conn
 
 
