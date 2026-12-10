@@ -18,6 +18,8 @@
     <div class="cluster wide">
       <form method="post" action="/instagram/run"><input type="hidden" name="source" value="sample">
         <button class="px-btn" type="submit">Run on sample data (50 fictional posts + 3 mentions)</button></form>
+      <form method="post" action="/instagram/run"><input type="hidden" name="source" value="real">
+        <button class="px-btn" type="submit">Run on real posts (5 public posts, 7–9 Dec 2026)</button></form>
       <form method="post" action="/instagram/run"><input type="hidden" name="source" value="graph">
         <button class="px-btn secondary" type="submit">Run on the Graph API{% if not graph_ready %} (not set up: falls back to sample){% endif %}</button></form>
     </div>
@@ -72,6 +74,7 @@
           <button type="button" class="px-quiet" onclick="document.getElementById('t{{ r.id }}').value = this.dataset.text" data-text="{{ v.text }}">Use this one</button>
         </div>
         {% endfor %}
+        <p class="meta"><a href="{{ m.permalink }}" target="_blank" rel="noopener">Open post ↗</a> — read the full post before posting by hand. Nothing here is posted automatically.</p>
         <form method="post" action="/instagram/{{ r.id }}/approve" class="stack tight">
           <label for="t{{ r.id }}" class="small">Comment (edit freely, ≤ 220 characters)</label>
           <textarea id="t{{ r.id }}" name="text" rows="3" maxlength="400">{{ r.draft }}</textarea>

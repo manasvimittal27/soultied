@@ -1,6 +1,7 @@
 """Run the Instagram listener.
 
     python -m scripts.instagram --source sample --top-percent 10 --fresh
+    python -m scripts.instagram --source real --top-percent 100 --fresh   # real public posts in data/real_instagram.json
     python -m scripts.instagram --source graph          # needs IG_ACCESS_TOKEN + IG_USER_ID (falls back to sample)
     python -m scripts.instagram --source paste          # posts pasted on /instagram
 
@@ -20,7 +21,7 @@ from soultied_gtm.ai import Writer
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--source", choices=["sample", "graph", "paste"], default="sample")
+    ap.add_argument("--source", choices=["sample", "real", "graph", "paste"], default="sample")
     ap.add_argument("--top-percent", type=float, default=config.IG_TOP_PERCENT)
     ap.add_argument("--daily-cap", type=int, default=config.IG_DAILY_CAP)
     ap.add_argument("--fresh", action="store_true", help="forget previously seen posts and withdraw unapproved drafts")

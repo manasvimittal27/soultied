@@ -247,9 +247,25 @@ Soultied mention allowed is *"Full disclosure: I'm on a student team working on 
 
 ```bash
 python -m scripts.instagram --source sample --top-percent 10 --fresh
+python -m scripts.instagram --source real --top-percent 100 --fresh   # 5 real public posts in data/real_instagram.json
 python -m uvicorn soultied_gtm.web.app:app --reload
 # open http://127.0.0.1:8000/instagram
 ```
+
+**Real posts first (Instagram, 10 Dec 2026):** the deployed demo seeds `data/real_instagram.json`,
+not the fictional sample. Five real public posts from 7–9 Dec 2026, captions verified by direct
+lookup. Each carries a human-written `draft_comment` (max 25 words, no link, no Soultied mention)
+for the founder to copy by hand; the run uses that supplied comment for both variants and always
+recommends the soft one, so no product push is invented. Honest limits, stated in the file: only
+1 of the 5 is a clean help-seeker (repeating the same questions on calls); the others are genuine
+missing-you / goodbye posts, and no clean P1 (time zones) or P3 (watching together) post was found
+in the 72-hour window — the P3 space was mostly competing watch-app ads, and P1 was mostly
+advice/quote accounts. Two further candidates were left out: one with an app affiliation in its
+bio, one advice account. Short Instagram captions rarely contain the keyword classifier's words,
+so a real post with a supplied draft is not skipped as "off-topic" — a person vetted it, not the
+keywords — while every other safety check (ads, giveaways, "no brands", under-18, distress, older
+than 72 h) still applies. The seed runs Instagram with `--top-percent 100`, so all 5 safe real
+posts get a comment drafted.
 
 It finds recent public posts and reels about long distance, keeps the few where a kind comment from
 **@soultied.app** would be welcome, and drafts two versions: **soft** (no product) and **with the pinned
@@ -278,7 +294,8 @@ rules and the approval inbox): fetch → classify → safety → score → top P
 
 | Source | What it is | Status |
 |---|---|---|
-| `sample` | 50 fictional posts and reels with 9 traps, plus 3 @mentions (`data/sample_instagram.json`) | default |
+| `sample` | 50 fictional posts and reels with 9 traps, plus 3 @mentions (`data/sample_instagram.json`) | default, still used by tests |
+| `real` | 5 real public posts, 7–9 Dec 2026, each with a human-written comment (`data/real_instagram.json`) | deployed demo; run with `--top-percent 100` |
 | `paste` | the founder pastes a public post's link and caption on `/instagram` | real data, no API needed |
 | `graph` | Meta's Instagram Graph API hashtag search | off until set up; falls back to sample with a ⚠ |
 | mentions | posts that @mention @soultied.app (path B) | sample-backed; live needs Meta's webhook |

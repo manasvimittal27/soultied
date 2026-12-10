@@ -17,6 +17,15 @@ or a new entry in data/real_posts.json). A fourth candidate ('What do I do?',
 1yh26i2) is held out of the file: two mirror reads showed different excerpts,
 the second suggesting fear the relationship is ending, so it needs a full human
 read on Reddit before any use.
+
+Instagram is seeded the same way, from REAL public posts (data/real_instagram.json,
+found 2026-12-10, 5 posts, 7-9 Dec 2026), not the fictional sample. Each real post
+carries a human-written draft_comment (max 25 words, no link, no Soultied mention)
+shown on /instagram for the founder to copy by hand. Honest limit, stated in the
+file: only 1 of the 5 is a clean help-seeker; the others are genuine missing-you /
+goodbye posts, and no clean P1 (time zones) or P3 (watching together) post was
+found in the 72-hour window. The seed runs Instagram with top_percent=100, so all
+5 safe real posts get a comment drafted, instead of the usual top 10%.
 """
 from __future__ import annotations
 
@@ -36,10 +45,10 @@ def main() -> None:
             return
         writer = Writer()
         a = radar.run(conn, radar.RealSource(), top=10, writer=writer, now=REAL_NOW)
-        ig = instagram.run(conn, "sample", writer=writer, fresh=True)
+        ig = instagram.run(conn, "real", writer=writer, fresh=True, now=REAL_NOW, top_percent=100)
     mode = "dry-run" if writer.dry_run else writer.provider
     print(f"Seeded ({mode}): {len(a)} real Reddit posts, "
-          f"{len(ig.results)} Instagram posts (sample data, still fictional).")
+          f"{len(ig.results)} real Instagram posts.")
 
 
 if __name__ == "__main__":

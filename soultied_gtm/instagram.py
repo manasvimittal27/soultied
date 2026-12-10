@@ -40,9 +40,10 @@ from . import ai, brand, config, inbox, radar
 from .ai import Draft, Writer
 
 SAMPLE_PATH = config.DATA_DIR / "sample_instagram.json"
+REAL_PATH = config.DATA_DIR / "real_instagram.json"
 RETENTION_DAYS = 30
 RECOMMENT_DAYS = 30
-SOURCES = ("sample", "graph", "paste", "mention")
+SOURCES = ("sample", "real", "graph", "paste", "mention")
 VIDEO_URL = "/media/video/" + config.IG_REEL_PATH.name
 
 SCHEMA = """
@@ -110,6 +111,7 @@ class InstagramPost:
     hashtag: str = ""
     source: str = "sample"
     account_hash: str = ""     # empty when the API gives no username (hashtag search never does)
+    draft_comment: str = ""    # human-written comment supplied with a real post; never auto-posted
 
     def as_radar_post(self) -> radar.Post:
         """Reuse the listener's classifiers: an Instagram post is a post with no title."""
@@ -141,6 +143,29 @@ class SampleInstagramSource:
     def fetch(self) -> list[InstagramPost]:
         data = json.loads(self.path.read_text())
         return [_from_sample(d, "sample", self.now) for d in data["posts"]]
+
+
+class RealInstagramSource:
+    """Real public posts in data/real_instagram.json (found 2026-12-10).
+
+    Same shape as the sample source, but permalinks are real instagram.com
+    links, timestamps are absolute (not hours_ago), no handles are stored,
+    and each post carries a human-written draft_comment (max 25 words, no
+    link, no Soultied mention) for the founder to copy by hand. Only 1 of
+    the 5 is a clean help-seeker; the others are genuine missing-you /
+    goodbye posts — see the file's _note for the honest limits."""
+
+    name = "real"
+
+    def __init__(self, path: Path = REAL_PATH, now: datetime | None = None):
+        self.path, self.now, self.warnings = path, now or datetime.now(timezone.utc), []
+
+    def fetch(self) -> list[InstagramPost]:
+        data = json.loads(self.path.read_text())
+        return [InstagramPost(d["id"], d["permalink"], d["caption"], d["media_type"], d["timestamp"],
+                              int(d.get("like_count", 0)), int(d.get("comments_count", 0)),
+                              d.get("hashtag", ""), "real", "", d.get("draft_comment", ""))
+                for d in data["posts"]]
 
 
 class MentionSource:
@@ -328,6 +353,8 @@ def make_source(name: str, conn: sqlite3.Connection, now: datetime | None = None
     now = now or datetime.now(timezone.utc)
     if name == "sample":
         return [SampleInstagramSource(now=now), MentionSource(now=now)]
+    if name == "real":
+        return [RealInstagramSource(now=now)]
     if name == "paste":
         return [PasteSource(conn, now)]
     if name == "mention":
@@ -431,7 +458,14 @@ def ig_safety(conn: sqlite3.Connection, post: InstagramPost, sig: radar.Signal, 
             return "skipped", key, REASONS[key]
     if not is_english(t):
         return "content_idea", "non_english", REASONS["non_english"]
-    if sig.intent == "not_relevant" and post.source != "mention":   # a mention is an invitation in itself
+    if sig.intent == "not_relevant" and post.source != "mention":
+        # A real post with a human-written draft was vetted by a person, not
+        # by the keyword classifier: short Instagram captions rarely contain
+        # the classifier's words, so "not_relevant" here means "no keyword
+        # signal", not "not about long distance". All other safety checks
+        # above still apply, and the draft is shown, never auto-posted.
+        if post.draft_comment:
+            return None
         return "skipped", "off_topic", REASONS["off_topic"]
     if commented_recently(conn, post.account_hash, now):
         return "skipped", "recent_account", REASONS["recent_account"]
@@ -587,7 +621,10 @@ def run(conn: sqlite3.Connection, source: str = "sample", *, top_percent: float 
             res.action, res.reason = "watched", f"rank {i}: today's cap of {daily_cap} comments is reached"
         elif not mention and hashtag_picked >= target:
             res.action, res.reason = "watched", f"rank {i}: outside today's top {top_percent:g}% ({target} posts)"
-        elif per_intent.get(res.signal.intent, 0) >= per_intent_cap:
+        elif per_intent.get(res.signal.intent, 0) >= per_intent_cap and not res.post.draft_comment:
+            # Human-vetted real posts are exempt from the mix limit: they were
+            # chosen one by one, not pulled by the classifier, so "not relevant"
+            # (no keyword signal) must not cap them at half the day's comments.
             res.action, res.reason = ("watched", f"rank {i}: mix limit, at most half of today's comments "
                                                  f"for '{res.signal.intent.replace('_', ' ')}'")
         else:
@@ -596,10 +633,18 @@ def run(conn: sqlite3.Connection, source: str = "sample", *, top_percent: float 
             hashtag_picked += 0 if mention else 1
 
     # Two drafts per picked post, in parallel; database writes stay on this thread.
+    # A real post with a supplied draft_comment uses that text for both
+    # variants (soft = the comment; the reel variant is the same text, so no
+    # product push is invented for it). The brand rules are still checked.
     jobs = [(res, v) for res in picked for v in ("soft", "reel")]
 
     def _draft(job):
         res, variant = job
+        if res.post.draft_comment:
+            text = res.post.draft_comment
+            return ai.Draft("ig_comment", text, "supplied",
+                            brand.rules_check(text, "ig_comment", res.post.caption),
+                            attempts=[{"step": "supplied_draft", "passed": True}])
         key = "mention" if res.post.source == "mention" else res.signal.intent
         return writer.write("ig_comment", {"caption": res.post.caption[:800], "intent": key,
                                            "moment": res.signal.moment, "variant": variant,
@@ -610,7 +655,8 @@ def run(conn: sqlite3.Connection, source: str = "sample", *, top_percent: float 
             res.drafts[variant] = d
 
     for rank, res in enumerate(picked, 1):
-        res.recommended = "reel" if product_fits(res) else "soft"
+        # Supplied drafts are kind comments only: never recommend the reel variant.
+        res.recommended = "soft" if res.post.draft_comment else ("reel" if product_fits(res) else "soft")
         main, other = res.drafts[res.recommended], res.drafts["soft" if res.recommended == "reel" else "reel"]
         main.cost_usd += other.cost_usd          # the inbox shows what this post cost, both drafts
         other_cost = other.cost_usd
