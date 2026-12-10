@@ -1,0 +1,24 @@
+{
+  "long distance couple apps": [
+    {"title": "12 Best Apps for Long-Distance Couples in 2026", "url": "https://example.com/best-ldr-apps", "content": "From daily question apps like Paired and Cozy Couples to watch-party tools, here are the apps couples apart swear by this year.", "score": 0.93},
+    {"title": "What apps do you use for your long distance relationship?", "url": "https://reddit.com/r/LongDistance/comments/aaa", "content": "My boyfriend and I just went long distance for grad school and we need something to actually do together, not just text all day. What do you all use?", "score": 0.9}
+  ],
+  "best long distance couple apps": [
+    {"title": "The 7 best long distance relationship apps, tested", "url": "https://example.com/tested-ldr", "content": "We tried the top couples apps so you don't have to. Watch together, play games, shared calendars compared.", "score": 0.88}
+  ],
+  "long distance date ideas": [
+    {"title": "30 virtual date night ideas for long distance couples", "url": "https://example.com/virtual-date-ideas", "content": "Watch a movie in sync, play an online game together, cook the same recipe on video call. Cute things to do when you're apart.", "score": 0.91},
+    {"title": "Running out of things to do with my long distance gf", "url": "https://reddit.com/r/LDR/comments/bbb", "content": "We call every night but it's always the same. Trouble having actual dates. Any ideas for fun stuff to do together online?", "score": 0.87}
+  ],
+  "games for couples": [
+    {"title": "15 online games to play with your partner long distance", "url": "https://example.com/coop-games", "content": "Co-op games and party games you can play together over the internet, free and paid.", "score": 0.84},
+    {"title": "Best couch co-op games to play remotely", "url": "https://example.com/couch-coop", "content": "Steam Remote Play and browser games for two players in different cities.", "score": 0.72}
+  ],
+  "movie streaming app for couples": [
+    {"title": "How to watch Netflix together when you're apart (Teleparty alternatives)", "url": "https://example.com/watch-together", "content": "Teleparty keeps desyncing. Here are watch-party tools that sync Netflix and Prime Video with video chat for couples.", "score": 0.9}
+  ],
+  "*": [
+    {"title": "How do you keep a long distance relationship from getting boring?", "url": "https://reddit.com/r/LongDistance/comments/ccc", "content": "Six months in and we've run out of things to do together. Looking for apps or ideas.", "score": 0.7},
+    {"title": "Quiet weeknight cocktail recipes", "url": "https://example.com/cocktails", "content": "Unrelated listicle about drinks, should score low on alignment.", "score": 0.4}
+  ]
+}

@@ -33,6 +33,7 @@ from .awake_routes import router as awake_router
 from .inbox_routes import router as inbox_router
 from .instagram_routes import router as instagram_router
 from .control_routes import router as control_router
+from .gtm_agent_routes import router as gtm_agent_router
 from .preview import preview_png
 
 HERE = Path(__file__).parent
@@ -74,6 +75,7 @@ app.include_router(inbox_router)
 app.include_router(awake_router)
 app.include_router(instagram_router)
 app.include_router(control_router)
+app.include_router(gtm_agent_router)
 
 
 # ---------------------------------------------------------------- helpers ---

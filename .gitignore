@@ -9,3 +9,9 @@ data/previews/
 data/posts/
 data/awake_cards/
 data/exports/
+
+# GTM Agent (gtm_agent/): run outputs and local keys stay local; the console reads data/gtm_agent/
+gtm_agent/data/exports/
+gtm_agent/data/*.db
+gtm_agent/logs/
+gtm_agent/soultied.env

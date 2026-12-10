@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 
 from soultied_gtm import db
 
-CONSOLE = ["/demo", "/control", "/radar", "/instagram", "/uplift", "/quiet", "/inbox", "/admin/events"]
+CONSOLE = ["/demo", "/control", "/radar", "/instagram", "/gtm-agent", "/uplift", "/quiet", "/inbox", "/admin/events"]
 
 
 @pytest.fixture()

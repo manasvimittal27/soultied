@@ -1,0 +1,350 @@
+# Soultied GTM — Stage 1 "Find" : scrape config
+# Everything a non-coder needs to tune lives here. The scraper reads only this file.
+# Nothing in this file filters/drops posts yet — the scrape layer stores EVERYTHING
+# it pulls. The keyword bank and skip list only TAG rows, for the (later) quality gate.
+
+settings:
+  lookback_days: 3          # pull posts newer than this (buffer over a daily run)
+  max_posts_per_sub: 200    # hard cap per subreddit per run (new feed)
+  sort: new                 # which listing to read: new | hot | top
+  sleep_between_subs: 2     # seconds of politeness between subreddits
+  user_agent: "soultied-gtm-listener/0.1 (Stage 1 public-signal research; contact via project owner)"
+  # keyword-SEARCH mode (python -m src.scrape --mode search): searches each sub for
+  # every phrase in the keyword bank, instead of reading the whole feed.
+  search:
+    per_query: 25           # max results per keyword phrase per subreddit
+    time_filter: month      # reddit search window: day | week | month | year | all
+
+# ---------------------------------------------------------------------------
+# DRAFTING — how suggested comments are generated
+# link_policy:
+#   respect_promo = link only in subs marked promo:open; help-only elsewhere (SAFE default)
+#   always        = always include the link (higher ban risk; your call)
+# ---------------------------------------------------------------------------
+drafting:
+  link_policy: respect_promo
+  link_base: "https://soultied.app"
+  link_source_tag: "ref=reddit"        # every link carries a source tag (brief rule)
+
+# ---------------------------------------------------------------------------
+# CONTENT ENGINE — the morning post/comment generator (drafts only, human-reviewed)
+# brand_plug_ratio caps plugs to a minority so the voice stays trust-positive.
+# A link is ever only included where a sub is promo:open (below + subreddits list).
+# ---------------------------------------------------------------------------
+content:
+  posts_per_run: 12
+  comments_per_run: 24
+  brand_plug_ratio: 0.35
+  promo_open_subs:
+    - NetflixViewingParties
+  # NOT USED in the merged agent (main Soultied repo): it never opens threads, it only drafts
+  # disclosed replies where someone already asked. Kept for reference to siddo120's original.
+  posting_subs:
+    karma:                 # genuine-question / trust posts (no brand, no link)
+      - LongDistance
+      - LDR
+      - LDRelationships
+      - studyAbroad
+      - internationalstudents
+      - gradadmissions
+      - f1visa
+      - IWantOut
+      - expats
+      - MilitarySO
+    brand_seed:            # topic-seed posts (open a thread; still no brand/link in the post)
+      - MovieSuggestions
+      - televisionsuggestions
+      - NetflixBestOf
+      - ifyoulikeblank
+      - CoOpGaming
+      - boardgames
+      - NetflixViewingParties
+      - LongDistance
+      - LDR
+
+# ---------------------------------------------------------------------------
+# COMMUNITIES
+# group      = funnel bucket (from the keyword ideation)
+# enabled    = whether this run scrapes it
+# promo      = promotion tolerance, best-known: open | strict | banned | unknown
+# verified   = have we confirmed the sub exists & is relevant? (false = the run verifies it)
+# A sub that is private/banned/404 is logged and skipped, never crashes the run.
+# ---------------------------------------------------------------------------
+subreddits:
+  # --- Core LDR ---
+  - name: LongDistance        # CONFIRMED to exist (~2.3M)
+    group: core
+    enabled: true
+    promo: strict
+    verified: true
+  - name: LDR
+    group: core
+    enabled: true
+    promo: unknown
+    verified: false
+
+  # --- Advice (large but noisy / strict on promo) ---
+  - name: relationship_advice
+    group: advice
+    enabled: true
+    promo: strict
+    verified: false
+  - name: relationships
+    group: advice
+    enabled: true
+    promo: strict
+    verified: false
+
+  # --- Study abroad & moves (trigger-moment gold) ---
+  - name: studyAbroad
+    group: study_abroad
+    enabled: true
+    promo: unknown
+    verified: false
+  - name: internationalstudents
+    group: study_abroad
+    enabled: true
+    promo: unknown
+    verified: false
+  - name: IWantOut
+    group: study_abroad
+    enabled: true
+    promo: unknown
+    verified: false
+  - name: expats
+    group: study_abroad
+    enabled: true
+    promo: unknown
+    verified: false
+
+  # --- Visa & admissions (trigger-moment gold) ---
+  - name: gradadmissions
+    group: visa_admissions
+    enabled: true
+    promo: unknown
+    verified: false
+  - name: f1visa
+    group: visa_admissions
+    enabled: true
+    promo: unknown
+    verified: false
+  - name: immigration
+    group: visa_admissions
+    enabled: true
+    promo: unknown
+    verified: false
+  # ApplyingToCollege intentionally EXCLUDED — mostly minors.
+
+  # --- Watch-together intent ---
+  - name: NetflixViewingParties
+    group: watch_intent
+    enabled: true
+    promo: open
+    verified: false
+
+  # --- India angle (hypothesis / test-only) ---
+  - name: LongDistanceIndia
+    group: india
+    enabled: true
+    promo: unknown
+    verified: false
+  - name: india
+    group: india
+    enabled: false            # huge & off-topic; enable only for a targeted test
+    promo: strict
+    verified: false
+
+# ---------------------------------------------------------------------------
+# KEYWORD BANK  (tags only — does NOT filter)
+# intent: highest | high | medium | test  (from the ideation table)
+# ---------------------------------------------------------------------------
+keyword_bank:
+  activities_and_apps:
+    intent: highest
+    phrases:
+      - "apps to do with my long distance"
+      - "things to do over video call"
+      - "long distance date night"
+      - "games to play with my long distance"
+      - "app like cozy couples"
+      - "virtual room for couples"
+      - "things to do long distance"
+  watch_together:
+    intent: highest
+    phrases:
+      - "watch netflix together"
+      - "watch netflix with my long distance"
+      - "teleparty alternative"
+      - "teleparty not working"
+      - "disney+ watch party"
+      - "watch party"
+      - "movie night long distance"
+      - "prime video watch together"
+      - "watch together long distance"
+      - "watch at the same time"
+  starting_out:
+    intent: high
+    phrases:
+      - "just became long distance"
+      - "going long distance"
+      - "we're going long distance"
+      - "just moved abroad"
+      - "first week of long distance"
+      - "starting ldr"
+      - "about to be long distance"
+  moment_specific:
+    intent: high
+    phrases:
+      - "visa wait"
+      - "waiting for admission"
+      - "job offer in another city"
+      - "move-in week"
+      - "study abroad semester"
+      - "after graduation long distance"
+      - "airport goodbye"
+      - "got into"
+      - "got my visa"
+  feeling_close:
+    intent: medium
+    phrases:
+      - "feel close to my partner"
+      - "miss my girlfriend"
+      - "miss my boyfriend"
+      - "time zone difference relationship"
+      - "daily routine long distance"
+  doubt_and_coping:
+    intent: medium
+    phrases:
+      - "can we survive long distance"
+      - "will long distance work"
+      - "tips for long distance"
+  india_angle:
+    intent: test
+    phrases:
+      - "long distance relationship india"
+      - "girlfriend abroad indian"
+      - "ldr bangalore"
+      - "ldr mumbai"
+      - "ldr delhi"
+
+# ---------------------------------------------------------------------------
+# SKIP / SAFETY LIST  (tags a safety_flag — does NOT drop at the scrape layer)
+# The later quality gate uses these to exclude from any reply.
+# ---------------------------------------------------------------------------
+safety_terms:
+  - "break up"
+  - "broke up"
+  - "should i break up"
+  - "cheating"
+  - "cheated"
+  - "i'm 15"
+  - "i'm 16"
+  - "i'm 17"
+  - "high school"
+  - "suicidal"
+  - "self harm"
+
+# ---------------------------------------------------------------------------
+# DISCOVERY  (Stage 0 "Listen-out" — the OUTWARD-facing research agent)
+# Agent 1 (keyword discovery) + Agent 2 (alignment + founder report).
+# Unlike keyword_extract.py (which clusters posts we ALREADY scraped), this goes OUT
+# to the open web via Tavily, expands seed+modifier keywords, finds what our ICP is
+# searching, scores each find against our value prop, and writes a daily founder report.
+#   python -m src.discover                 # live (needs TAVILY_API_KEY + OPENAI_API_KEY)
+#   python -m src.discover --mock data/synthetic/tavily_results.json   # offline demo
+# Budget guard: max_queries x max_results caps every run. Keep both small.
+# ---------------------------------------------------------------------------
+discovery:
+  # Seeds = the core searches we KNOW we care about. Edit freely.
+  seeds:
+    - "long distance couple apps"
+    - "long distance date ideas"
+    - "long distance couples movie watching app"
+    - "movie streaming app for couples"
+    - "games for couples"
+
+  # Simple keywords are built as seed + modifier (the "Best + <seed>" pattern).
+  # prefix = goes BEFORE a seed ("best long distance couple apps").
+  # suffix = goes AFTER a seed ("games for couples online").
+  modifiers:
+    prefix: ["best", "free", "cheap", "top", "good", "fun"]
+    suffix: ["app", "apps", "ideas", "online", "reddit", "that work",
+             "alternative", "for long distance", "2026"]
+
+  tavily:
+    search_depth: basic       # basic (cheap) | advanced (deeper + costlier)
+    max_results: 6            # web results per query (keep low for budget)
+    max_queries: 40           # HARD cap on queries per run (budget guard)
+    include_answer: false     # ask Tavily for an LLM answer too? (costs a little more)
+
+  alignment:
+    # Anchors DEFINE the core value prop. Every candidate keyword / ICP chunk is scored
+    # by cosine similarity to these; its score = the single closest anchor. A story like
+    # "trouble having dates with my long distance gf" should land near these too.
+    anchors:
+      - "long distance relationship"
+      - "long distance couple living apart"
+      - "virtual date night for couples who are apart"
+      - "watch movies and shows together online in sync"
+      - "games to play together in a long distance relationship"
+      - "a shared virtual room for a couple"
+      - "things to do with my long distance partner"
+      - "keep a long distance relationship close and make memories"
+    min_similarity: 0.35      # cosine >= this  -> prioritised ("priority")
+    strong_similarity: 0.55   # cosine >= this  -> top-priority ("strong")
+    why_note: true            # add a one-line LLM note on why each kept item fits us
+
+  report:
+    top_keywords: 40          # most keywords to table in the report / sheet
+    top_chunks: 25            # most ICP "what are they searching" chunks to quote
+
+# ---------------------------------------------------------------------------
+# CHANNELS  (Agent 3 — community / forum mapper, a ~WEEKLY run)
+# Takes our relevant keywords and finds WHERE they're discussed: subreddits, Quora
+# questions, forums, YouTube, competitor blogs/listicles. Surfaces NEW subreddits not yet
+# in the `subreddits:` list above, with evidence. Founder runs it once a week.
+#   python -m src.map_channels
+#   python -m src.map_channels --mock data/synthetic/tavily_web.json
+# ---------------------------------------------------------------------------
+channels:
+  # keyword base: on-intent bank phrases + discovery seeds (capped at max_queries).
+  keyword_intents: ["highest", "high"]
+  tactics: ["reddit", "quora", "forum"]   # appended to each keyword to surface communities
+  max_queries: 30            # HARD cap on queries per run (budget guard)
+  max_results: 8
+  min_alignment: 0.30        # drop a channel whose sample text is below this vs anchors
+  report:
+    top_subreddits: 25
+    top_other: 20            # quora/youtube/forum/blog entries to list per type
+
+# ---------------------------------------------------------------------------
+# COMPETITORS  (Agent 4 — competitor + content-format research, a ~3-DAILY run)
+# Step A: find competitors cited on trusted forums (reddit/quora/LDR blogs) and merge with
+# a seed list. Step B: deep-search the top brands to learn the CONTENT FORMATS they ship
+# (how-tos, listicles, comparisons, "X alternative" pieces) → format ideas to plan.
+#   python -m src.competitors
+#   python -m src.competitors --mock data/synthetic/tavily_web.json
+# ---------------------------------------------------------------------------
+competitors:
+  seed_competitors:          # known players; forum-mined names are added to these
+    - Teleparty
+    - Rave
+    - Scener
+    - Kast
+    - Watch2Gether
+    - Twoseven
+    - Metastream
+    - Hulu Watch Party
+    - Paired
+    - Cozy Couples
+    - Between
+    - Kindu
+    - Lovewick
+    - Agape
+  # how we find who's cited: each keyword + one of these, to pull forum threads & listicles
+  mention_tactics: ["reddit", "quora", "best apps for long distance couples"]
+  # how we probe each top competitor for their content formats
+  probe_modifiers: ["alternative", "vs", "review", "how to use", "for long distance", "blog"]
+  max_competitors: 8         # deep-search only the top-N by citation count
+  max_queries: 40            # HARD cap on queries per run (budget guard)
+  max_results: 6

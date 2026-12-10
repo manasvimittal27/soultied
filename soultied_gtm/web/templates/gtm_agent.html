@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}GTM Agent · Soultied machine{% endblock %}
+{% block body_class %}console{% endblock %}
+{% block content %}
+{% with active='gtm_agent' %}{% include "_nav.html" %}{% endwith %}
+<div class="wrap wide stack">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">① Find · research to content</span>
+      <h1>GTM Agent: what to write, where, and why</h1>
+    </div>
+    {% if s %}<div class="aside meta">
+      Built by <a href="https://github.com/{{ s.credit.author }}" target="_blank" rel="noopener">{{ s.credit.author }}</a>
+      · <a href="{{ s.credit.pr }}" target="_blank" rel="noopener">PR #1</a><br>
+      Snapshot {{ s.built_at[:10] }} · {{ s.mode }}
+    </div>{% endif %}
+  </div>
+
+  <p class="lede">The Reddit and Instagram tabs answer people who are asking <i>right now</i>. This agent works one step earlier:
+    it researches what long-distance couples search for, which competitors get cited, and where the conversations happen,
+    then turns that into a ranked content plan, branded blog drafts for Soultied's own site, and honest Reddit reply drafts.
+    A founder approves the plan before anything is written, and nothing is ever posted from here.</p>
+
+  {% if not s %}
+  <div class="px-panel warn">No snapshot yet. Run <code>python -m scripts.build_gtm_showcase --run-offline</code> to make one.</div>
+  {% else %}
+  {% set c = s.counts %}
+
+  <div class="grid-4">
+    <div class="px-panel stat tight"><span class="label">1 · Radar: keywords</span><span class="num">{{ c.keywords }}</span>
+      <span class="delta">{{ c.keywords_strong }} strong matches to Soultied's value</span></div>
+    <div class="px-panel stat tight"><span class="label">1 · Radar: competitors</span><span class="num">{{ c.competitors }}</span>
+      <span class="delta">{{ s.formats|length }} content formats that get them cited</span></div>
+    <div class="px-panel stat tight"><span class="label">2 · Plan: opportunities</span><span class="num">{{ c.plan }}</span>
+      <span class="delta">{{ c.plan_inhouse }} blogs · {{ c.plan_reddit }} Reddit · {{ c.plan_p0 }} are P0</span></div>
+    <div class="px-panel stat tight"><span class="label">3 · Studio: drafts</span><span class="num">{{ c.articles + c.replies }}</span>
+      <span class="delta">{{ c.articles_aeo_pass }}/{{ c.articles }} blogs pass AEO · {{ c.replies_honest }}/{{ c.replies }} replies pass honesty</span></div>
+  </div>
+
+  <div class="px-panel dark tight">
+    <span class="title">How it runs</span>
+    <div class="cluster wide small">
+      <span class="tag">Radar: discover · competitors · channels</span><span>→</span>
+      <span class="tag s-pending">Content plan (P0/P1/P2)</span><span>→</span>
+      <span class="tag s-flagged">Founder gate: approve or edit</span><span>→</span>
+      <span class="tag s-ok">Studio: blogs + reply drafts</span><span>→</span>
+      <span class="tag s-pending">Review sheet</span><span>→</span>
+      <span class="tag">A person ships it</span>
+    </div>
+    <span class="meta on-dark">One command in Claude Code: <code>/gtm</code> (optionally <code>P0</code>, <code>reddit-only</code>, <code>articles-only</code>, <code>refresh</code>). It stops at the gate and waits.</span>
+  </div>
+
+  <div class="grid-2">
+    <div class="px-panel">
+      <h3>Keywords people search</h3>
+      <div class="table-scroll"><table class="data-table plain">
+        {% for k in s.keywords %}<tr><td>{{ k.keyword }}</td><td><span class="tag {{ 's-ok' if k.tier == 'strong' else 'dim' }}">{{ k.tier }}</span></td><td class="num">{{ '%.2f'|format(k.similarity) }}</td></tr>{% endfor %}
+      </table></div>
+      <span class="meta">Similarity = how close the phrase sits to what Soultied actually does.</span>
+    </div>
+    <div class="px-panel">
+      <h3>Who gets cited, and where</h3>
+      <div class="cluster">{% for co in s.competitors %}<span class="tag">{{ co.name }} · {{ co.citations }}</span>{% endfor %}</div>
+      <span class="meta">Formats that get them cited: {{ s.formats|join(', ') }}</span>
+      <div class="table-scroll"><table class="data-table plain">
+        {% for ch in s.channels %}<tr><td class="nowrap" style="padding-right:12px"><b>{{ ch.name }}</b></td><td>{{ ch.sample }}</td></tr>{% endfor %}
+      </table></div>
+    </div>
+  </div>
+
+  <div class="px-panel">
+    <h3>The content plan the founder edits</h3>
+    {% macro plan_rows(rows) %}<div class="table-scroll"><table class="data-table">
+      <tr><th>Priority</th><th>Channel</th><th>Format</th><th>Topic</th><th>Why</th></tr>
+      {% for o in rows %}<tr>
+        <td><span class="tag {{ 's-flagged' if o.priority == 'P0' else ('s-pending' if o.priority == 'P1' else 'dim') }}">{{ o.priority }}</span></td>
+        <td class="nowrap">{{ o.channel }}</td><td>{{ o.format }}</td><td>{{ o.topic }}</td><td class="meta">{{ o.why }}</td>
+      </tr>{% endfor %}
+    </table></div>{% endmacro %}
+    {% set p0 = s.plan|selectattr('priority', 'equalto', 'P0')|list %}
+    {{ plan_rows(p0) }}
+    <details><summary class="px-quiet">Show all {{ s.plan|length }} rows (P1 and P2 too)</summary>
+      <div style="margin-top:8px">{{ plan_rows(s.plan|rejectattr('priority', 'equalto', 'P0')|list) }}</div>
+    </details>
+    <span class="meta">In the Excel version each row has decision, topic override, format override, priority override and notes columns. Studio only writes what he approves.</span>
+  </div>
+
+  <div class="px-panel">
+    <h3>Blog drafts for Soultied's own site</h3>
+    {% set a0 = s.articles[0] %}
+    <div class="grid-2">
+      <div class="stack tight">
+        <div class="table-scroll"><table class="data-table plain">
+          {% for a in s.articles %}<tr>
+            <td><span class="tag kind">{{ a.type }}</span></td>
+            <td><a class="px-quiet" href="/gtm-agent/blog/{{ a.slug }}" target="_blank" rel="noopener">{{ a.title }}</a></td>
+            <td><span class="tag {{ 's-ok' if a.aeo_passed else 's-flagged' }}">AEO {{ 'pass' if a.aeo_passed else 'fail' }}</span></td>
+          </tr>{% endfor %}
+        </table></div>
+      </div>
+      <div class="px-panel tight accent">
+        <span class="meta">What one draft looks like</span>
+        <b>{{ a0.title }}</b>
+        <span class="small">{{ a0.answer }}</span>
+        <span class="meta">Sections: {{ a0.sections|join(' · ') }}<br>FAQ: {{ a0.faq|join(' · ') }}<br>Checks passed: {{ a0.aeo_checks|join(', ')|replace('_', ' ') }}</span>
+        <a class="px-quiet" href="/gtm-agent/blog/{{ a0.slug }}" target="_blank" rel="noopener">Open it as the agent rendered it →</a>
+      </div>
+    </div>
+    <span class="meta">AEO = answer-engine optimisation: answer first, short standalone sections, named specifics, an FAQ, so AI assistants can quote it.{% if 'template' in s.mode %} In this offline snapshot the six drafts share the writer's template body; with a key each one is written for its own topic.{% endif %}</span>
+  </div>
+
+  <div class="px-panel">
+    <h3>Reddit reply drafts (one per category)</h3>
+    {% for r in s.replies %}
+    <div class="stack tight">
+      <div class="cluster"><b>{{ r['Sub-Reddit Name'] }}</b><span class="tag kind">{{ r['Content Category'] }}</span>
+        <span class="tag {{ 's-ok' if r['AEO'] == 'PASS' else 's-flagged' }}">AEO {{ r['AEO'] }}</span>
+        <span class="tag {{ 's-ok' if r['Honesty'] == 'PASS' else 's-flagged' }}">Honesty {{ r['Honesty'] }}</span>
+        <span class="tag dim">brand: {{ r['Brand mention'] }}</span></div>
+      <span class="meta">{{ r['Thread to look for'] }}</span>
+      <pre class="draft-box">{{ r['Reply draft'] }}</pre>
+    </div>
+    {% endfor %}
+    <span class="meta">{{ c.replies }} drafts in the full sheet, {{ c.replies_disclosed }} with the disclosure line, the rest with no brand at all.</span>
+  </div>
+
+  <div class="px-panel accent">
+    <h3>What we changed when we merged it</h3>
+    <ul class="small" style="margin:0;padding-left:20px;line-height:1.6">
+      <li><b>No seed posts.</b> The original also wrote Reddit posts in a made-up persona's voice. Starting threads as pretend couples is astroturfing, so the merged agent drafts replies only, for threads where a real person already asked.</li>
+      <li><b>No personas.</b> Replies speak as who we are, a student team. A check rejects any draft that claims a partner or "what worked for us".</li>
+      <li><b>Disclosure.</b> Where a mention fits, the only allowed one is: <i>"Full disclosure: I'm on a student team working on growth ideas for Soultied."</i> Empathy categories (coping, just went long distance) carry no brand. No links, ever.</li>
+      <li><b>Kept as built:</b> the research agents, the founder-gated content plan, the blog writer with its AEO checks, the LLM retry and backoff, and the <code>/gtm</code> skill.</li>
+    </ul>
+  </div>
+
+  <div class="px-panel tight">
+    <span class="meta"><b>About this snapshot:</b> {{ s.mode }}. {% if 'mock' in s.mode %}The research step read the agent's bundled sample of search results (sources such as example.com are placeholders), and the writers used their offline templates, so treat the numbers as a demo of the pipeline, not market data. With an OpenAI and a Tavily key, <code>/gtm</code> runs the same steps on the live web.{% endif %}
+    Code: <code>gtm_agent/</code> in this repo · refresh with <code>python -m scripts.build_gtm_showcase</code> · <a href="/api/gtm-agent">snapshot JSON</a></span>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

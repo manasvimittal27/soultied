@@ -10,7 +10,8 @@ getting the partner into the second seat and making the first week good.
 **Team:** Manasvi Mittal ([@manasvimittal27](https://github.com/manasvimittal27)) and
 siddo120 ([@siddo120](https://github.com/siddo120)), co-author: the synthetic Reddit day
 (`scripts/make_synthetic.py`) and the Excel review sheet design (`scripts/review_sheet.py`)
-come from his Stage 1 engine.
+come from his Stage 1 engine, and the GTM Agent (`gtm_agent/`, console tab `/gtm-agent`) is his
+research-to-content agent.
 
 ## Start here (2 minutes)
 
@@ -215,6 +216,26 @@ it was drafted, the draft, its brand check), then a yellow **Approve / Edit / Re
 and "reject reason". Import applies the decisions through the same inbox state machine as `/inbox`, logged
 as "founder (sheet)". Items already decided on `/inbox` are reported as already handled, blank rows stay
 pending, and nothing is ever posted from the sheet.
+
+## The GTM Agent: research, a content plan, and drafts (by siddo120)
+
+`gtm_agent/` is siddo120's agent from [siddo120/soultied-gtm PR #1](https://github.com/siddo120/soultied-gtm/pull/1).
+It researches what long-distance couples search for, which competitors get cited and where the conversations
+are, ranks that into a P0/P1/P2 content plan the founder edits, then drafts blogs for Soultied's own site
+(AEO-checked) and Reddit replies. `/gtm` in Claude Code runs it and stops at the founder gate.
+
+```
+python -m scripts.build_gtm_showcase --run-offline
+```
+
+runs it offline (bundled sample of search results, template writers, no key) and refreshes the console's
+**GTM Agent** tab at `/gtm-agent`. With `OPENAI_API_KEY` and `TAVILY_API_KEY` in `.env`, run the steps in
+`gtm_agent/README.md` and then `python -m scripts.build_gtm_showcase`.
+
+When we merged it, the Reddit side was changed to fit the case rules: **no seed posts and no personas**
+(it drafts replies only, for threads where someone already asked, in the team's own voice), and the only
+Soultied mention allowed is *"Full disclosure: I'm on a student team working on growth ideas for Soultied."*
+`honesty_check()` enforces it. Details in `gtm_agent/README.md`.
 
 ## Run Stage 1: the Instagram listener
 
@@ -453,6 +474,9 @@ soultied_gtm/
 scripts/simulate.py   CLI
 scripts/make_synthetic.py  the synthetic Reddit day (by siddo120)
 scripts/review_sheet.py    the inbox as an Excel sheet (export / import)
+scripts/build_gtm_showcase.py  snapshot the GTM Agent's run for /gtm-agent
+gtm_agent/            siddo120's GTM Agent (research -> content plan -> drafts), see its README
+data/gtm_agent/       the snapshot the /gtm-agent tab shows
 tests/                test_phase1.py (events, simulator), test_web.py (app + invite rules)
 ```
 
