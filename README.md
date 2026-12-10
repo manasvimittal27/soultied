@@ -140,22 +140,28 @@ final say. Every action is written to `decisions` as a plain-language audit trai
 ## Run Stage 1: the listener
 
 ```bash
-python -m scripts.radar --source real     # 4 real public posts in data/real_posts.json (r/LongDistance, 9-10 Dec 2026)
+python -m scripts.radar --source real     # 3 real public posts in data/real_posts.json (r/LongDistance, 9 Dec 2026)
 python -m scripts.radar --source sample   # 60 fictional public posts -> scored -> top 10 replies drafted
 python -m scripts.radar --fresh    # re-run the demo from scratch
 # then open /radar (what it heard and why) and /inbox (approve the replies)
 ```
 
 **Real posts first (Reddit, 10 Dec 2026):** the deployed demo seeds `data/real_posts.json`, not the
-fictional sample. Four real r/LongDistance posts from 9 Dec 2026, found via the public RSSAmp mirror
-(Reddit itself rate-limited the live-browser check that day, so the bodies are the excerpts as listed
-there; read the full post on Reddit before replying by hand). All four are r/LongDistance, which bans
-self-promotion, so the radar correctly saves them as **content ideas with no reply drafted** — the
-inbox is empty on a fresh deploy until a real post from a promo-allowed community is added. A fifth
-candidate ("Hey do you use any LDR apps?", 10 Dec) was left out: one line, no problem stated, nothing
-to classify on. The keyword classifier was also widened for real language (awkward / disconnected /
-lost chemistry, "what should we do", "what do I do", leaving) — the fictional posts were written to
-match the old keywords, real posts were not, and three of the four were first scored `not_relevant`.
+fictional sample. Three real r/LongDistance posts from 9 Dec 2026, found via the public RSSAmp mirror
+(Reddit itself blocked the live-browser check that day — "blocked by network security", then "Too Many
+Requests" — so the bodies are the excerpts as listed there; read the full post on Reddit before replying
+by hand). All three are r/LongDistance, which bans self-promotion, so the radar correctly saves them as
+**content ideas with no Soultied reply drafted** — the inbox is empty on a fresh deploy until a real post from a
+promo-allowed community is added. Each real post does carry a **help-only draft** (`draft_reply` in
+`data/real_posts.json`, shown in the Draft column on `/radar`): no brand, no link, max 90 words, for the
+founder to copy by hand if she chooses to reply. It is stored on the radar row, never submitted to the
+inbox, and nothing is posted automatically. A fourth candidate ("What do I do?", 9 Dec) was held out: two mirror
+reads showed different excerpts, the second suggesting fear the relationship is ending, so it needs a
+full human read before any use. A fifth candidate ("Hey do you use any LDR apps?", 10 Dec) was left out:
+one line, no problem stated, nothing to classify on. The keyword classifier was also widened for real
+language (awkward / disconnected / lost chemistry, "what should we do", "what do I do", leaving) — the
+fictional posts were written to match the old keywords, real posts were not, and three of the four were
+first scored `not_relevant`.
 
 The pipeline is **fetch → classify → safety filters → rank → draft top 10 → approval inbox**.
 

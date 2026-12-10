@@ -46,13 +46,15 @@ CREATE TABLE IF NOT EXISTS radar_posts (
     action       TEXT NOT NULL,        -- drafted | skipped | content_idea | below_cut
     action_reason TEXT NOT NULL,
     outbox_id    INTEGER,
+    draft_reply  TEXT DEFAULT '',      -- help-only draft shown on /radar, never auto-posted
     fetched_at   TEXT NOT NULL,
     base_intent  TEXT,                 -- what the free keyword rules said
     ai_used      INTEGER DEFAULT 0,
     overruled    TEXT DEFAULT ''       -- AI flags dropped for lack of evidence
 );
 """
-NEW_COLUMNS = {"base_intent": "TEXT", "ai_used": "INTEGER DEFAULT 0", "overruled": "TEXT DEFAULT ''"}
+NEW_COLUMNS = {"base_intent": "TEXT", "ai_used": "INTEGER DEFAULT 0", "overruled": "TEXT DEFAULT ''",
+               "draft_reply": "TEXT DEFAULT ''"}
 
 
 def ensure_schema(conn: sqlite3.Connection) -> None:
@@ -74,6 +76,7 @@ class Post:
     title: str
     body: str
     self_promo_allowed: bool = True
+    draft_reply: str = ""   # help-only draft supplied with the post; never auto-posted
 
     @property
     def text(self) -> str:
@@ -122,7 +125,8 @@ class RealSource:
     def fetch(self) -> list[Post]:
         data = json.loads(self.path.read_text())
         return [Post(p["id"], p["url"], p["community"], p["created_at"], p["title"], p["body"],
-                     bool(p.get("community_rules", {}).get("self_promo_allowed", True)))
+                     bool(p.get("community_rules", {}).get("self_promo_allowed", True)),
+                     p.get("draft_reply", ""))
                 for p in data["posts"]]
 
 
@@ -457,7 +461,7 @@ def safety_check(post: Post, sig: Signal) -> tuple[str, str] | None:
         return "skipped", "not about long distance or doing things together"
     if not post.self_promo_allowed:
         return "content_idea", (f"{post.community} bans self-promotion (or its rules weren't confirmed): "
-                                "saved as a content idea, no reply")
+                                "saved as a content idea, no Soultied reply")
     return None
 
 
@@ -565,11 +569,11 @@ def run(conn: sqlite3.Connection, source: Source, *, top: int = 10, writer: Writ
     stamp = now.isoformat(timespec="seconds")
     for r in results:
         conn.execute("INSERT OR IGNORE INTO radar_posts (url, community, created_at, title, body, intent, moment,"
-                     " score, reason, action, action_reason, outbox_id, fetched_at, base_intent, ai_used, overruled)"
-                     " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                     " score, reason, action, action_reason, outbox_id, draft_reply, fetched_at, base_intent, ai_used, overruled)"
+                     " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                      (r.post.url, r.post.community, r.post.created_at, r.post.title, r.post.body,
                       r.signal.intent, r.signal.moment, r.signal.score, r.signal.reason,
-                      r.action, r.action_reason, r.outbox_id, stamp,
+                      r.action, r.action_reason, r.outbox_id, r.post.draft_reply, stamp,
                       r.signal.base_intent or r.signal.intent, int(r.signal.ai_used), ",".join(r.signal.overruled)))
         conn.execute("INSERT INTO decisions (at, trigger, action, reason) VALUES (?,?,?,?)",
                      (stamp, "radar", r.action, f"{r.post.community} {r.post.id}: {r.action_reason}"))

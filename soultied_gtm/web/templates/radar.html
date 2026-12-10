@@ -22,7 +22,7 @@
   {% if skip_reasons %}<p class="small"><b>Why posts were skipped:</b> {% for reason, n in skip_reasons %}{{ reason }} ({{ n }}){% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
   <p class="cluster wide"><a href="/inbox">Go to the approval inbox →</a> <a href="#paste">Paste a real public post ↓</a></p>
   <div class="table-scroll"><table class="data-table">
-    <tr><th>Score</th><th>Post</th><th>Community</th><th>Intent · moment</th><th>Action</th><th>Why</th></tr>
+    <tr><th>Score</th><th>Post</th><th>Community</th><th>Intent · moment</th><th>Action</th><th>Why</th><th>Draft</th></tr>
     {% for r in rows %}
     <tr>
       <td>{{ '%.2f'|format(r.score or 0) }}</td>
@@ -31,8 +31,9 @@
       <td>{{ (r.intent or '').replace('_', ' ') }}{% if r.moment and r.moment != 'none' %} · {{ r.moment.replace('_', ' ') }}{% endif %}</td>
       <td><span class="tag s-{{ r.action }}">{{ r.action.replace('_', ' ') }}</span>{% if r.outbox_id %} <a href="/inbox">#{{ r.outbox_id }}</a>{% endif %}</td>
       <td>{{ r.action_reason }}{% if r.reason and r.action != 'skipped' %}<details><summary class="meta">model's reason</summary><span class="meta">{{ r.reason }}</span></details>{% endif %}</td>
+      <td>{% if r.draft_reply %}<details><summary class="meta">Help-only draft</summary><span>{{ r.draft_reply }}</span><p class="meta">No brand, no link — copy by hand if you post it. Nothing here is posted automatically.</p></details>{% endif %}</td>
     </tr>
-    {% else %}<tr><td colspan="6">Nothing yet. Run <code>python -m scripts.radar</code>.</td></tr>{% endfor %}
+    {% else %}<tr><td colspan="7">Nothing yet. Run <code>python -m scripts.radar</code>.</td></tr>{% endfor %}
   </table></div>
   <details class="px-panel paste" id="paste"{% if not rows %} open{% endif %}>
     <summary><b>Paste a public Reddit post</b> <span class="meta">· real data, no scraping</span></summary>
