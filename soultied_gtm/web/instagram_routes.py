@@ -46,8 +46,12 @@ def instagram_page(request: Request, conn=Depends(get_conn)):
 
 @router.post("/instagram/run")
 def run_listener(source: str = Form("sample"), conn=Depends(get_conn), writer=Depends(get_writer)):
-    source = source if source in ("sample", "graph") else "sample"
-    instagram.run(conn, source, writer=writer, fresh=(source == "sample"))
+    source = source if source in ("sample", "real", "graph") else "sample"
+    if source == "real":
+        # Real posts are few and human-vetted: draft a comment for every safe one.
+        instagram.run(conn, source, writer=writer, fresh=True, top_percent=100)
+    else:
+        instagram.run(conn, source, writer=writer, fresh=(source == "sample"))
     return RedirectResponse("/instagram", status_code=303)
 
 

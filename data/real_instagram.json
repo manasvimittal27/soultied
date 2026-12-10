@@ -1,0 +1,66 @@
+{
+  "_note": "REAL public Instagram posts, found 2026-12-10 for the Case Union demo. No usernames or handles stored. Captions are the written captions as verified by direct lookup; ig-r04 had a handle mention in the caption, removed here. No post explicitly asks for tips or apps, so no draft includes 'link in bio if it helps', a link, or a Soultied mention. Each post carries a draft_comment (max 25 words) written for the founder to copy by hand; the app never posts it. Honest limits: only 1 of the 5 is a clean help-seeker (ig-r01, repeating questions on calls); the others are genuine missing-you / goodbye posts, not people asking for help. No clean P1 (time zones) or P3 (watching together) post was found in the 72-hour window — the P3 space was mostly competing watch-app ads, and P1 was mostly advice/quote accounts. A flagged P2 post with an app affiliation in its bio and a P1 advice account were left out.",
+  "posts": [
+    {
+      "id": "ig-r01",
+      "permalink": "https://www.instagram.com/reel/DgrRTXMA3Gg/",
+      "caption": "and then he tells me i already asked him these questions 🤣🥹😭😭😭😭🔫\n#relationship #ldr #facetime #relatable #longdistance",
+      "media_type": "VIDEO",
+      "timestamp": "2026-12-07T21:38:30+00:00",
+      "like_count": 1938,
+      "comments_count": 2,
+      "hashtag": "",
+      "pain_point": "P2",
+      "draft_comment": "Repeating the same questions is such a relatable trap — try one new question each, or a tiny shared mission before the call."
+    },
+    {
+      "id": "ig-r02",
+      "permalink": "https://www.instagram.com/p/DgsWA9LGKdU/",
+      "caption": "on distance and dating —\n\nit’s the existing between “for you, i would wait forever” and “i never wish to spend a moment apart”.\n\ni think of you in everything —\n\nwhen i feel pretty, \n\nin the middle of a movie, \n\nusing the gifts you gave. \n\nwith friends,\n\nor alone,\n\ni’m hoping i make it home early enough to say goodnight.",
+      "media_type": "CAROUSEL_ALBUM",
+      "timestamp": "2026-12-08T07:38:16+00:00",
+      "like_count": 186,
+      "comments_count": 4,
+      "hashtag": "",
+      "pain_point": "P4",
+      "draft_comment": "Thinking of him in everything, even mid-movie, is such a tender picture of missing someone across the distance."
+    },
+    {
+      "id": "ig-r03",
+      "permalink": "https://www.instagram.com/reel/Dgq96p-Tqj4/",
+      "caption": "The hardest part of loving someone is saying goodbye at the airport, knowing the next hug is weeks away. Counting down each day for our next hug . 💛✈️ #couplecontent #longdistance #weddingcontentcreator #relationships",
+      "media_type": "VIDEO",
+      "timestamp": "2026-12-07T18:50:04+00:00",
+      "like_count": 31,
+      "comments_count": 0,
+      "hashtag": "",
+      "pain_point": "P5",
+      "draft_comment": "Counting down to the next hug is the hardest part — hope the weeks fly by and the next airport hello comes soon."
+    },
+    {
+      "id": "ig-r04",
+      "permalink": "https://www.instagram.com/p/DgrlTCZDt2p/",
+      "caption": "And just like that it’s over… I had to say goodbye to my favourite person and go home… sometimes the best moments have the hardest goodbyes… you will always be my hardest goodbye angel I love you. 🤍💜🤍",
+      "media_type": "CAROUSEL_ALBUM",
+      "timestamp": "2026-12-08T00:32:34+00:00",
+      "like_count": 13,
+      "comments_count": 3,
+      "hashtag": "",
+      "pain_point": "P5",
+      "draft_comment": "The best moments always seem to have the hardest goodbyes — hope the next time together comes round soon."
+    },
+    {
+      "id": "ig-r05",
+      "permalink": "https://www.instagram.com/reel/Dgv3jhHvvem/",
+      "caption": "Leaving home to go home. 🖤 Ugh.. nothing really prepares you for this part of long distance. \n\nI never really understood what this felt like till now. \n\nSomething I don’t think gets talked about enough with long distance relationships is how much of yourself you leave in another place. The people, the places that have become familiar to you, the life you’ve become a part of. \n\nAfter spending nine weeks in Vermont I have a whole other little world up there now with my other half, my partner in crime. And now- I’m home but it’s not the same. 🥹\n\nIt’s such a weird thing to navigate...\n.\n.\n.\n.\n#longdistancerelationships #ldr #ldrcouple #partnerincrime #travelcouples",
+      "media_type": "VIDEO",
+      "timestamp": "2026-12-09T16:30:22+00:00",
+      "like_count": 55,
+      "comments_count": 6,
+      "hashtag": "",
+      "pain_point": "P5",
+      "draft_comment": "Leaving a whole little world behind in Vermont is the hardest part — hope home starts feeling like home again soon."
+    }
+  ],
+  "source": "public Instagram posts, 7-9 Dec 2026, via social.search direct lookups"
+}
