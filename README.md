@@ -127,7 +127,7 @@ Check the model names and prices in `.env.example` / `ai.py` against your accoun
 
 **How a draft is made (`soultied_gtm/ai.py`):** Claude drafts → **free rules check**
 (banned hype words, length, links, "stitches"/"After dark" explained, replies must say
-they're from the Soultied team) → **Claude brand + honesty review** against a facts sheet
+they're from a student team working on growth ideas for Soultied, never "the Soultied team") → **Claude brand + honesty review** against a facts sheet
 (`brand.py`), so it can't invent features, prices or "real couple" quotes → if it fails,
 **one rewrite** using the reasons → if that fails too, a **safe template**. Every call logs
 tokens and ₹ cost.
@@ -176,7 +176,9 @@ The pipeline is **fetch → classify → safety filters → rank → draft top 1
   pass (no AI call). The rest are labelled 8 at a time, replies are drafted in parallel, every call
   has a 45 s timeout, and OpenAI reasoning models run at low effort. Live progress is shown.
 - **Rank:** score, then newest. No intent gets more than 6 of the 10 slots, so the founder sees a mix.
-- **Honest replies:** helpful tip first, then "I'm on the Soultied team", at most one link.
+- **Honest replies:** helpful tip first, then "Full disclosure: I'm on a student team working on growth ideas
+  for Soultied.", at most one link. A reply that claims to be Soultied staff ("I'm on the Soultied team",
+  "our app", "we make") fails the brand check: we are students, not the company.
 - **Privacy:** only link, text, community, time and scores are stored, with no usernames or profiles.
   Raw posts are purged after 30 days, and the same post is never drafted twice.
 - **Real data:** `RedditSource` reads public posts through Reddit's official API (keys in `.env`). Read

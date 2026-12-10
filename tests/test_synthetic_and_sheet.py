@@ -99,7 +99,7 @@ def test_instagram_skips_distress_first():
 def _queue(conn, n):
     ids = []
     for i in range(n):
-        d = Draft("reply", f"Draft number {i}. I'm on the Soultied team: soultied.app/tour", "dry_run",
+        d = Draft("reply", f"Draft number {i}. Full disclosure: I'm on a student team working on growth ideas for Soultied. soultied.app/tour", "dry_run",
                   Verdict(True, []))
         ids.append(inbox.submit(conn, d, target=f"https://sample.invalid/r/LDR/s{i}", why="test",
                                 meta={"community": "r/LDR", "post_excerpt": f"post {i}", "source": "radar"}))
@@ -123,7 +123,7 @@ def test_sheet_import_goes_through_the_inbox_state_machine(conn, tmp_path):
     ws = wb["Review"]
     ws.cell(2, review_sheet.DECISION_COL, "Approve")
     ws.cell(3, review_sheet.DECISION_COL, "edit")
-    ws.cell(3, review_sheet.EDIT_COL, "My own words. I'm on the Soultied team: soultied.app/tour")
+    ws.cell(3, review_sheet.EDIT_COL, "My own words. Full disclosure: I'm on a student team working on growth ideas for Soultied. soultied.app/tour")
     ws.cell(4, review_sheet.DECISION_COL, "Reject")
     ws.cell(4, review_sheet.REASON_COL, "off-topic")
     ws.cell(5, review_sheet.DECISION_COL, "Edit")                        # but no text: stays pending

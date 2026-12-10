@@ -31,8 +31,8 @@ def _labeller(answers):
                 return '{"intent":"going_ldr","moment":"none","score":0.6,"flags":[],"evidence":"","reason":"ok"}', 10, 10
             if "brand and honesty reviewer" in system:
                 return '{"pass": true, "reasons": []}', 10, 10
-            return ("Pick a shared evening time and do something together. I'm on the Soultied team, "
-                    "we make a shared room for couples apart: soultied.app"), 10, 10
+            return ("Pick a shared evening time and do something together. Full disclosure: I'm on a student team working on growth ideas for Soultied. "
+                    "It's a shared room for couples apart: soultied.app"), 10, 10
     return F()
 
 
@@ -83,7 +83,7 @@ def test_top_n_drafts_are_pending_never_posted(conn):
     assert statuses == {"pending"}
     for r in drafted:
         row = inbox.get(conn, r.outbox_id)
-        assert row["kind"] == "reply" and row["brand_pass"] == 1 and "soultied team" in row["draft"].lower()
+        assert row["kind"] == "reply" and row["brand_pass"] == 1 and "student team working on growth ideas for soultied" in row["draft"].lower()
         assert "soultied.app/tour" in row["draft"]                     # the one link shows the 18-second video
 
 
@@ -159,8 +159,8 @@ def test_live_mode_runs_calls_in_parallel_and_reports_progress(conn):
                 return '{"intent":"going_ldr","moment":"none","score":0.7,"flags":[],"reason":"ok"}', 50, 20
             if "brand and honesty reviewer" in system:
                 return '{"pass": true, "reasons": []}', 50, 10
-            return ("Pick a shared evening time and do something together. I'm on the Soultied team, "
-                    "we make a shared room for couples apart: soultied.app"), 100, 60
+            return ("Pick a shared evening time and do something together. Full disclosure: I'm on a student team working on growth ideas for Soultied. "
+                    "It's a shared room for couples apart: soultied.app"), 100, 60
 
     fake = Slow()
     seen = []
