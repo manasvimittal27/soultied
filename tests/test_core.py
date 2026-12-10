@@ -28,7 +28,7 @@ def conn():
 
 
 GOOD_REPLY = ("Pick one fixed time that's evening for both of you, and do something together, not just talk. "
-              "I'm on the Soultied team, we make a shared room for couples apart: soultied.app")
+              "Full disclosure: I'm on a student team working on growth ideas for Soultied, a shared room for couples apart: soultied.app")
 PASS = '{"pass": true, "reasons": []}'
 
 
@@ -201,3 +201,24 @@ def test_bad_key_degrades_to_templates_instead_of_crashing():
     assert d.mode == "template" and d.verdict.passed
     assert w.dry_run and "401" in w.api_error
     assert w.write("nudge", {}).mode == "dry_run"          # later calls skip the network entirely
+
+
+# ---- disclosure: we are a student team, never "the Soultied team" ----
+def test_reply_must_use_the_student_team_disclosure():
+    from soultied_gtm import brand
+    tip = "Pick one fixed evening time for both of you and do something together, not just talk. "
+    ok = tip + brand.DISCLOSURE_LINE + " It's a shared room for couples apart: soultied.app/tour"
+    assert brand.rules_check(ok, "reply").passed
+    for bad in (tip + "I'm on the Soultied team: soultied.app/tour",
+                tip + brand.DISCLOSURE_LINE + " Our app has watch parties: soultied.app/tour",
+                tip + brand.DISCLOSURE_LINE + " We make a shared room: soultied.app/tour",
+                tip + "Soultied is great: soultied.app/tour"):
+        assert not brand.rules_check(bad, "reply").passed, bad
+
+
+def test_every_reply_template_passes_with_the_student_disclosure():
+    from soultied_gtm import ai, brand
+    texts = [ai.TEMPLATES["reply"]] + [t for (k, _), t in ai.VARIANTS.items() if k == "reply"]
+    for t in texts:
+        assert brand.DISCLOSURE_LINE in t
+        assert brand.rules_check(t, "reply").passed, brand.rules_check(t, "reply").reasons

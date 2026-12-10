@@ -75,8 +75,13 @@ def copies_source(text: str, source: str, n: int = 6) -> bool:
     grams = {tuple(src[i:i + n]) for i in range(len(src) - n + 1)}
     out = words(text)
     return any(tuple(out[i:i + n]) in grams for i in range(len(out) - n + 1))
-DISCLOSURE = re.compile(r"(soultied team|i work on soultied|i'm building soultied|i am building soultied|"
-                        r"i'm one of the people (behind|making) soultied|i help make soultied)", re.I)
+# Who we are: a student team working on growth ideas for Soultied, not Soultied staff. A reply must
+# say exactly that, and must never claim to be on the Soultied team or to make the product.
+DISCLOSURE_LINE = "Full disclosure: I'm on a student team working on growth ideas for Soultied."
+DISCLOSURE = re.compile(r"student team working on growth ideas for soultied", re.I)
+STAFF_CLAIM = re.compile(r"(soultied team|i work (on|at|for) soultied|i'?m building soultied|i am building soultied|"
+                         r"i'?m one of the people (behind|making) soultied|i help make soultied|"
+                         r"\bour (app|extension|room|product)\b|\bwe (make|made|built|build)\b)", re.I)
 LINK = re.compile(r"(https?://\S+|soultied\.app\S*)", re.I)
 
 
@@ -114,7 +119,9 @@ def rules_check(text: str, kind: str, source: str = "") -> Verdict:
         reasons.append('says "After dark" without explaining it (flirtier questions)')
     if kind == "reply":
         if not DISCLOSURE.search(text):
-            reasons.append("reply doesn't say it's from the Soultied team (honesty rule)")
+            reasons.append("reply doesn't say it's from a student team working on growth ideas for Soultied (honesty rule)")
+        if STAFF_CLAIM.search(text):
+            reasons.append("reply claims to be Soultied staff or to make the product; we're a student team (honesty rule)")
         if low.count("soultied") - low.count("soultied.app") > 1:
             reasons.append("mentions Soultied more than once beyond the disclosure")
     if re.search(r"\b(aanya|rohan)\b.*\b(love|loves|said|says|told)\b", low) and kind in ("reply", "post", "email"):

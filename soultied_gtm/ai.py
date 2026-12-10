@@ -24,9 +24,10 @@ KINDS = ("reply", "post", "email", "nudge", "ig_comment")
 
 TASKS = {
     "reply": ("Write a reply to a public post by someone in or entering a long-distance relationship. "
-              "Be genuinely helpful first: 1-2 concrete tips that work with ANY app. Then one honest line "
-              "that you're on the Soultied team and what Soultied does that's relevant, with exactly one "
-              "link: soultied.app/tour (an 18-second look at how it works). Under 120 words. No hashtags. Sound like a kind person, not an ad."),
+              "Be genuinely helpful first: 1-2 concrete tips that work with ANY app. Then one honest line, "
+              "exactly: 'Full disclosure: I'm on a student team working on growth ideas for Soultied.' "
+              "Never claim to work for Soultied or to make it (no 'our app', no 'we make'). Then what Soultied "
+              "does that's relevant, with exactly one link: soultied.app/tour (an 18-second look at how it works). Under 120 words. No hashtags. Sound like a kind person, not an ad."),
     "post": ("Write an Instagram carousel: exactly 3 slides, each a short headline (max 7 words) and one "
              "line (max 14 words), then a caption (max 60 words) and 3-5 hashtags. Return JSON with keys "
              "slides:[{headline,line}], caption, hashtags."),
@@ -154,8 +155,8 @@ TEMPLATES = {
     "reply": ("That first stretch apart is the hardest part, and it does get easier with a rhythm. "
               "Two things that help a lot: pick one fixed time a day that's evening for both of you, "
               "and do something together, not just talk: a show, a game, the same question to answer. "
-              "Full disclosure, I'm on the Soultied team: we make a little shared room for couples who "
-              "live apart, with daily questions and watch parties. soultied.app/tour has an 18-second look "
+              "Full disclosure: I'm on a student team working on growth ideas for Soultied. It's a little "
+              "shared room for couples who live apart, with daily questions and watch parties. soultied.app/tour has an 18-second look "
               "if it's useful. Either way, you two have got this."),
     "post": json.dumps({
         "slides": [
@@ -197,15 +198,15 @@ VARIANTS = {
     ("reply", "watch_together"): (
         "Counting down on a call works, but you'll drift a few seconds. What helps most is a watch-party "
         "tool that keeps both players in sync, plus a separate voice or text chat so the film keeps full "
-        "quality instead of being screen-shared. Full disclosure, I'm on the Soultied team: our browser "
-        "extension runs watch parties on Netflix, Prime Video, JioHotstar and more, inside a little shared "
+        "quality instead of being screen-shared. Full disclosure: I'm on a student team working on growth "
+        "ideas for Soultied. Its browser extension runs watch parties on Netflix, Prime Video, JioHotstar and more, inside a little shared "
         "room for two (laptop or desktop). There's an 18-second look at soultied.app/tour if it helps. Enjoy movie night."),
     ("reply", "ldr_struggle"): (
         "That gap is one of the hardest parts, and you're not doing anything wrong. Something that helps a "
         "lot of couples: stop trying to overlap every day and protect two or three fixed times a week that "
         "work for both of you, then leave little things for each other in between, like a voice note or a "
-        "question to answer when they wake up. Full disclosure, I'm on the Soultied team: we make a shared "
-        "room for couples apart where you can leave notes and answer the same daily questions in your own "
+        "question to answer when they wake up. Full disclosure: I'm on a student team working on growth "
+        "ideas for Soultied. It's a shared room for couples apart where you can leave notes and answer the same daily questions in your own "
         "time. There's an 18-second look at soultied.app/tour if it's useful. Hang in there."),
 }
 
