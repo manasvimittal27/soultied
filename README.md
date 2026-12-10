@@ -139,10 +139,22 @@ final say. Every action is written to `decisions` as a plain-language audit trai
 ## Run Stage 1: the listener
 
 ```bash
-python -m scripts.radar            # 60 fictional public posts -> scored -> top 10 replies drafted
+python -m scripts.radar --source real     # 4 real public posts in data/real_posts.json (r/LongDistance, 9-10 Dec 2026)
+python -m scripts.radar --source sample   # 60 fictional public posts -> scored -> top 10 replies drafted
 python -m scripts.radar --fresh    # re-run the demo from scratch
 # then open /radar (what it heard and why) and /inbox (approve the replies)
 ```
+
+**Real posts first (Reddit, 10 Dec 2026):** the deployed demo seeds `data/real_posts.json`, not the
+fictional sample. Four real r/LongDistance posts from 9 Dec 2026, found via the public RSSAmp mirror
+(Reddit itself rate-limited the live-browser check that day, so the bodies are the excerpts as listed
+there; read the full post on Reddit before replying by hand). All four are r/LongDistance, which bans
+self-promotion, so the radar correctly saves them as **content ideas with no reply drafted** — the
+inbox is empty on a fresh deploy until a real post from a promo-allowed community is added. A fifth
+candidate ("Hey do you use any LDR apps?", 10 Dec) was left out: one line, no problem stated, nothing
+to classify on. The keyword classifier was also widened for real language (awkward / disconnected /
+lost chemistry, "what should we do", "what do I do", leaving) — the fictional posts were written to
+match the old keywords, real posts were not, and three of the four were first scored `not_relevant`.
 
 The pipeline is **fetch → classify → safety filters → rank → draft top 10 → approval inbox**.
 
@@ -170,7 +182,8 @@ The pipeline is **fetch → classify → safety filters → rank → draft top 1
   the post becomes a content idea with no reply. We never scrape Reddit or use unofficial data dumps.
 
 Sample posts live in `data/sample_posts.json` (made by `scripts/data_src/make_sample_posts.py`).
-They're fictional, and their links use the reserved `sample.invalid` domain.
+They're fictional, and their links use the reserved `sample.invalid` domain. They are still used by
+`--source sample` and by the tests; the deployed demo no longer seeds them (see `scripts/seed_demo.py`).
 
 ### A busy day: the synthetic source (by siddo120)
 

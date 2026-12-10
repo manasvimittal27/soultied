@@ -1,6 +1,7 @@
 """Run the listener (signal radar).
 
     python -m scripts.radar                      # sample posts, top 10 drafted
+    python -m scripts.radar --source real        # real public posts in data/real_posts.json
     python -m scripts.radar --top 5
     python -m scripts.radar --source synthetic   # a busy day: 222 fictional posts, 13 subreddits (by siddo120)
     python -m scripts.radar --source reddit --subs LongDistance studyabroad   # needs .env keys
@@ -23,7 +24,7 @@ from soultied_gtm.ai import Writer
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--source", choices=["sample", "synthetic", "reddit", "paste"], default="sample")
+    ap.add_argument("--source", choices=["sample", "real", "synthetic", "reddit", "paste"], default="sample")
     ap.add_argument("--add", help="paste mode: a public Reddit post link you read yourself")
     ap.add_argument("--title", default="", help="paste mode: the post's title")
     ap.add_argument("--body", default="", help="paste mode: the post's text")
@@ -37,6 +38,7 @@ def main() -> None:
     args = ap.parse_args()
 
     # Sample and synthetic posts are frozen at 29 Nov 2026 07:00 UTC so "recent" stays meaningful in demos.
+    # Real posts use their real dates (9-10 Dec 2026), so no frozen clock is set for them.
     now = datetime(2026, 11, 29, 7, 0, tzinfo=timezone.utc) if args.source in ("sample", "synthetic") else None
     writer = Writer()
     with db.session() as conn:
@@ -51,6 +53,8 @@ def main() -> None:
                 print(f"Added {url}" + ("" if args.promo_ok else " (rules not confirmed: it will be a content idea, no reply)"))
         elif args.source == "sample":
             source = radar.SampleSource()
+        elif args.source == "real":
+            source = radar.RealSource()
         elif args.source == "synthetic":
             source = radar.SyntheticSource(now=now)
         else:

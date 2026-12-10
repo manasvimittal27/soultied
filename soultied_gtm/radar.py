@@ -30,6 +30,7 @@ from . import config, inbox
 from .ai import Writer
 
 SAMPLE_PATH = config.DATA_DIR / "sample_posts.json"
+REAL_PATH = config.DATA_DIR / "real_posts.json"
 RETENTION_DAYS = 30
 INTENTS = ("going_ldr", "watch_together", "ldr_struggle", "not_relevant")
 MOMENTS = ("move_in", "visa", "airport_goodbye", "study_abroad", "job_move", "none")
@@ -104,6 +105,25 @@ class Result:
 # ------------------------------------------------------------------ sources
 class Source(Protocol):
     def fetch(self) -> list[Post]: ...
+
+
+class RealSource:
+    """Real public posts in data/real_posts.json (found 2026-12-10).
+
+    Same shape as SampleSource, but the URLs are real reddit.com post links,
+    no usernames are stored, and every community's self-promotion rule is
+    recorded as found (r/LongDistance bans it, so those posts become content
+    ideas, never replies). Bodies are excerpts as listed on the mirror used
+    to find them; read the full post on Reddit before replying by hand."""
+
+    def __init__(self, path: Path = REAL_PATH):
+        self.path = path
+
+    def fetch(self) -> list[Post]:
+        data = json.loads(self.path.read_text())
+        return [Post(p["id"], p["url"], p["community"], p["created_at"], p["title"], p["body"],
+                     bool(p.get("community_rules", {}).get("self_promo_allowed", True)))
+                for p in data["posts"]]
 
 
 class SampleSource:
@@ -247,12 +267,12 @@ class PasteSource:
 REL = r"\b(gf|bf|girlfriend|boyfriend|partner|husband|wife|fianc[eé]e?|spouse|him|her|she|he)\b"
 LDR = (r"(long[ -]?distance|\bldr\b|time difference|time zone|apart|miles away|km away|another city|another country|"
        r"different (city|country|time zone)|back home|never lived in the same|visa wait)")
-ASK = r"(how do (you|we) (stay|keep|make|handle|not drift)|tips for|what helped|routine|make it feel|what made long distance work)"
-MOVE = (r"(moving|moved|move-in|flying|leaving|leave for|relocat|got into|accepted to|starting (an? )?(masters|phd|uni|exchange|semester)|"
+ASK = r"(how do (you|we) (stay|keep|make|handle|not drift)|tips for|what helped|routine|make it feel|what made long distance work|what should (we|i) do|how to make|what do i do|how (do|can) (we|i) (fix|make|handle))"
+MOVE = (r"(moving|moved|move-in|flying|leaving|leave for|leav(e|ing)|relocat|got into|accepted to|starting (an? )?(masters|phd|uni|exchange|semester)|"
         r"masters|exchange semester|study abroad|semester abroad|job offer|new job|job in|job rotation|rotation|visa|dorm|airport|ja raha)")
 WATCH = (r"(watch (netflix|prime|shows?|movies?|together)|watch party|watching .* together|movie night|in sync|sync it|out of sync|"
          r"screen ?shar|groupwatch|saath mein movie|games? to play|play together|date night|spend time together online|things to do on calls)")
-STRUGGLE = r"(hard|miss(ing)?|lonely|drift|struggl|wrecking|can't talk|asleep|hardest)"
+STRUGGLE = r"(hard|miss(ing)?|lonely|drift|struggl|wrecking|can't talk|asleep|hardest|awkward|disconnected|lost connection|chemistry|feel(ing)? single|not okay|worst)"
 MINOR = r"(\b1[3-7] ?[fm]\b|\bi'?m 1[3-7]\b|\b1[3-7] (years old|yo)\b|high school|\b(9|10|11|12)th grade\b|my parents don'?t know)"
 SAD = r"(broke up|break ?up|breaking up|dumped|cheat|passed away|funeral|grief|divorc|move on)"
 SPAM = r"(promo code|link in bio|dm me|\$\d+ a month|earn money|limited stock|% off)"

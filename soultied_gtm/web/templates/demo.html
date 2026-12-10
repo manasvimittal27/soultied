@@ -60,7 +60,7 @@
   <div class="table-scroll">
     <table class="data-table">
       <tr><th>#</th><th>Step</th><th>Do this</th><th>Then look at</th></tr>
-      <tr><td>1</td><td><b>Find</b> couples at a moment</td><td><code>python -m scripts.radar --fresh</code> and <code>python -m scripts.instagram --source sample --fresh</code>, or paste a real public post on the page</td>
+      <tr><td>1</td><td><b>Find</b> couples at a moment</td><td><code>python -m scripts.radar --source real --fresh</code> and <code>python -m scripts.instagram --source sample --fresh</code>, or paste a real public post on the page</td>
         <td><a href="/radar">Reddit</a> · <a href="/instagram">Instagram</a></td></tr>
       <tr><td>2</td><td><b>Approve</b> what goes out</td><td>Approve, edit or reject each draft. Nothing public leaves without this.</td><td><a href="/inbox">Inbox</a></td></tr>
       <tr><td>3</td><td><b>Seat</b>: the couple card</td><td>Sign up as Aanya, decorate the card, copy the invite, open it in a private window as Rohan</td><td><a href="/" target="_blank">The product ↗</a></td></tr>
@@ -83,7 +83,10 @@
     </table>
   </div>
 
-  <p class="small muted">Honest about data: the sample Reddit and Instagram posts are fictional (links on <code>sample.invalid</code>); real posts come in by
-    paste mode; Aanya and Rohan are demo characters; both models are trained on simulated behaviour and say so on their pages.</p>
+  <p class="small muted">Honest about data: the Reddit posts on /radar are real public posts from r/LongDistance, 9–10 Dec 2026 (links in
+    <code>data/real_posts.json</code>; excerpts as listed on the mirror used to find them, full post on Reddit). r/LongDistance bans
+    self-promotion, so they are saved as content ideas, with no reply drafted. The sample Instagram posts are still fictional
+    (links on <code>sample.invalid</code>); real Instagram posts come in by paste mode; Aanya and Rohan are demo characters; both models
+    are trained on simulated behaviour and say so on their pages.</p>
 </div>
 {% endblock %}
