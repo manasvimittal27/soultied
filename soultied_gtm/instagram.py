@@ -405,7 +405,8 @@ def commented_recently(conn: sqlite3.Connection, account_hash: str, now: datetim
         return False
     since = (now - timedelta(days=RECOMMENT_DAYS)).isoformat()
     return conn.execute("SELECT 1 FROM outbox WHERE kind='ig_comment' AND status IN ('pending','approved','edited','posted')"
-                        " AND json_extract(meta_json,'$.account_hash')=? AND created_at >= ? LIMIT 1",
+                        " AND json_extract(meta_json,'$.account_hash')=?"
+                        " AND COALESCE(json_extract(meta_json,'$.drafted_at'), created_at) >= ? LIMIT 1",
                         (account_hash, since)).fetchone() is not None
 
 
@@ -623,6 +624,7 @@ def run(conn: sqlite3.Connection, source: str = "sample", *, top_percent: float 
                 "breakdown": {"relevance": res.score.relevance, "freshness": res.score.freshness,
                               "conversation": res.score.conversation},
                 "account_hash": res.post.account_hash, "recommended": res.recommended,
+                "drafted_at": now.isoformat(timespec="seconds"),   # the run's clock, so the 30-day rule works in simulations
                 "variants": {k: {"text": d.text, "passed": d.verdict.passed, "reasons": d.verdict.reasons,
                                  "mode": d.mode} for k, d in res.drafts.items()},
                 "can_send_via_api": path == "mention", "video": VIDEO_URL, "run_id": run_id,
