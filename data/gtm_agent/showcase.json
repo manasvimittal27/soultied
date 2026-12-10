@@ -1,0 +1,571 @@
+{
+  "built_at": "2026-12-10T06:10:09+00:00",
+  "mode": "offline: mock research set + template writers, no key",
+  "credit": {
+    "author": "siddo120",
+    "repo": "https://github.com/siddo120/soultied-gtm",
+    "pr": "https://github.com/siddo120/soultied-gtm/pull/1"
+  },
+  "counts": {
+    "keywords": 69,
+    "keywords_strong": 33,
+    "competitors": 8,
+    "formats": 6,
+    "subreddits": 4,
+    "other_channels": 9,
+    "plan": 25,
+    "plan_p0": 7,
+    "plan_inhouse": 6,
+    "plan_reddit": 19,
+    "articles": 6,
+    "articles_aeo_pass": 6,
+    "replies": 19,
+    "replies_aeo_pass": 19,
+    "replies_honest": 19,
+    "replies_disclosed": 13
+  },
+  "keywords": [
+    {
+      "keyword": "long distance couple apps online",
+      "tier": "strong",
+      "similarity": 0.429,
+      "anchor": "long distance couple living apart"
+    },
+    {
+      "keyword": "long distance couple apps reddit",
+      "tier": "strong",
+      "similarity": 0.429,
+      "anchor": "long distance couple living apart"
+    },
+    {
+      "keyword": "virtual date night",
+      "tier": "strong",
+      "similarity": 0.375,
+      "anchor": "virtual date night for couples who are apart"
+    },
+    {
+      "keyword": "games to play",
+      "tier": "strong",
+      "similarity": 0.333,
+      "anchor": "games to play together in a long distance relationship"
+    },
+    {
+      "keyword": "together play games",
+      "tier": "strong",
+      "similarity": 0.333,
+      "anchor": "games to play together in a long distance relationship"
+    },
+    {
+      "keyword": "couples apart",
+      "tier": "strong",
+      "similarity": 0.25,
+      "anchor": "virtual date night for couples who are apart"
+    },
+    {
+      "keyword": "virtual date",
+      "tier": "strong",
+      "similarity": 0.25,
+      "anchor": "virtual date night for couples who are apart"
+    },
+    {
+      "keyword": "date night",
+      "tier": "strong",
+      "similarity": 0.25,
+      "anchor": "virtual date night for couples who are apart"
+    },
+    {
+      "keyword": "together online",
+      "tier": "strong",
+      "similarity": 0.25,
+      "anchor": "watch movies and shows together online in sync"
+    },
+    {
+      "keyword": "apps couples apart",
+      "tier": "priority",
+      "similarity": 0.222,
+      "anchor": "virtual date night for couples who are apart"
+    },
+    {
+      "keyword": "couples apart swear",
+      "tier": "priority",
+      "similarity": 0.222,
+      "anchor": "virtual date night for couples who are apart"
+    },
+    {
+      "keyword": "date night ideas",
+      "tier": "priority",
+      "similarity": 0.222,
+      "anchor": "virtual date night for couples who are apart"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Teleparty",
+      "citations": 4
+    },
+    {
+      "name": "Rave",
+      "citations": 4
+    },
+    {
+      "name": "Paired",
+      "citations": 4
+    },
+    {
+      "name": "Scener",
+      "citations": 3
+    },
+    {
+      "name": "Watch2Gether",
+      "citations": 3
+    },
+    {
+      "name": "Kast",
+      "citations": 2
+    },
+    {
+      "name": "Cozy Couples",
+      "citations": 2
+    },
+    {
+      "name": "Between",
+      "citations": 1
+    }
+  ],
+  "formats": [
+    "alternative",
+    "comparison",
+    "how-to",
+    "listicle",
+    "review"
+  ],
+  "channels": [
+    {
+      "name": "r/LongDistance",
+      "type": "reddit",
+      "mentions": "30",
+      "sample": "What apps do you use for your long distance relationship?"
+    },
+    {
+      "name": "r/LDR",
+      "type": "reddit",
+      "mentions": "30",
+      "sample": "Teleparty keeps desyncing — what do you use instead?"
+    },
+    {
+      "name": "r/CoupleGaming",
+      "type": "reddit",
+      "mentions": "30",
+      "sample": "Co-op games to play with my partner in another city"
+    },
+    {
+      "name": "r/longdistancedating",
+      "type": "reddit",
+      "mentions": "30",
+      "sample": "Virtual date night ideas that actually work"
+    }
+  ],
+  "plan": [
+    {
+      "priority": "P0",
+      "channel": "In-house",
+      "format": "listicle",
+      "topic": "Best apps for long distance couple living apart in 2026",
+      "why": "17 kw (sim 0.50); listicle is competitor-proven (2 cited)"
+    },
+    {
+      "priority": "P0",
+      "channel": "Reddit",
+      "format": "Product Recommendation Request",
+      "topic": "r/LongDistance: Product Recommendation Request",
+      "why": "align 0.25, 30 mentions, 10 kw"
+    },
+    {
+      "priority": "P0",
+      "channel": "Reddit",
+      "format": "LDR Date Ideas",
+      "topic": "r/LongDistance: LDR Date Ideas",
+      "why": "align 0.25, 30 mentions, 10 kw"
+    },
+    {
+      "priority": "P0",
+      "channel": "Reddit",
+      "format": "Watch-Together / Movie Night",
+      "topic": "r/LongDistance: Watch-Together / Movie Night",
+      "why": "align 0.25, 30 mentions, 10 kw"
+    },
+    {
+      "priority": "P0",
+      "channel": "Reddit",
+      "format": "Games for Two",
+      "topic": "r/LongDistance: Games for Two",
+      "why": "align 0.25, 30 mentions, 10 kw"
+    },
+    {
+      "priority": "P0",
+      "channel": "Reddit",
+      "format": "Games for Two",
+      "topic": "r/CoupleGaming: Games for Two",
+      "why": "align 0.25, 30 mentions, 10 kw"
+    },
+    {
+      "priority": "P0",
+      "channel": "Reddit",
+      "format": "LDR Issues / Coping",
+      "topic": "r/LongDistance: LDR Issues / Coping",
+      "why": "align 0.25, 30 mentions, 10 kw; empathy-only (no brand)"
+    },
+    {
+      "priority": "P1",
+      "channel": "In-house",
+      "format": "listicle",
+      "topic": "Best apps for long distance relationship in 2026",
+      "why": "15 kw (sim 0.40); listicle is competitor-proven (2 cited)"
+    },
+    {
+      "priority": "P1",
+      "channel": "In-house",
+      "format": "listicle",
+      "topic": "Best apps for virtual date night for couples who are apart in 2026",
+      "why": "22 kw (sim 0.38); listicle is competitor-proven (2 cited)"
+    },
+    {
+      "priority": "P1",
+      "channel": "In-house",
+      "format": "listicle",
+      "topic": "Best apps for a shared virtual room for a couple in 2026",
+      "why": "6 kw (sim 0.12); listicle is competitor-proven (2 cited)"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "LDR Date Ideas",
+      "topic": "r/longdistancedating: LDR Date Ideas",
+      "why": "align 0.21, 30 mentions, 10 kw"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "Product Recommendation Request",
+      "topic": "r/LDR: Product Recommendation Request",
+      "why": "align 0.06, 30 mentions, 10 kw"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "LDR Date Ideas",
+      "topic": "r/LDR: LDR Date Ideas",
+      "why": "align 0.06, 30 mentions, 10 kw"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "LDR Issues / Coping",
+      "topic": "r/LDR: LDR Issues / Coping",
+      "why": "align 0.06, 30 mentions, 10 kw; empathy-only (no brand)"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "Product Recommendation Request",
+      "topic": "r/dating: Product Recommendation Request",
+      "why": "align 0.45, 1 mentions, 1 kw; not yet in channel map (baseline)"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "Product Recommendation Request",
+      "topic": "r/datingoverthirty: Product Recommendation Request",
+      "why": "align 0.45, 1 mentions, 1 kw; not yet in channel map (baseline)"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "Watch-Together / Movie Night",
+      "topic": "r/NetflixViewingParties: Watch-Together / Movie Night",
+      "why": "align 0.45, 1 mentions, 1 kw; not yet in channel map (baseline)"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "Games for Two",
+      "topic": "r/gamerecommendations: Games for Two",
+      "why": "align 0.45, 1 mentions, 1 kw; not yet in channel map (baseline)"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "Games for Two",
+      "topic": "r/tabletop: Games for Two",
+      "why": "align 0.45, 1 mentions, 1 kw; not yet in channel map (baseline)"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "LDR Issues / Coping",
+      "topic": "r/relationship_advice: LDR Issues / Coping",
+      "why": "align 0.45, 1 mentions, 1 kw; not yet in channel map (baseline); empathy-only (no brand)"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "Starting LDR / Trigger Moment",
+      "topic": "r/studyAbroad: Starting LDR / Trigger Moment",
+      "why": "align 0.45, 1 mentions, 1 kw; not yet in channel map (baseline); empathy-only (no brand)"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "Starting LDR / Trigger Moment",
+      "topic": "r/internationalstudents: Starting LDR / Trigger Moment",
+      "why": "align 0.45, 1 mentions, 1 kw; not yet in channel map (baseline); empathy-only (no brand)"
+    },
+    {
+      "priority": "P1",
+      "channel": "Reddit",
+      "format": "Starting LDR / Trigger Moment",
+      "topic": "r/f1visa: Starting LDR / Trigger Moment",
+      "why": "align 0.45, 1 mentions, 1 kw; not yet in channel map (baseline); empathy-only (no brand)"
+    },
+    {
+      "priority": "P2",
+      "channel": "In-house",
+      "format": "how_to",
+      "topic": "How to watch movies and shows together online in sync in a long-distance relationship",
+      "why": "5 kw (sim 0.25); how_to is competitor-proven (1 cited)"
+    },
+    {
+      "priority": "P2",
+      "channel": "In-house",
+      "format": "comparison",
+      "topic": "Soultied vs Teleparty: games to play together in a long distance relationship compared",
+      "why": "4 kw (sim 0.33); comparison is competitor-proven (1 cited)"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "best-apps-for-a-shared-virtual-room-for-a-couple-in-2026",
+      "type": "listicle",
+      "title": "Best apps for a shared virtual room for a couple in 2026",
+      "answer": "The best setup for couples apart is one place that does three things: watch shows in sync, play a quick game together, and leave small daily notes. Teleparty syncs Netflix, Paired handles questions, and Soultied keeps watching and playing in one shared room you both return to.",
+      "sections": [
+        "What to look for in a long-distance app",
+        "How do you watch movies together when apart?"
+      ],
+      "faq": [
+        "What is the best free app for long-distance couples?",
+        "How can couples watch Netflix together long distance?",
+        "Are these apps worth paying for?"
+      ],
+      "backlink": "https://soultied.app/watch/?utm_source=blog&utm_medium=aeo&utm_campaign=best-apps-for-a-shared-virtual-room-for-a-couple-in-2026&utm_content=hero",
+      "aeo_passed": true,
+      "aeo_checks": [
+        "answer_first_intro",
+        "high_intent_format",
+        "sections_answer_first",
+        "sections_bite_sized",
+        "descriptive_headings",
+        "standalone_sections",
+        "specific_entities",
+        "faq_present",
+        "backlink_present"
+      ]
+    },
+    {
+      "slug": "best-apps-for-long-distance-couple-living-apart-in-2026",
+      "type": "listicle",
+      "title": "Best apps for long distance couple living apart in 2026",
+      "answer": "The best setup for couples apart is one place that does three things: watch shows in sync, play a quick game together, and leave small daily notes. Teleparty syncs Netflix, Paired handles questions, and Soultied keeps watching and playing in one shared room you both return to.",
+      "sections": [
+        "What to look for in a long-distance app",
+        "How do you watch movies together when apart?"
+      ],
+      "faq": [
+        "What is the best free app for long-distance couples?",
+        "How can couples watch Netflix together long distance?",
+        "Are these apps worth paying for?"
+      ],
+      "backlink": "https://soultied.app/watch/?utm_source=blog&utm_medium=aeo&utm_campaign=best-apps-for-long-distance-couple-living-apart-in-2026&utm_content=hero",
+      "aeo_passed": true,
+      "aeo_checks": [
+        "answer_first_intro",
+        "high_intent_format",
+        "sections_answer_first",
+        "sections_bite_sized",
+        "descriptive_headings",
+        "standalone_sections",
+        "specific_entities",
+        "faq_present",
+        "backlink_present"
+      ]
+    },
+    {
+      "slug": "best-apps-for-long-distance-relationship-in-2026",
+      "type": "listicle",
+      "title": "Best apps for long distance relationship in 2026",
+      "answer": "The best setup for couples apart is one place that does three things: watch shows in sync, play a quick game together, and leave small daily notes. Teleparty syncs Netflix, Paired handles questions, and Soultied keeps watching and playing in one shared room you both return to.",
+      "sections": [
+        "What to look for in a long-distance app",
+        "How do you watch movies together when apart?"
+      ],
+      "faq": [
+        "What is the best free app for long-distance couples?",
+        "How can couples watch Netflix together long distance?",
+        "Are these apps worth paying for?"
+      ],
+      "backlink": "https://soultied.app/watch/?utm_source=blog&utm_medium=aeo&utm_campaign=best-apps-for-long-distance-relationship-in-2026&utm_content=hero",
+      "aeo_passed": true,
+      "aeo_checks": [
+        "answer_first_intro",
+        "high_intent_format",
+        "sections_answer_first",
+        "sections_bite_sized",
+        "descriptive_headings",
+        "standalone_sections",
+        "specific_entities",
+        "faq_present",
+        "backlink_present"
+      ]
+    },
+    {
+      "slug": "best-apps-for-virtual-date-night-for-couples-who-are-apart-in-2026",
+      "type": "listicle",
+      "title": "Best apps for virtual date night for couples who are apart in 2026",
+      "answer": "The best setup for couples apart is one place that does three things: watch shows in sync, play a quick game together, and leave small daily notes. Teleparty syncs Netflix, Paired handles questions, and Soultied keeps watching and playing in one shared room you both return to.",
+      "sections": [
+        "What to look for in a long-distance app",
+        "How do you watch movies together when apart?"
+      ],
+      "faq": [
+        "What is the best free app for long-distance couples?",
+        "How can couples watch Netflix together long distance?",
+        "Are these apps worth paying for?"
+      ],
+      "backlink": "https://soultied.app/watch/?utm_source=blog&utm_medium=aeo&utm_campaign=best-apps-for-virtual-date-night-for-couples-who-are-apart-in-2026&utm_content=hero",
+      "aeo_passed": true,
+      "aeo_checks": [
+        "answer_first_intro",
+        "high_intent_format",
+        "sections_answer_first",
+        "sections_bite_sized",
+        "descriptive_headings",
+        "standalone_sections",
+        "specific_entities",
+        "faq_present",
+        "backlink_present"
+      ]
+    },
+    {
+      "slug": "how-to-watch-movies-and-shows-together-online-in-sync-in-a-long-distan",
+      "type": "how_to",
+      "title": "How to watch movies and shows together online in sync in a long-distance relationship",
+      "answer": "The best setup for couples apart is one place that does three things: watch shows in sync, play a quick game together, and leave small daily notes. Teleparty syncs Netflix, Paired handles questions, and Soultied keeps watching and playing in one shared room you both return to.",
+      "sections": [
+        "What to look for in a long-distance app",
+        "How do you watch movies together when apart?"
+      ],
+      "faq": [
+        "What is the best free app for long-distance couples?",
+        "How can couples watch Netflix together long distance?",
+        "Are these apps worth paying for?"
+      ],
+      "backlink": "https://soultied.app/watch/?utm_source=blog&utm_medium=aeo&utm_campaign=how-to-watch-movies-and-shows-together-online-in-sync-in-a-long-distan&utm_content=hero",
+      "aeo_passed": true,
+      "aeo_checks": [
+        "answer_first_intro",
+        "high_intent_format",
+        "sections_answer_first",
+        "sections_bite_sized",
+        "descriptive_headings",
+        "standalone_sections",
+        "specific_entities",
+        "faq_present",
+        "backlink_present"
+      ]
+    },
+    {
+      "slug": "soultied-vs-teleparty-games-to-play-together-in-a-long-distance-relati",
+      "type": "comparison",
+      "title": "Soultied vs Teleparty: games to play together in a long distance relationship compared",
+      "answer": "The best setup for couples apart is one place that does three things: watch shows in sync, play a quick game together, and leave small daily notes. Teleparty syncs Netflix, Paired handles questions, and Soultied keeps watching and playing in one shared room you both return to.",
+      "sections": [
+        "What to look for in a long-distance app",
+        "How do you watch movies together when apart?"
+      ],
+      "faq": [
+        "What is the best free app for long-distance couples?",
+        "How can couples watch Netflix together long distance?",
+        "Are these apps worth paying for?"
+      ],
+      "backlink": "https://soultied.app/watch/?utm_source=blog&utm_medium=aeo&utm_campaign=soultied-vs-teleparty-games-to-play-together-in-a-long-distance-relati&utm_content=hero",
+      "aeo_passed": true,
+      "aeo_checks": [
+        "answer_first_intro",
+        "high_intent_format",
+        "sections_answer_first",
+        "sections_bite_sized",
+        "descriptive_headings",
+        "standalone_sections",
+        "specific_entities",
+        "faq_present",
+        "backlink_present"
+      ]
+    }
+  ],
+  "replies": [
+    {
+      "Sub-Reddit Name": "r/LongDistance",
+      "Content Category": "Product Recommendation Request",
+      "Thread to look for": "Reply only where someone asks which apps long-distance couples actually use. Read the whole thread first; never start one.",
+      "Reply draft": "Depends on what you want to do together. For watching, Teleparty syncs Netflix and Rave covers YouTube; for daily check-ins, Paired sends one question a day; for games, Stardew Valley or Skribbl work over a call. Most couples here end up with one app per habit, so start with the habit you'd miss most. Full disclosure: I'm on a student team working on growth ideas for Soultied.",
+      "AEO": "PASS",
+      "Honesty": "PASS",
+      "Brand mention": "disclosed (student team), no link"
+    },
+    {
+      "Sub-Reddit Name": "r/LongDistance",
+      "Content Category": "LDR Date Ideas",
+      "Thread to look for": "Reply only where someone asks for long-distance date-night ideas. Read the whole thread first; never start one.",
+      "Reply draft": "Pick a date with a shared activity, not just a call: cook the same recipe on video, watch the same film in sync on Netflix, or play a round of Skribbl and then a co-op game like It Takes Two. Plan it like a real date: same start time, dressed up, phones away. The ritual is what makes it feel like one. Full disclosure: I'm on a student team working on growth ideas for Soultied.",
+      "AEO": "PASS",
+      "Honesty": "PASS",
+      "Brand mention": "disclosed (student team), no link"
+    },
+    {
+      "Sub-Reddit Name": "r/LongDistance",
+      "Content Category": "Watch-Together / Movie Night",
+      "Thread to look for": "Reply only where someone asks how to watch a film in sync with a partner far away. Read the whole thread first; never start one.",
+      "Reply draft": "Use a sync tool so play and pause stay matched. Teleparty works for Netflix in Chrome, Rave and Kast cover more services, and you each need your own streaming account. Keep a voice call running on the side so you laugh at the same moment; that is what makes it feel like the same sofa. Full disclosure: I'm on a student team working on growth ideas for Soultied.",
+      "AEO": "PASS",
+      "Honesty": "PASS",
+      "Brand mention": "disclosed (student team), no link"
+    },
+    {
+      "Sub-Reddit Name": "r/LongDistance",
+      "Content Category": "Games for Two",
+      "Thread to look for": "Reply only where someone asks for games to play online with a partner. Read the whole thread first; never start one.",
+      "Reply draft": "Co-op beats competitive for long distance. Stardew Valley is the cosy pick, It Takes Two is built for exactly two players (the Friend's Pass means only one of you buys it), and Skribbl or Lichess are free in a browser. Keep one game as a standing weekly slot so it becomes a ritual. Full disclosure: I'm on a student team working on growth ideas for Soultied.",
+      "AEO": "PASS",
+      "Honesty": "PASS",
+      "Brand mention": "disclosed (student team), no link"
+    },
+    {
+      "Sub-Reddit Name": "r/LongDistance",
+      "Content Category": "LDR Issues / Coping",
+      "Thread to look for": "Reply only where someone says the distance feels flat or hard (empathy only, no brand). Read the whole thread first; never start one.",
+      "Reply draft": "Flat stretches are really common, and they usually mean the calls have turned into status reports, not that something is wrong. Swap one call a week for doing something side by side, a film in sync on Netflix or a short game like Stardew Valley, and keep one tiny daily habit, like a voice note before bed. It's okay to say out loud that it feels flat; the other person often feels it too.",
+      "AEO": "PASS",
+      "Honesty": "PASS",
+      "Brand mention": "none (empathy)"
+    },
+    {
+      "Sub-Reddit Name": "r/studyAbroad",
+      "Content Category": "Starting LDR / Trigger Moment",
+      "Thread to look for": "Reply only where someone is about to move abroad and worried about the relationship (empathy only, no brand). Read the whole thread first; never start one.",
+      "Reply draft": "The first month is the hardest, and a little planning helps more than worrying. Agree on one fixed call time that works across both time zones, keep one shared thing going (a show you only watch together on Netflix, or a game like Stardew Valley), and put the next visit on the calendar as soon as you can. Having a date to count down to changes a lot.",
+      "AEO": "PASS",
+      "Honesty": "PASS",
+      "Brand mention": "none (empathy)"
+    }
+  ]
+}

@@ -476,3 +476,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .flipper:focus-visible { outline: 3px solid var(--butter); outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); }
 .console-nav a:focus-visible { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { *::after { animation: none !important; transition: none !important; } .float { animation: none !important; } }
+
+/* GTM Agent tab: code and meta text on the dark "how it runs" panel */
+.px-panel.dark .on-dark { color: var(--paper); }
+.px-panel.dark code { background: rgba(255, 255, 255, .14); color: var(--butter); }
+details > summary.px-quiet { cursor: pointer; list-style: none; }
+details > summary.px-quiet::-webkit-details-marker { display: none; }
