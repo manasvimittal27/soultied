@@ -9,11 +9,14 @@ Reddit is seeded from REAL public posts (data/real_posts.json, found 2026-12-10)
 not the fictional sample posts. The sample file (data/sample_posts.json) is still
 in the repo for tests and for local runs with ``python -m scripts.radar --source sample``.
 The synthetic 222-post day is no longer seeded on the deployed demo either, so
-/radar shows only real posts. Consequence, stated honestly: all four real posts
+/radar shows only real posts. Consequence, stated honestly: all three real posts
 are r/LongDistance, which bans self-promotion, so they are saved as content ideas
 and no reply is drafted for them. The inbox is therefore empty on a fresh deploy
 until a real post from a promo-allowed community is added (paste mode on /radar,
-or a new entry in data/real_posts.json).
+or a new entry in data/real_posts.json). A fourth candidate ('What do I do?',
+1yh26i2) is held out of the file: two mirror reads showed different excerpts,
+the second suggesting fear the relationship is ending, so it needs a full human
+read on Reddit before any use.
 """
 from __future__ import annotations
 
