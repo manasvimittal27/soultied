@@ -103,3 +103,11 @@ def test_blog_drafts_are_served_only_by_known_slug(client):
 def test_gtm_agent_tab_is_in_every_console_nav(client):
     for url in ("/demo", "/control", "/radar", "/inbox"):
         assert 'href="/gtm-agent"' in client.get(url).text
+
+
+def test_agents_video_is_on_the_gtm_page_and_served(client):
+    html = client.get("/gtm-agent").text
+    assert "/media/video/soultied_agents_at_work.mp4" in html and "mock data" in html
+    r = client.get("/media/video/soultied_agents_at_work.mp4", headers={"Range": "bytes=0-99"})
+    assert r.status_code in (200, 206)
+    assert 'href="/gtm-agent#agents-video"' in client.get("/demo").text
